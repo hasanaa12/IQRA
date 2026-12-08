@@ -224,7 +224,7 @@ class _ManualPlaceState extends State<_ManualPlace> {
       title: const Text('إدخال موقع'),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          field(_name, 'Name', number: false),
+          field(_name, 'اسم الموقع', number: false),
           field(_lat, 'خط العرض (مثل ‎-6.79)'),
           field(_lon, 'خط الطول (مثل 39.21)'),
           field(_off, 'فرق التوقيت عن UTC بالساعات (مثل 3)'),
