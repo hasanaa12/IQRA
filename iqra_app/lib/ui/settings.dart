@@ -225,7 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('صوت الأذان', style: TextStyle(fontSize: 16)),
+                  const Text('أسماء المؤذنين', style: TextStyle(fontSize: 16)),
                   const SizedBox(height: 8),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     for (var i = 0; i < AdhanPlayer.names.length; i++)
