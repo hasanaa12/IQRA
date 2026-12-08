@@ -74,7 +74,7 @@ Future<void> main() async {
     final options = WindowOptions(
       size: Size(w, h),
       minimumSize: Size(math.min(340.0, w), math.min(520.0, h)),
-      title: 'IQRA',
+      title: 'اليقين',
       titleBarStyle: TitleBarStyle.hidden,
       backgroundColor: Colors.transparent,
     );
@@ -164,7 +164,7 @@ class _Splash extends StatelessWidget {
               child: Center(child: Text('ق', style: TextStyle(fontFamily: 'OldMadina', fontSize: 56, color: colors.onAccent, height: 1.25, decoration: TextDecoration.none))),
             ),
             const SizedBox(height: 18),
-            Text('IQRA', style: TextStyle(fontFamily: 'Inter', fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 4, color: colors.text, decoration: TextDecoration.none)),
+            Text('اليقين', textDirection: TextDirection.rtl, style: TextStyle(fontFamily: 'OldMadina', fontSize: 28, fontWeight: FontWeight.w700, color: colors.text, decoration: TextDecoration.none)),
           ]),
         ),
       ),
@@ -188,7 +188,7 @@ class IqraApp extends StatelessWidget {
       systemNavigationBarIconBrightness: colors.dark ? Brightness.light : Brightness.dark,
     ));
     return MaterialApp(
-      title: 'IQRA',
+      title: 'اليقين',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(colors),
       themeAnimationDuration: store.motion && !ThemeWave.busy ? const Duration(milliseconds: 380) : Duration.zero,
