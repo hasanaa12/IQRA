@@ -135,7 +135,7 @@ class HadithCard extends StatelessWidget {
         const SizedBox(height: 12),
         Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 26, height: 1.9, color: c.text))),
         const SizedBox(height: 10),
-        Text('TRANSLATION', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
+        Text('الترجمة', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
         const SizedBox(height: 4),
         Text(h['en'] as String, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
         const SizedBox(height: 8),
@@ -147,7 +147,7 @@ class HadithCard extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: () => openHadith(context, h),
               icon: const Icon(Icons.auto_stories_rounded, size: 18),
-              label: const Text('Read the explanation'),
+              label: const Text('قراءة الشرح'),
             ),
           ),
         Wrap(children: [
@@ -217,7 +217,7 @@ class VerseBlock extends StatelessWidget {
           const SizedBox(height: 8),
           Text(ayahs.map(tr.text).join(' '), style: TextStyle(fontSize: 15.5, height: 1.5, color: c.textSecondary)),
           const SizedBox(height: 8),
-          Text('${Quran.I.surah(s).en} ${last == a ? '$s:$a' : '$s:$a–$last'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
+          Text('${Quran.I.surah(s).ar} ${last == a ? '$s:$a' : '$s:$a–$last'}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
         ]),
       ),
     );
@@ -282,7 +282,7 @@ class _DuaBlockState extends State<DuaBlock> {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(fin ? Icons.check_rounded : Icons.touch_app_rounded, size: 18, color: fin ? c.onAccent : c.accent),
                   const SizedBox(width: 8),
-                  Text(fin ? 'Done · tap to reset' : '$_done / ${widget.count}', style: TextStyle(fontWeight: FontWeight.w700, color: fin ? c.onAccent : c.accent)),
+                  Text(fin ? 'اكتمل · اضغطي لإعادة الضبط' : '$_done / ${widget.count}', style: TextStyle(fontWeight: FontWeight.w700, color: fin ? c.onAccent : c.accent)),
                 ]),
               ),
             ),
