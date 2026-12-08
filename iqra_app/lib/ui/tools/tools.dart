@@ -26,17 +26,17 @@ class ToolsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String, String, IconData, Widget Function())>[
-      ('Prayer times', 'Times and qibla for your city', Icons.access_time_filled_rounded, () => const PrayerScreen()),
-      ('Qibla', 'A live compass to the Ka‘bah', Icons.explore_rounded, () => const QiblaScreen()),
-      ('Tasbih', 'A counter with haptics', Icons.touch_app_rounded, () => const TasbihScreen()),
-      ('Hijri calendar', 'Occasions and a date converter', Icons.calendar_month_rounded, () => const CalendarScreen()),
-      ('Salah tracker', 'Mark your prayers, keep a streak', Icons.check_circle_rounded, () => const SalahScreen()),
-      ('Quiz', 'Names, surahs, stories and basics', Icons.quiz_rounded, () => const QuizScreen()),
-      ('Zakat calculator', 'Work out zakat on your wealth', Icons.volunteer_activism_rounded, () => const ZakatScreen()),
+      ('مواقيت الصلاة', 'مواقيت الصلاة والقبلة في مدينتك', Icons.access_time_filled_rounded, () => const PrayerScreen()),
+      ('القبلة', 'بوصلة تحدد اتجاه الكعبة', Icons.explore_rounded, () => const QiblaScreen()),
+      ('المسبحة', 'عداد للتسبيح مع اهتزاز', Icons.touch_app_rounded, () => const TasbihScreen()),
+      ('التقويم الهجري', 'المناسبات ومحوّل التاريخ', Icons.calendar_month_rounded, () => const CalendarScreen()),
+      ('متابعة الصلوات', 'سجّل صلواتك وتابع مواظبتك', Icons.check_circle_rounded, () => const SalahScreen()),
+      ('اختبر معلوماتك', 'أسماء الله والسور والقصص ومعلومات إسلامية', Icons.quiz_rounded, () => const QuizScreen()),
+      ('حاسبة الزكاة', 'احسب زكاة أموالك', Icons.volunteer_activism_rounded, () => const ZakatScreen()),
     ];
     return LargePage(
-      title: 'Tools',
-      subtitle: 'Everyday helpers, all on your device',
+      title: 'الأدوات',
+      subtitle: 'أدوات نافعة في جهازك',
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -87,11 +87,11 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
   late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 160));
   late int _phrase = context.read<AppStore>().uiInt('tasbihPhrase', 0);
   static const _phrases = [
-    ('سُبْحَانَ اللَّهِ', 'SubhanAllah'),
-    ('الْحَمْدُ لِلَّهِ', 'Alhamdulillah'),
-    ('اللَّهُ أَكْبَرُ', 'Allahu Akbar'),
-    ('لَا إِلَٰهَ إِلَّا اللَّهُ', 'La ilaha illa Allah'),
-    ('أَسْتَغْفِرُ اللَّهَ', 'Astaghfirullah'),
+    ('سُبْحَانَ اللَّهِ', 'سبحان الله'),
+    ('الْحَمْدُ لِلَّهِ', 'الحمد لله'),
+    ('اللَّهُ أَكْبَرُ', 'الله أكبر'),
+    ('لَا إِلَٰهَ إِلَّا اللَّهُ', 'لا إله إلا الله'),
+    ('أَسْتَغْفِرُ اللَّهَ', 'أستغفر الله'),
   ];
 
   @override
@@ -115,7 +115,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final progress = target == 0 ? 0.0 : (s.tasbihCount % target) / target;
     final laps = target == 0 ? 0 : s.tasbihCount ~/ target;
     return LargePage(
-      title: 'Tasbih',
+      title: 'المسبحة',
       subtitle: '${s.tasbihTotal} total',
       maxWidth: 640,
       slivers: [
@@ -153,7 +153,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                           alignment: Alignment.center,
                           child: Column(mainAxisSize: MainAxisSize.min, children: [
                             Text('${target == 0 ? s.tasbihCount : s.tasbihCount % (target == 0 ? 1 : target)}', style: const TextStyle(fontSize: 76, fontWeight: FontWeight.w800, letterSpacing: -2)),
-                            Text(target == 0 ? 'tap' : 'of $target${laps > 0 ? ' · round ${laps + 1}' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 15)),
+                            Text(target == 0 ? 'اضغطي للتسبيح' : 'of $target${laps > 0 ? ' · round ${laps + 1}' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 15)),
                           ]),
                         ),
                       ]),
@@ -163,10 +163,10 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
               ),
               const SizedBox(height: 28),
               Wrap(spacing: 8, children: [
-                for (final t in const [33, 99, 100, 0]) Pill(t == 0 ? 'No limit' : '$t', selected: s.tasbihTarget == t, onTap: () => s.tasbihTarget = t),
+                for (final t in const [33, 99, 100, 0]) Pill(t == 0 ? 'بلا حد' : '$t', selected: s.tasbihTarget == t, onTap: () => s.tasbihTarget = t),
               ]),
               const SizedBox(height: 18),
-              TextButton.icon(onPressed: () => s.tasbihCount = 0, icon: const Icon(Icons.restart_alt_rounded), label: const Text('Reset')),
+              TextButton.icon(onPressed: () => s.tasbihCount = 0, icon: const Icon(Icons.restart_alt_rounded), label: const Text('إعادة ضبط')),
             ]),
           ),
         ),
@@ -187,9 +187,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
   DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
   DateTime _convert = DateTime.now();
 
-  static const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  static const _dow = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  static const _hijriShort = ['Muharram', 'Safar', 'Rabi‘ I', 'Rabi‘ II', 'Jumada I', 'Jumada II', 'Rajab', 'Sha‘ban', 'Ramadan', 'Shawwal', 'Dhul-Qa‘dah', 'Dhul-Hijjah'];
+  static const _months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  static const _dow = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+  static const _hijriShort = ['محرّم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوّال', 'ذو القعدة', 'ذو الحجة'];
 
   HijriCalendar _h(DateTime d) => hijriOf(d);
 
@@ -215,7 +215,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final conv = _h(_convert);
 
     return LargePage(
-      title: 'Hijri calendar',
+      title: 'التقويم الهجري',
       subtitle: hjr,
       maxWidth: 760,
       slivers: [
@@ -270,7 +270,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Date converter', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                    const Text('تحويل التاريخ', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 6),
                     Text('${_convert.day} ${_months[_convert.month - 1]} ${_convert.year}', style: TextStyle(color: c.textSecondary)),
                     Text('${conv.hDay} ${conv.longMonthName} ${conv.hYear} AH', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 18)),
@@ -281,13 +281,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     final d = await showDatePicker(context: context, initialDate: _convert, firstDate: DateTime(1900), lastDate: DateTime(2100));
                     if (d != null) setState(() => _convert = d);
                   },
-                  child: const Text('Pick date'),
+                  child: const Text('اختاري التاريخ'),
                 ),
               ]),
             ),
           ),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Occasions')),
+        const SliverToBoxAdapter(child: SectionHeader('المناسبات')),
         SliverList.builder(
           itemCount: occasions.length,
           itemBuilder: (_, i) => Padding(
@@ -308,7 +308,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   child: Column(children: [Text('${occasions[i]['d']}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)), FittedBox(fit: BoxFit.scaleDown, child: Text(_hijriShort[(occasions[i]['m'] as int) - 1], style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w700)))]),
                 ),
                 const SizedBox(width: 14),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(occasions[i]['name'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)), const SizedBox(height: 2), Text(occasions[i]['note'] as String, style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 14)), if (occasions[i]['story'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Read the story  ›', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)))])),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(occasions[i]['name'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)), const SizedBox(height: 2), Text(occasions[i]['note'] as String, style: TextStyle(color: c.textSecondary, height: 1.4, fontSize: 14)), if (occasions[i]['story'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('اقرئي القصة  ›', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13)))])),
               ]),
             ),
             ),
@@ -340,7 +340,7 @@ class SalahScreen extends StatelessWidget {
       d = d.subtract(const Duration(days: 1));
     }
     return LargePage(
-      title: 'Salah tracker',
+      title: 'متابعة الصلوات',
       subtitle: '${doneToday.length} of 5 today · $streak day streak',
       maxWidth: 640,
       slivers: [
@@ -377,7 +377,7 @@ class SalahScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('This week', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                  const Text('هذا الأسبوع', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                   const SizedBox(height: 14),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     for (final day in week)
@@ -444,7 +444,7 @@ class _QuizScreenState extends State<QuizScreen> {
   _Q _names() {
     final n = Content.I.names[_rng.nextInt(Content.I.names.length)];
     final o = _options(n[2] as String, Content.I.names.map((x) => x[2] as String));
-    return _Q('What does this Name of Allah mean?', o.opts, o.a, '${n[1]} means “${n[2]}”.', ar: n[0] as String);
+    return _Q('ما معنى اسم الله هذا؟', o.opts, o.a, '${n[1]} means “${n[2]}”.', ar: n[0] as String);
   }
 
   _Q _surahs() {
@@ -453,7 +453,7 @@ class _QuizScreenState extends State<QuizScreen> {
     switch (_rng.nextInt(4)) {
       case 0:
         final o = _options(s.en, ss.map((x) => x.en));
-        return _Q('Which surah is number ${s.n} in the Qur’an?', o.opts, o.a, 'Surah ${s.n} is ${s.en} (${s.meaning}).');
+        return _Q('ما السورة التي تحمل الرقم ${s.n} في القرآن؟', o.opts, o.a, 'Surah ${s.n} is ${s.en} (${s.meaning}).');
       case 1:
         final n = s.ayahs.length;
         final set = <String>{'$n'};
@@ -461,13 +461,13 @@ class _QuizScreenState extends State<QuizScreen> {
           set.add('${math.max(3, n + _rng.nextInt(21) - 10)}');
         }
         final o = _options('$n', set);
-        return _Q('How many verses does Surah ${s.en} have?', o.opts, o.a, '${s.en} has $n verses.');
+        return _Q('كم عدد آيات سورة ${s.en}؟', o.opts, o.a, '${s.en} has $n verses.');
       case 2:
-        final o = _options(s.meccan ? 'Makkah' : 'Madinah', const ['Makkah', 'Madinah']);
-        return _Q('Was Surah ${s.en} revealed mainly in Makkah or in Madinah?', o.opts, o.a, '${s.en} is classed as ${s.meccan ? 'Makkan' : 'Madinan'}.');
+        final o = _options(s.meccan ? 'مكة المكرمة' : 'المدينة المنورة', const ['مكة المكرمة', 'المدينة المنورة']);
+        return _Q('أمكية سورة ${s.en} أم مدنية؟', o.opts, o.a, '${s.en} is classed as ${s.meccan ? 'Makkan' : 'Madinan'}.');
       default:
         final o = _options(s.meaning, ss.map((x) => x.meaning));
-        return _Q('What does the name of Surah ${s.en} mean?', o.opts, o.a, '${s.en}: “${s.meaning}”.', ar: s.ar);
+        return _Q('ما معنى اسم سورة ${s.en}؟', o.opts, o.a, '${s.en}: “${s.meaning}”.', ar: s.ar);
     }
   }
 
@@ -495,7 +495,7 @@ class _QuizScreenState extends State<QuizScreen> {
     if (clue.length < 70 && sentences.length > 1) clue += ' ${sentences[1]}';
     final same = all.where((x) => x['shelf'] == st['shelf']).map((x) => x['title'] as String).toList();
     final o = _options(st['title'] as String, same.length >= 4 ? same : all.map((x) => x['title'] as String));
-    return _Q('Which story begins like this?', o.opts, o.a, 'This is “${st['title']}”, in the Stories section.', clue: _mask(clue, st['title'] as String));
+    return _Q('بأي قصة تبدأ هذه العبارة؟', o.opts, o.a, 'This is “${st['title']}”, in the Stories section.', clue: _mask(clue, st['title'] as String));
   }
 
   void _start(String mode) {
@@ -526,15 +526,15 @@ class _QuizScreenState extends State<QuizScreen> {
     final store = context.watch<AppStore>();
     final done = _qs.isNotEmpty && _i >= _qs.length;
     return LargePage(
-      title: 'Quiz',
-      subtitle: 'Ten questions at a time',
+      title: 'اختبر معلوماتك',
+      subtitle: 'عشرة أسئلة في كل مرة',
       maxWidth: 680,
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final m in const [('mixed', 'Mixed'), ('names', 'Names of Allah'), ('surahs', 'Surahs'), ('basics', 'Basics and the Sira'), ('stories', 'Stories')])
+              for (final m in const [('mixed', 'متنوع'), ('names', 'أسماء الله الحسنى'), ('surahs', 'السور'), ('basics', 'أساسيات وسيرة نبوية'), ('stories', 'القصص')])
                 Pill(m.$2, selected: _qs.isNotEmpty && _mode == m.$1, onTap: () => _start(m.$1)),
             ]),
           ),
@@ -546,18 +546,18 @@ class _QuizScreenState extends State<QuizScreen> {
               duration: const Duration(milliseconds: 280),
               child: _qs.isEmpty
                   ? _card(c, key: 'intro', children: [
-                      const Text('Ready?', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                      const Text('هل أنت مستعدة؟', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 8),
                       Text('Pick a topic above to begin. The questions come from the Names of Allah, the surahs, the stories and the basics of the faith.', style: TextStyle(color: c.textSecondary, height: 1.45)),
-                      if (store.quizBest > 0) Padding(padding: const EdgeInsets.only(top: 10), child: Text('Best score: ${store.quizBest}/10', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700))),
+                      if (store.quizBest > 0) Padding(padding: const EdgeInsets.only(top: 10), child: Text('أفضل نتيجة: ${store.quizBest}/10', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700))),
                     ])
                   : done
                       ? _card(c, key: 'done', children: [
                           Text('$_score / ${_qs.length}', style: TextStyle(fontSize: 48, fontWeight: FontWeight.w800, color: c.accent)),
                           const SizedBox(height: 6),
-                          Text(_score >= 9 ? 'Excellent, mashaAllah.' : _score >= 6 ? 'Good work. Keep learning.' : 'Every question teaches something. Try again.', style: const TextStyle(fontSize: 17)),
+                          Text(_score >= 9 ? 'ممتاز، ما شاء الله.' : _score >= 6 ? 'أحسنتِ، واصلي التعلّم.' : 'في كل سؤال فائدة، حاولي مرة أخرى.', style: const TextStyle(fontSize: 17)),
                           const SizedBox(height: 14),
-                          FilledButton(onPressed: () => _start(_mode), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: const Text('Play again')),
+                          FilledButton(onPressed: () => _start(_mode), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent), child: const Text('إعادة الاختبار')),
                         ])
                       : _question(c),
             ),
@@ -577,7 +577,7 @@ class _QuizScreenState extends State<QuizScreen> {
   Widget _question(IqraColors c) {
     final q = _qs[_i];
     return _card(c, key: 'q$_i', children: [
-      Text('Question ${_i + 1} of ${_qs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13, fontWeight: FontWeight.w700)),
+      Text('السؤال ${_i + 1} من ${_qs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13, fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
       Text(q.q, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.3)),
       if (q.ar != null) Padding(padding: const EdgeInsets.only(top: 10), child: Directionality(textDirection: TextDirection.rtl, child: Text(q.ar!, style: TextStyle(fontFamily: kArabicFont, fontSize: 34, color: c.text)))),
@@ -629,7 +629,7 @@ class _QuizScreenState extends State<QuizScreen> {
             if (_i >= _qs.length && _score > store.quizBest) store.quizBest = _score;
           },
           style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent),
-          child: Text(_i + 1 >= _qs.length ? 'See score' : 'Next'),
+          child: Text(_i + 1 >= _qs.length ? 'عرض النتيجة' : 'التالي'),
         ),
       ],
     ]);
@@ -676,7 +676,7 @@ class _ZakatScreenState extends State<ZakatScreen> {
         );
 
     return LargePage(
-      title: 'Zakat',
+      title: 'الزكاة',
       subtitle: '2.5% of wealth held for a year, above the nisab',
       maxWidth: 640,
       slivers: [
@@ -684,13 +684,13 @@ class _ZakatScreenState extends State<ZakatScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: Column(children: [
-              field('goldPrice', 'Gold price per gram', hint: 'Needed for the nisab (85 g of gold)'),
-              field('cash', 'Cash and savings'),
-              field('gold', 'Gold you own (grams)'),
-              field('silver', 'Silver (value)'),
-              field('invest', 'Investments and shares'),
-              field('business', 'Business goods and money owed'),
-              field('debts', 'Debts you owe now'),
+              field('goldPrice', 'سعر غرام الذهب', hint: 'لحساب النصاب (85 غرامًا من الذهب)'),
+              field('cash', 'النقد والمدخرات'),
+              field('gold', 'الذهب الذي تملكينه (بالغرام)'),
+              field('silver', 'قيمة الفضة'),
+              field('invest', 'الاستثمارات والأسهم'),
+              field('business', 'بضائع التجارة والأموال المستحقة لك'),
+              field('debts', 'الديون المستحقة عليك الآن'),
               const SizedBox(height: 12),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
@@ -701,14 +701,14 @@ class _ZakatScreenState extends State<ZakatScreen> {
                   Text('Net wealth: ${total.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   Text('Nisab (85 g gold): ${nisab.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   const SizedBox(height: 10),
-                  Text('Zakat due', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800)),
+                  Text('الزكاة المستحقة', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800)),
                   Text(due.toStringAsFixed(2), style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
-                  Text(_v('goldPrice') == 0 ? 'Enter the gold price to compare with the nisab.' : (due == 0 ? 'Your wealth is below the nisab, so zakat is not due.' : 'Pay this to those who deserve it (9:60).'), style: TextStyle(color: c.textSecondary, height: 1.4)),
+                  Text(_v('goldPrice') == 0 ? 'أدخلي سعر الذهب لمقارنة أموالك بالنصاب.' : (due == 0 ? 'أموالك دون النصاب، فلا تجب فيها الزكاة.' : 'تُصرف الزكاة إلى مستحقيها المذكورين في الآية 60 من سورة التوبة.'), style: TextStyle(color: c.textSecondary, height: 1.4)),
                 ]),
               ),
               const SizedBox(height: 10),
-              Text('A simple estimate only. For gold, silver and special cases, ask a scholar.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+              Text('هذا تقدير تقريبي. ولأحكام الذهب والفضة والحالات الخاصة، اسألي عالمًا موثوقًا.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
             ]),
           ),
         ),
