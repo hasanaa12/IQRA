@@ -108,7 +108,7 @@ class _VerseActions extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${sr.en} · $s:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                Text('${sr.ar} · $s:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                 Text('Juz ${ay.juz} · Page ${ay.page}${ay.sajda ? ' · Sajdah verse' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
               ]),
             ),
@@ -126,7 +126,7 @@ class _VerseActions extends StatelessWidget {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
           showToast(context, 'تم نسخ الآية');
         }),
-        action(Icons.image_rounded, 'مشاركة كصورة', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
+        action(Icons.image_rounded, 'مشاركة كصورة', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.ar} $s:$a', surah: s)),
         action(Icons.ios_share_rounded, 'مشاركة النص', () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
@@ -160,7 +160,7 @@ class _StudyPanelState extends State<StudyPanel> {
           ),
           Expanded(
             child: Column(children: [
-              Text('${sr.en} · ${widget.s}:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              Text('${sr.ar} · ${widget.s}:$a', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               Text(sr.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 15)),
             ]),
           ),
@@ -366,7 +366,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
         final c = ctx.c;
         return AlertDialog(
           backgroundColor: c.bg,
-          title: Text('Loop ${Quran.I.surah(s).en} from verse $a'),
+          title: Text('Loop ${Quran.I.surah(s).ar} from verse $a'),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('إلى الآية', style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
