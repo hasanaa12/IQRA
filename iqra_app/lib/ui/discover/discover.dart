@@ -23,7 +23,7 @@ class DiscoverScreen extends StatelessWidget {
     final shelves = content.shelves;
     final saved = store.favs;
     return LargePage(
-      title: 'Discover',
+      title: 'اكتشف',
       subtitle: '${content.stories.length} stories · ${content.hadith.length} hadith · guides, duas and more',
       slivers: [
         SliverToBoxAdapter(
@@ -39,7 +39,7 @@ class DiscoverScreen extends StatelessWidget {
                 child: Row(children: [
                   Icon(Icons.search_rounded, color: c.textSecondary),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('Stories, hadith, duas, names…', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 15))),
+                  Expanded(child: Text('قصص وأحاديث وأدعية وأسماء…', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 15))),
                 ]),
               ),
             ),
@@ -50,8 +50,8 @@ class DiscoverScreen extends StatelessWidget {
           child: Shelf(height: 112, gap: 12, children: [
             _Tile('Morning adhkar', 'أذكار الصباح', Icons.wb_twilight_rounded, 1, () => _push(context, const AdhkarScreen(kind: 'morning'))),
             _Tile('Evening adhkar', 'أذكار المساء', Icons.nights_stay_rounded, 3, () => _push(context, const AdhkarScreen(kind: 'evening'))),
-            _Tile('After the prayer', 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'after completing the prayer', heading: 'After the prayer'))),
-            _Tile('Before sleep', 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'before sleeping', heading: 'Before you sleep'))),
+            _Tile('بعد الصلاة', 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'after completing the prayer', heading: 'After the prayer'))),
+            _Tile('قبل النوم', 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'before sleeping', heading: 'Before you sleep'))),
             _Tile('All duas', 'حصن المسلم', Icons.favorite_rounded, 9, () => _push(context, const HisnScreen())),
           ]),
         ),
@@ -156,7 +156,7 @@ class DiscoverScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Text('${saved.length} saved item${saved.length == 1 ? '' : 's'} · tap to open', style: TextStyle(color: c.textSecondary)),
+              child: Text('${saved.length} عناصر محفوظة · اضغط للفتح', style: TextStyle(color: c.textSecondary)),
             ),
           ),
         ],
