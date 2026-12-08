@@ -672,13 +672,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       value: store.transliteration,
                       onChanged: (v) => store.transliteration = v,
                     ),
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Memorisation mode'),
-                      subtitle: const Text('Hides the Arabic until you tap it'),
-                      value: store.hifzMode,
-                      onChanged: (v) => store.hifzMode = v,
-                    ),
                   ])),
                 ),
               ),
@@ -702,14 +695,12 @@ class _VerseTile extends StatefulWidget {
 }
 
 class _VerseTileState extends State<_VerseTile> {
-  bool _revealed = false;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final store = context.watch<AppStore>();
     final ay = widget.ayah;
-    final hidden = store.hifzMode && !_revealed;
     final active = widget.playing || widget.selected;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
@@ -736,7 +727,6 @@ class _VerseTileState extends State<_VerseTile> {
                   child: Text('${ay.n}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: active ? c.onAccent : c.textSecondary)),
                 ),
                 const Spacer(),
-                if (store.memorised.contains('${ay.surah}:${ay.n}')) Icon(Icons.check_circle_rounded, size: 18, color: c.accent),
                 if (store.isBookmarked(ay.surah, ay.n)) Padding(padding: const EdgeInsets.only(left: 6), child: Icon(Icons.bookmark_rounded, size: 18, color: c.accent)),
                 IconButton(
                   visualDensity: VisualDensity.compact,
@@ -745,27 +735,13 @@ class _VerseTileState extends State<_VerseTile> {
                 ),
               ]),
               const SizedBox(height: 8),
-              GestureDetector(
-                onTap: hidden ? () => setState(() => _revealed = true) : widget.onTap,
-                child: Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    child: hidden
-                        ? Container(
-                            key: const ValueKey('hidden'),
-                            height: 54,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(12)),
-                            child: Text('Tap to reveal', style: TextStyle(color: c.textSecondary)),
-                          )
-                        : (store.wordByWord
-                            ? WordGrid(key: const ValueKey('wbw'), ayah: ay, fontSize: store.arabicSize)
-                            : LiveVerse(key: const ValueKey('shown'), ayah: ay, fontSize: store.arabicSize, height: 1.95, align: WrapAlignment.start)),
-                  ),
-                ),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: store.wordByWord
+                    ? WordGrid(ayah: ay, fontSize: store.arabicSize)
+                    : LiveVerse(ayah: ay, fontSize: store.arabicSize, height: 1.95, align: WrapAlignment.start),
               ),
-              if (store.transliteration && !hidden) Transliteration(ayah: ay),
+              if (store.transliteration) Transliteration(ayah: ay),
               if (widget.translation.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(widget.translation, style: TextStyle(fontSize: store.translationSize, height: 1.5, color: c.textSecondary)),
@@ -807,7 +783,6 @@ class _SidePanel extends StatelessWidget {
             act(Icons.loop_rounded, 'Loop a range', () => showLoopDialog(context, ref.s, ref.a)),
             act(store.isBookmarked(ref.s, ref.a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, 'Bookmark', () => store.toggleBookmark(ref.s, ref.a), on: store.isBookmarked(ref.s, ref.a)),
             act(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, 'Favourite', () => store.toggleFav(key), on: store.isFav(key)),
-            act(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, 'Memorised', () => store.toggleMemorised(key), on: store.memorised.contains(key)),
             act(Icons.image_rounded, 'Share as image', () {
               final a = Quran.I.ayah(ref.s, ref.a);
               showShareCard(context, arabic: a.ar, translation: context.read<TranslationModel>().text(a), reference: '${Quran.I.surah(ref.s).en} $key', surah: ref.s);
