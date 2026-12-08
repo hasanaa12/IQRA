@@ -18,7 +18,7 @@ class PlanScreen extends StatelessWidget {
     final store = context.watch<AppStore>();
     final plan = KhatamPlan.from(store);
     return LargePage(
-      title: 'Khatam plan',
+      title: 'خطة ختم القرآن',
       subtitle: plan == null ? 'Finish the Qur’an in a time you choose' : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
       maxWidth: 760,
       slivers: [
@@ -104,7 +104,7 @@ class _Active extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: () => openReader(context, surah: first.surah, ayah: first.ayah, page: _nextUnread(read, from, to), mushaf: true),
                   icon: const Icon(Icons.menu_book_rounded),
-                  label: const Text('Read now'),
+                  label: const Text('اقرأ الآن'),
                   style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13)),
                 ),
             ]),
@@ -145,22 +145,22 @@ class _Active extends StatelessWidget {
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: const Text('Stop this plan?'),
-                  content: const Text('Your reading history stays; only the plan and its progress bar are removed.'),
+                  title: const Text('هل تريد إيقاف هذه الخطة؟'),
+                  content: const Text('سيبقى سجل قراءتك، وسيتم حذف الخطة ومؤشر تقدمها فقط.'),
                   actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Keep it')),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('الاحتفاظ بها')),
                     TextButton(
                       onPressed: () {
                         store.clearPlan();
                         Navigator.pop(ctx);
                       },
-                      child: const Text('Stop plan'),
+                      child: const Text('إيقاف الخطة'),
                     ),
                   ],
                 ),
               ),
               icon: const Icon(Icons.stop_circle_outlined),
-              label: const Text('Stop plan'),
+              label: const Text('إيقاف الخطة'),
             ),
           ),
         ]),
