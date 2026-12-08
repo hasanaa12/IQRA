@@ -69,7 +69,7 @@ class TodayScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final items = <(String, IconData, VoidCallback)>[
-      ('القرآن الكريم', Icons.menu_book_rounded, () => openReader(context)),
+      ('القرآن الكريم', Icons.menu_book_rounded, () => openReader(context, surah: 1)),
       ('الأذكار وحصن المسلم', Icons.volunteer_activism_rounded, () => _open(context, const DiscoverScreen())),
       ('المسبحة والتسابيح', Icons.touch_app_rounded, () => _open(context, const TasbihScreen())),
       ('مواقيت الصلاة', Icons.access_time_rounded, () => _open(context, const PrayerScreen())),
