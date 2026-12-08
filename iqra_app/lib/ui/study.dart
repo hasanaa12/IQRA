@@ -366,13 +366,13 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
         final c = ctx.c;
         return AlertDialog(
           backgroundColor: c.bg,
-          title: Text('Loop ${Quran.I.surah(s).ar} from verse $a'),
+          title: Text('تكرار سورة ${Quran.I.surah(s).ar} بدءًا من الآية $a'),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('إلى الآية', style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: to,
-              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text('Verse $v'))],
+              items: [for (var v = a; v <= math.min(count, a + 29); v++) DropdownMenuItem(value: v, child: Text('الآية $v'))],
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),
@@ -380,7 +380,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
             DropdownButton<int>(
               isExpanded: true,
               value: times,
-              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? 'حتى أوقفه' : '$t times'))],
+              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? 'حتى أوقفه' : '$t مرات'))],
               onChanged: (v) => setState(() => times = v ?? times),
             ),
           ]),
