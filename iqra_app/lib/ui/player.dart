@@ -152,7 +152,7 @@ class DesktopNowPlaying extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${Quran.I.surah(v.s).en} · verse ${v.a}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                        Text('${Quran.I.surah(v.s).ar} · verse ${v.a}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                         Text(audio.error ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
                             textDirection: audio.error != null ? TextDirection.ltr : TextDirection.rtl,
                             style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 13, fontFamily: audio.error != null ? null : kArabicFont)),
@@ -223,7 +223,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
     for (var i = 1; i < list.length; i++) {
       if (list[i] != list[i - 1] + 1) consecutive = false;
     }
-    final ref = list.length == 1 ? '${sr.en} $surah:${list.first}' : (consecutive ? '${sr.en} $surah:${list.first}–${list.last}' : '${sr.en} $surah:${list.join(', ')}');
+    final ref = list.length == 1 ? '${sr.ar} $surah:${list.first}' : (consecutive ? '${sr.ar} $surah:${list.first}–${list.last}' : '${sr.ar} $surah:${list.join(', ')}');
     showShareCard(context, arabic: ayahs.map((a) => a.ar).join(' '), translation: ayahs.map((a) => tr.text(a)).join(' '), reference: ref, surah: surah, subtitle: 'Recited by ${reciterName(context.read<AppStore>().reciter)}');
   }
 
