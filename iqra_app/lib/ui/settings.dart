@@ -112,7 +112,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverToBoxAdapter(
           child: group('القراءة', [
             ListTile(
-              title: const Text('الترجمة',
+              title: const Text('الترجمة'),
               subtitle: Text(Quran.I.translations.firstWhere((t) => t.id == s.translationId, orElse: () => Quran.I.translations.first).name),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickTranslation(context),
@@ -127,7 +127,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverToBoxAdapter(
           child: group('الصوتيات', [
             ListTile(
-              title: const Text('القارئ',
+              title: const Text('القارئ'),
               subtitle: Text(reciterName(s.reciter)),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickReciter(context),
@@ -141,13 +141,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverToBoxAdapter(
           child: group('الصلاة', [
             ListTile(
-              title: const Text('المدينة وطريقة الحساب',
+              title: const Text('المدينة وطريقة الحساب'),
               subtitle: Text(s.place == null ? 'غير محدد' : '${s.place!.name}${s.place!.country.isEmpty ? '' : ', ${s.place!.country}'}'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => push(const PrayerScreen()),
             ),
             SwitchListTile(
-              title: const Text('تذكيرات مواقيت الصلاة',
+              title: const Text('تذكيرات مواقيت الصلاة'),
               subtitle: Text(s.place == null ? 'اختاري مدينة أولًا' : 'إشعار عند دخول وقت كل صلاة'),
               value: s.notifyPrayers && s.place != null,
               onChanged: s.place == null
@@ -161,7 +161,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
             ),
             SwitchListTile(
-              title: const Text('تشغيل الأذان',
+              title: const Text('تشغيل الأذان'),
               subtitle: const Text('يُشغّل الأذان مع كل تذكير'),
               value: s.adhan,
               onChanged: (v) => s.adhan = v,
@@ -232,7 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ]),
               ),
             ListTile(
-              title: const Text('تعديل التاريخ الهجري',
+              title: const Text('تعديل التاريخ الهجري'),
               subtitle: Text(s.hijriAdjust == 0 ? 'بحسب الحساب. عدّلي يومًا إذا اختلفت رؤية الهلال في منطقتك.' : '${s.hijriAdjust > 0 ? '+' : ''}${s.hijriAdjust} ${s.hijriAdjust.abs() == 1 ? 'يوم عن' : 'أيام عن'} التاريخ المحسوب'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(onPressed: s.hijriAdjust <= -2 ? null : () => s.hijriAdjust = s.hijriAdjust - 1, icon: const Icon(Icons.remove_circle_outline_rounded)),
@@ -240,19 +240,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
             ),
             ListTile(
-              title: const Text('تذكير بآية اليوم',
+              title: const Text('تذكير بآية اليوم'),
               subtitle: Text(s.dailyVerseAt < 0 ? 'إيقاف' : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} يوميًا'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickVerseTime(context),
             ),
             if ((s.notifyPrayers && s.place != null) || s.dailyVerseAt >= 0)
-              ListTile(title: const Text('إرسال إشعار تجريبي', trailing: const Icon(Icons.notifications_active_outlined), onTap: () => PrayerNotifier.test(adhan: s.adhan, sound: s.adhanSound, file: s.adhanFile)),
+              ListTile(title: const Text('إرسال إشعار تجريبي'), trailing:  const Icon(Icons.notifications_active_outlined), onTap: () => PrayerNotifier.test(adhan: s.adhan, sound: s.adhanSound, file: s.adhanFile)),
           ]),
         ),
         SliverToBoxAdapter(
           child: group('بياناتك', [
             ListTile(
-              title: const Text('نسخ نسخة احتياطية',
+              title: const Text('نسخ نسخة احتياطية'),
               subtitle: const Text('العلامات المرجعية والملاحظات والتقدم والإعدادات في نص يمكنك الاحتفاظ به'),
               trailing: const Icon(Icons.copy_all_rounded),
               onTap: () async {
@@ -261,7 +261,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
             ListTile(
-              title: const Text('استعادة نسخة احتياطية',
+              title: const Text('استعادة نسخة احتياطية'),
               subtitle: const Text('الصقي نسخة احتياطية نسختِها سابقًا'),
               trailing: const Icon(Icons.restore_rounded),
               onTap: () => _restoreDialog(context),
@@ -340,13 +340,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('استعادة نسخة احتياطية',
+        title: const Text('استعادة نسخة احتياطية'),
         content: SizedBox(
           width: 420,
           child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: 'الصقي نص النسخة الاحتياطية هنا')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء'),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')), 
           FilledButton(
             onPressed: () {
               try {
@@ -357,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 showToast(ctx, 'هذا النص ليس نسخة احتياطية صالحة لتطبيق اليقين');
               }
             },
-            child: const Text('استعادة',
+            child: const Text('استعادة'),
           ),
         ],
       ),
