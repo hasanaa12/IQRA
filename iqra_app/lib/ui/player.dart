@@ -145,14 +145,14 @@ class DesktopNowPlaying extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(10)),
           clipBehavior: Clip.antiAlias,
           child: v == null
-              ? Center(child: Text('IQRA', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, letterSpacing: 4)))
+              ? Center(child: Text('اليقين', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, letterSpacing: 4)))
               : Stack(children: [
                   Row(children: [
                     SurahArt(surah: v.s, size: 52, showName: false, radius: 0),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${Quran.I.surah(v.s).ar} · verse ${v.a}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                        Text('${Quran.I.surah(v.s).ar} · الآية ${v.a}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                         Text(audio.error ?? (ay == null ? '' : ay.ar), maxLines: 1, overflow: TextOverflow.ellipsis,
                             textDirection: audio.error != null ? TextDirection.ltr : TextDirection.rtl,
                             style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 13, fontFamily: audio.error != null ? null : kArabicFont)),
