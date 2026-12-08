@@ -21,7 +21,7 @@ class _Playlist {
 final _playlists = <_Playlist>[
   _Playlist('جزء عمّ', 'جزء عم', 'الجزء الأخير من القرآن، سورةً سورة', [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], 3),
   _Playlist('قبل النوم', 'قبل النوم', 'سور الملك والسجدة والإخلاص والفلق والناس', [67, 32, 112, 113, 114], 7),
-  _Playlist('Friday', 'الجمعة', 'سورة الكهف، ويُستحب قراءتها يوم الجمعة', [18], 1),
+  _Playlist('الجمعة', 'الجمعة', 'سورة الكهف، ويُستحب قراءتها يوم الجمعة', [18], 1),
   _Playlist('ما يرقّق القلوب', 'تلين القلوب', 'تذكير بالرحمة والآخرة', [55, 56, 67, 75, 78, 81, 82, 99, 101], 5),
   _Playlist('قصص الأنبياء', 'قصص الأنبياء', 'يوسف ومريم وإبراهيم ونوح والأنبياء', [12, 19, 14, 71, 21], 9),
   _Playlist('سور قصيرة للصلاة', 'قصار السور', 'سهلة الحفظ والقراءة في الصلاة', [112, 113, 114, 108, 110, 103, 105, 106, 107, 109, 111], 11),
@@ -69,7 +69,7 @@ class _ListenScreenState extends State<ListenScreen> {
               child: _NowCard(audio: audio),
             ),
           ),
-        const SliverToBoxAdapter(child: SectionHeader('Playlists')),
+        const SliverToBoxAdapter(child: SectionHeader('قوائم التشغيل')),
         SliverToBoxAdapter(
           child: Shelf(height: 176, gap: 14, children: [
             for (final p in _playlists)
@@ -79,7 +79,7 @@ class _ListenScreenState extends State<ListenScreen> {
                 scale: 0.97,
                 hover: false,
                 child: ColorTile(
-                  seed: p.seed,
+                  seed: 1,
                   width: 230,
                   height: 176,
                   radius: 20,
@@ -99,7 +99,7 @@ class _ListenScreenState extends State<ListenScreen> {
                       const Spacer(),
                       Text(p.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
                       const SizedBox(height: 3),
-                      Text('${p.surahs.length} surah${p.surahs.length == 1 ? '' : 's'}', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
+                      Text('${p.surahs.length} سورة', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
                 ),
@@ -122,7 +122,7 @@ class _ListenScreenState extends State<ListenScreen> {
             ]),
           ),
         ],
-        const SliverToBoxAdapter(child: SectionHeader('Reciters')),
+        const SliverToBoxAdapter(child: SectionHeader('القراء')),
         SliverToBoxAdapter(
           child: Shelf(height: 138, gap: 16, children: [
             for (var i = 0; i < kReciters.length; i++)
@@ -134,7 +134,7 @@ class _ListenScreenState extends State<ListenScreen> {
                 onTap: () {
                   store.reciter = kReciters[i].$1;
                   _refresh();
-                  showToast(context, '${kReciters[i].$2} selected');
+                  showToast(context, 'تم اختيار ${kReciters[i].$2}');
                 },
               ),
           ]),
@@ -159,8 +159,8 @@ class _ListenScreenState extends State<ListenScreen> {
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(s.en, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
-                        Text('${s.meaning} · ${s.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+                        Text(s.ar, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: playing ? c.accent : c.text)),
+                        Text('${s.meaning} · ${s.ayahs.length} آية', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                       ]),
                     ),
                     if (full) Icon(Icons.download_done_rounded, size: 19, color: c.textSecondary) else if (cached > 0) Text('$cached/${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 12)),
@@ -194,8 +194,8 @@ class _NowCard extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'قيد التشغيل الآن', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
-            Text(s.en, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+            Text(audio.queueTitle != null ? 'قائمة التشغيل · ${audio.queueTitle}' : 'قيد التشغيل الآن', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+            Text(s.ar, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
             Text('الآية ${v.a} من ${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),
@@ -222,7 +222,8 @@ class _ReciterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final (a, b) = artColors(index * 7 + 3);
+    final a = c.accent;
+    final b = c.accent.withValues(alpha: 0.72);
     return Pressable(
       onTap: onTap,
       radius: 70,
@@ -238,7 +239,7 @@ class _ReciterChip extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: selected ? c.accent : Colors.transparent, width: 3),
-              boxShadow: [BoxShadow(color: a.withValues(alpha: 0.3), blurRadius: 14, offset: const Offset(0, 6))],
+              boxShadow: [BoxShadow(color: a.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 4))],
             ),
             child: Stack(alignment: Alignment.center, children: [
               Positioned.fill(child: CustomPaint(painter: GradientPainter.linear([a, b], radius: 40))),
