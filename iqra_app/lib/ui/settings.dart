@@ -52,12 +52,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
-          child: group('Theme', [
+          child: group('المظهر', [
             Builder(builder: (context) {
               final dark = resolveTheme(s.theme, MediaQuery.platformBrightnessOf(context)).colors.dark;
               return ListTile(
                 title: const Text('الوضع الداكن'),
-                subtitle: Text(dark ? 'On. Tap to go back to a light look.' : 'Off. Tap for a dark look that is easier on the eyes at night.'),
+                subtitle: Text(dark ? 'مفعّل. اضغطي للعودة إلى المظهر الفاتح.' : 'متوقف. اضغطي لتفعيل المظهر الداكن المريح ليلًا.'),
                 trailing: const ThemeToggleButton(),
                 onTap: () => ThemeWave.run(context, () => s.toggleDark(MediaQuery.platformBrightnessOf(context))),
               );
@@ -66,7 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Padding(
               padding: const EdgeInsets.all(14),
               child: Wrap(spacing: 12, runSpacing: 12, children: [
-                _ThemeChip(id: 'auto', name: 'Auto', colors: resolveTheme('auto', MediaQuery.platformBrightnessOf(context)).colors, selected: s.theme == 'auto', onTap: () => s.theme = 'auto'),
+                _ThemeChip(id: 'auto', name: 'تلقائي', colors: resolveTheme('auto', MediaQuery.platformBrightnessOf(context)).colors, selected: s.theme == 'auto', onTap: () => s.theme = 'auto'),
                 for (final t in kThemes) _ThemeChip(id: t.id, name: t.name, colors: t.colors, selected: s.theme == t.id, onTap: () => s.theme = t.id),
               ]),
             ),
@@ -96,7 +96,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
             ),
             SwitchListTile(title: const Text('زر الوصول السريع'), subtitle: const Text('A small floating button on every screen of the phone: light/dark, search, home and settings. Drag it where you like.'), value: s.uiInt('qa', 1) == 1, onChanged: (v) => s.setUiInt('qa', v ? 1 : 0)),
-            SwitchListTile(title: const Text('حركات هادئة'), subtitle: const Text('Cards glide in, pages turn smoothly'), value: s.motion, onChanged: (v) => s.motion = v),
+            SwitchListTile(title: const Text('حركات هادئة'), subtitle: const Text('انتقالات هادئة للبطاقات والصفحات'), value: s.motion, onChanged: (v) => s.motion = v),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -104,13 +104,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 2),
                 Text('Automatic keeps everything smooth by itself and drops the fancy reveals on a device that struggles. Light is the smoothest on older hardware. Full adds the frosted-glass blur on a computer with a good graphics chip.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
                 const SizedBox(height: 10),
-                Segmented(items: const ['Automatic', 'Full', 'Light'], index: s.effects.clamp(0, 2), onChanged: (i) => s.effects = i),
+                Segmented(items: const ['تلقائي', 'كامل', 'خفيف'], index: s.effects.clamp(0, 2), onChanged: (i) => s.effects = i),
               ]),
             ),
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Reading', [
+          child: group('القراءة', [
             ListTile(
               title: const Text('الترجمة',
               subtitle: Text(Quran.I.translations.firstWhere((t) => t.id == s.translationId, orElse: () => Quran.I.translations.first).name),
@@ -120,12 +120,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SwitchListTile(title: const Text('إظهار الترجمة أسفل الآيات'), value: s.showTranslation, onChanged: (v) => s.showTranslation = v),
             ListTile(title: const Text('حجم الخط العربي'), subtitle: Slider(min: 22, max: 48, value: s.arabicSize.clamp(22, 48), onChanged: (v) => s.arabicSize = v)),
             ListTile(title: const Text('حجم خط الترجمة'), subtitle: Slider(min: 13, max: 26, value: s.translationSize.clamp(13, 26), onChanged: (v) => s.translationSize = v)),
-            SwitchListTile(title: const Text('فتح عرض صفحات المصحف'), subtitle: const Text('Otherwise opens verse by verse'), value: s.mushafView, onChanged: (v) => s.mushafView = v),
-            ListTile(title: const Text('خطة ختم القرآن'), subtitle: Text(s.plan == null ? 'Finish the Qur’an in a time you choose' : 'A plan is in progress'), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => push(const PlanScreen())),
+            SwitchListTile(title: const Text('فتح عرض صفحات المصحف'), subtitle: const Text('وإلا فسيُفتح عرض الآيات آيةً آية'), value: s.mushafView, onChanged: (v) => s.mushafView = v),
+            ListTile(title: const Text('خطة ختم القرآن'), subtitle: Text(s.plan == null ? 'أكملي ختم القرآن خلال المدة التي تختارينها' : 'توجد خطة ختم جارية'), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => push(const PlanScreen())),
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Audio', [
+          child: group('الصوتيات', [
             ListTile(
               title: const Text('القارئ',
               subtitle: Text(reciterName(s.reciter)),
@@ -133,36 +133,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () => _pickReciter(context),
             ),
             SwitchListTile(title: const Text('المتابعة إلى السورة التالية'), value: s.continuous, onChanged: (v) => s.continuous = v),
-            SwitchListTile(title: const Text('Play surahs as one connected recording'), subtitle: const Text('No pauses between verses, as the reciter delivered it. Needs an internet connection; reciters without a full recording, and repeating a verse, use the verse files.'), value: s.wholeSurah, onChanged: (v) => s.wholeSurah = v),
+            SwitchListTile(title: const Text('تشغيل السورة كتسجيل متصل'), subtitle: const Text('دون فواصل بين الآيات كما تلاها القارئ. يتطلب اتصالًا بالإنترنت؛ أما التكرار والقراء الذين لا تتوفر لهم تسجيلات كاملة فيستخدمون ملفات الآيات.'), value: s.wholeSurah, onChanged: (v) => s.wholeSurah = v),
             if (Platform.isAndroid) const _PhoneControlsTile(),
-            ListTile(title: const Text('التنزيلات'), subtitle: const Text('Recitations and tafsir for offline use'), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => push(const DownloadsScreen())),
+            ListTile(title: const Text('التنزيلات'), subtitle: const Text('التلاوات والتفسير للاستخدام دون اتصال'), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => push(const DownloadsScreen())),
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Prayer', [
+          child: group('الصلاة', [
             ListTile(
               title: const Text('المدينة وطريقة الحساب',
-              subtitle: Text(s.place == null ? 'Not set' : '${s.place!.name}${s.place!.country.isEmpty ? '' : ', ${s.place!.country}'}'),
+              subtitle: Text(s.place == null ? 'غير محدد' : '${s.place!.name}${s.place!.country.isEmpty ? '' : ', ${s.place!.country}'}'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => push(const PrayerScreen()),
             ),
             SwitchListTile(
               title: const Text('تذكيرات مواقيت الصلاة',
-              subtitle: Text(s.place == null ? 'Choose a city first' : 'A notification when each prayer begins'),
+              subtitle: Text(s.place == null ? 'اختاري مدينة أولًا' : 'إشعار عند دخول وقت كل صلاة'),
               value: s.notifyPrayers && s.place != null,
               onChanged: s.place == null
                   ? null
                   : (v) async {
                       if (v) {
                         final ok = await PrayerNotifier.requestPermission();
-                        if (!ok && context.mounted) showToast(context, 'Notifications are turned off for IQRA in system settings');
+                        if (!ok && context.mounted) showToast(context, 'الإشعارات معطّلة لتطبيق اليقين من إعدادات الجهاز');
                       }
                       s.notifyPrayers = v;
                     },
             ),
             SwitchListTile(
               title: const Text('تشغيل الأذان',
-              subtitle: const Text('The call to prayer sounds with each reminder'),
+              subtitle: const Text('يُشغّل الأذان مع كل تذكير'),
               value: s.adhan,
               onChanged: (v) => s.adhan = v,
             ),
@@ -170,7 +170,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Remind me for', style: TextStyle(color: context.c.textSecondary, fontSize: 13)),
+                  Text('ذكّريني عند', style: TextStyle(color: context.c.textSecondary, fontSize: 13)),
                   const SizedBox(height: 6),
                   Wrap(spacing: 8, runSpacing: 6, children: [
                     for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'])
@@ -205,7 +205,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ChoiceChip(
                       avatar: const Icon(Icons.folder_open_rounded, size: 18),
-                      label: Text(s.adhanSound == 0 && s.adhanFile != null ? 'My own' : 'Choose my own…'),
+                      label: Text(s.adhanSound == 0 && s.adhanFile != null ? 'ملفي الصوتي' : 'اختيار ملف صوتي…'),
                       selected: s.adhanSound == 0,
                       showCheckmark: false,
                       selectedColor: context.c.accent.withValues(alpha: 0.2),
@@ -220,7 +220,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           'Madinah: the call to prayer from the Prophet\'s Mosque, by ejaz215 (CC BY 3.0)',
                           'Casablanca: the Hassan II Mosque, by Fraguando (CC BY-SA 4.0)',
                           'Ramadan: a mosque call during Ramadan, by daSupremo (CC BY-SA 4.0)',
-                          'Calm: "Beautiful adhan" by Adam-synagda (CC0)',
+                          'Calm: "أذان جميل" by Adam-synagda (CC0)',
                           'Classic: recorded by Aaqib Azeez (CC BY-SA 4.0)',
                         ][(s.adhanSound - 1).clamp(0, 4)],
                         style: TextStyle(color: context.c.textSecondary, fontSize: 12.5),
@@ -233,7 +233,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ListTile(
               title: const Text('تعديل التاريخ الهجري',
-              subtitle: Text(s.hijriAdjust == 0 ? 'As calculated. Change it by a day if your local moon sighting differs.' : '${s.hijriAdjust > 0 ? '+' : ''}${s.hijriAdjust} day${s.hijriAdjust.abs() == 1 ? '' : 's'} from the calculated date'),
+              subtitle: Text(s.hijriAdjust == 0 ? 'بحسب الحساب. عدّلي يومًا إذا اختلفت رؤية الهلال في منطقتك.' : '${s.hijriAdjust > 0 ? '+' : ''}${s.hijriAdjust} day${s.hijriAdjust.abs() == 1 ? '' : 's'} from the calculated date'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(onPressed: s.hijriAdjust <= -2 ? null : () => s.hijriAdjust = s.hijriAdjust - 1, icon: const Icon(Icons.remove_circle_outline_rounded)),
                 IconButton(onPressed: s.hijriAdjust >= 2 ? null : () => s.hijriAdjust = s.hijriAdjust + 1, icon: const Icon(Icons.add_circle_outline_rounded)),
@@ -241,7 +241,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             ListTile(
               title: const Text('تذكير بآية اليوم',
-              subtitle: Text(s.dailyVerseAt < 0 ? 'Off' : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} every day'),
+              subtitle: Text(s.dailyVerseAt < 0 ? 'إيقاف' : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} every day'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickVerseTime(context),
             ),
@@ -250,19 +250,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('Your data', [
+          child: group('بياناتك', [
             ListTile(
               title: const Text('نسخ نسخة احتياطية',
-              subtitle: const Text('Bookmarks, notes, progress and settings, as text you can keep'),
+              subtitle: const Text('العلامات المرجعية والملاحظات والتقدم والإعدادات في نص يمكنك الاحتفاظ به'),
               trailing: const Icon(Icons.copy_all_rounded),
               onTap: () async {
                 await Clipboard.setData(ClipboardData(text: s.exportBackup()));
-                if (context.mounted) showToast(context, 'Backup copied. Paste it somewhere safe.');
+                if (context.mounted) showToast(context, 'نُسخت النسخة الاحتياطية. الصقيها في مكان آمن.');
               },
             ),
             ListTile(
               title: const Text('استعادة نسخة احتياطية',
-              subtitle: const Text('Paste a backup you copied before'),
+              subtitle: const Text('الصقي نسخة احتياطية نسختِها سابقًا'),
               trailing: const Icon(Icons.restore_rounded),
               onTap: () => _restoreDialog(context),
             ),
@@ -282,8 +282,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: Text('حسناء حج حمادة'),
             ),
             ListTile(
-              title: Text(up.available ? 'Update to ${up.latest}' : 'Check for updates'),
-              subtitle: Text(up.downloading ? (up.installMessage ?? 'Downloading…') : (up.checking ? 'Checking…' : (up.installMessage ?? up.message ?? 'See if a newer version is available'))),
+              title: Text(up.available ? 'Update to ${up.latest}' : 'التحقق من وجود تحديثات'),
+              subtitle: Text(up.downloading ? (up.installMessage ?? 'جارٍ التنزيل…') : (up.checking ? 'جارٍ التحقق…' : (up.installMessage ?? up.message ?? 'تحققي من توفر إصدار أحدث'))),
               trailing: up.downloading ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, value: up.progress == 0 ? null : up.progress)) : Icon(up.available ? Icons.system_update_alt_rounded : Icons.refresh_rounded),
               onTap: up.checking || up.downloading
                   ? null
@@ -311,7 +311,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _pickVerseTime(BuildContext context) {
     final s = context.read<AppStore>();
-    const options = <(String, int)>[('Off', -1), ('6:00 AM', 360), ('7:00 AM', 420), ('8:00 AM', 480), ('12:30 PM', 750), ('6:00 PM', 1080), ('9:00 PM', 1260)];
+    const options = <(String, int)>[('إيقاف', -1), ('6:00 AM', 360), ('7:00 AM', 420), ('8:00 AM', 480), ('12:30 PM', 750), ('6:00 PM', 1080), ('9:00 PM', 1260)];
     showDialog<void>(
       context: context,
       builder: (ctx) => SimpleDialog(
@@ -384,7 +384,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             radius: const BorderRadius.vertical(top: Radius.circular(22)),
             child: Column(children: [
               const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('Translation', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
-              Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('Other languages download once, then work offline.', style: TextStyle(color: c.textSecondary, fontSize: 13)))),
+              Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('تُنزّل اللغات الأخرى مرة واحدة، ثم تعمل دون اتصال.', style: TextStyle(color: c.textSecondary, fontSize: 13)))),
               Expanded(
                 child: ListView(children: [
                   for (final t in Quran.I.translations)
@@ -484,7 +484,7 @@ class _ThemeChip extends StatelessWidget {
 /// Lets the person use any audio file from the device as the adhan (copied into the app, so it keeps working).
 Future<void> _pickOwnAdhan(BuildContext context, AppStore s) async {
   try {
-    final file = await openFile(acceptedTypeGroups: const [XTypeGroup(label: 'Audio', extensions: ['mp3', 'ogg', 'm4a', 'wav', 'aac', 'opus', 'flac'])]);
+    final file = await openFile(acceptedTypeGroups: const [XTypeGroup(label: 'الصوتيات', extensions: ['mp3', 'ogg', 'm4a', 'wav', 'aac', 'opus', 'flac'])]);
     if (file == null) return;
     final dir = await getApplicationSupportDirectory();
     final ext = file.name.contains('.') ? file.name.split('.').last.toLowerCase() : 'mp3';
@@ -495,7 +495,7 @@ Future<void> _pickOwnAdhan(BuildContext context, AppStore s) async {
     PrayerNotifier.setSound(0, path: dest.path);
     AdhanPlayer.play(sound: 0, file: dest.path);
   } catch (e) {
-    if (context.mounted) showToast(context, 'Could not use that file ($e)');
+    if (context.mounted) showToast(context, 'تعذّر استخدام هذا الملف ($e)');
   }
 }
 
@@ -551,7 +551,7 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
           final failed = st.startsWith('Could not');
           return ListTile(
             leading: Icon(off || failed ? Icons.notifications_off_rounded : Icons.lock_clock_rounded, color: off || failed ? Colors.orange : c.accent),
-            title: const Text('Lock-screen and notification controls'),
+            title: const Text('أدوات التحكم في شاشة القفل والإشعارات'),
             subtitle: Text(
               failed
                   ? 'Not available: ${st.replaceFirst('Could not start: ', '')}'
@@ -566,7 +566,7 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
       ),
       ListTile(
         leading: Icon(Icons.battery_saver_rounded, color: c.accent),
-        title: const Text('Keep playing in the background'),
+        title: const Text('استمرار التشغيل في الخلفية'),
         subtitle: const Text('If your phone stops the recitation, or misses the adhan, when the screen is off: open this page and set IQRA to Unrestricted (or Do not optimise).'),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: PhoneSetup.openBatterySettings,
