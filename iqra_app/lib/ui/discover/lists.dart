@@ -45,15 +45,15 @@ class ShelfScreen extends StatelessWidget {
         return c != 0 ? c : position[a]!.compareTo(position[b]!);
       });
     return LargePage(
-      title: shelf['title'] as String,
-      subtitle: shelf['blurb'] as String?,
+      title: (shelf['ar'] as String?) ?? (shelf['title'] as String),
+      subtitle: null,
       maxWidth: 900,
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 6, 24, 6),
             child: Text(
-              'Written for IQRA from the Qur’an, Sahih al-Bukhari, Sahih Muslim and the classical biographies. Where a detail comes from the biographies rather than the two Sahihs, the story says so.',
+              'محتوى مستند إلى القرآن الكريم وصحيحي البخاري ومسلم وكتب السيرة والتراجم، مع بيان مواضع النقل من كتب السير.',
               style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.45),
             ),
           ),
@@ -88,7 +88,7 @@ class _HadithScreenState extends State<HadithScreen> {
   Widget build(BuildContext context) {
     final all = [for (final h in Content.I.hadith) h as Map<String, dynamic>];
     final list = _theme == null ? all : all.where((h) => h['theme'] == _theme).toList();
-    final title = _theme == null ? 'Hadith' : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
+    final title = _theme == null ? 'الأحاديث النبوية' : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
     return LargePage(
       title: title,
       subtitle: '${list.length} حديث · النص العربي والشرح',
@@ -96,7 +96,7 @@ class _HadithScreenState extends State<HadithScreen> {
       slivers: [
         SliverToBoxAdapter(
           child: Shelf(height: 54, gap: 8, padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8), children: [
-            Pill('All (${all.length})', selected: _theme == null, onTap: () {
+            Pill('الكل (${all.length})', selected: _theme == null, onTap: () {
               setState(() => _theme = null);
               context.read<AppStore>().setUiStr('hadithTheme', null);
             }),
@@ -136,8 +136,8 @@ class NawawiScreen extends StatelessWidget {
                   builder: (_) => HadithDetailScreen(
                     title: note != null ? note['t'] as String : 'الحديث ${h['n']}',
                     arabic: h['ar'] as String,
-                    summary: (h['en'] as String?) ?? (note != null ? note['s'] as String : ''),
-                    source: 'The Forty Hadith of an-Nawawi, hadith ${h['n']}',
+                    summary: '',
+                    source: 'الأربعون النووية · الحديث ${h['n']}',
                     explain: (h['x'] as Map?)?.cast<String, dynamic>(),
                     favKey: 'nawawi:${h['n']}',
                     number: (h['n'] as num).toInt(),
@@ -155,7 +155,7 @@ class NawawiScreen extends StatelessWidget {
                   Text('الحديث ${h['n']}${note != null ? ' · ${note['t']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 10),
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
-                  if (h['en'] != null || note != null) ...[
+                  if (false) ...[
                     const SizedBox(height: 10),
                     Text('الترجمة', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
                     const SizedBox(height: 3),
