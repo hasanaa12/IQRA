@@ -339,7 +339,7 @@ class AppStore extends ChangeNotifier {
   static const _backupKeys = [
     'bookmarks', 'favs', 'notes', 'pagesRead', 'days', 'khatams', 'salah', 'storiesRead', 'plan', 'goal',
     'tasbihTotal', 'tasbihTarget', 'quizBest', 'recentSurahs', 'theme', 'lastLight', 'lastDark', 'accent', 'tr1', 'tafsir', 'reciter', 'place', 'pmethod',
-    'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole',
+    'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole', 'wirdNotify', 'wirdAt', 'morningNotify', 'morningAt', 'eveningNotify', 'eveningAt', 'sleepNotify', 'sleepAt', 'tasbihNotify', 'tasbihAt',
   ];
 
   String exportBackup() => jsonEncode({'app': 'IQRA', 'version': 1, 'data': {for (final k in _backupKeys) if (_j.containsKey(k)) k: _j[k]}});
@@ -376,6 +376,28 @@ class AppStore extends ChangeNotifier {
   /// minutes after midnight, or -1 for off
   int get dailyVerseAt => _get('dailyVerseAt', -1);
   set dailyVerseAt(int v) => _set('dailyVerseAt', v);
+
+  // ---- daily worship reminders ----
+  bool get wirdNotify => _get('wirdNotify', true);
+  set wirdNotify(bool v) => _set('wirdNotify', v);
+  int get wirdAt => _get('wirdAt', 720);
+  set wirdAt(int v) => _set('wirdAt', v);
+  bool get morningNotify => _get('morningNotify', true);
+  set morningNotify(bool v) => _set('morningNotify', v);
+  int get morningAt => _get('morningAt', 540);
+  set morningAt(int v) => _set('morningAt', v);
+  bool get eveningNotify => _get('eveningNotify', true);
+  set eveningNotify(bool v) => _set('eveningNotify', v);
+  int get eveningAt => _get('eveningAt', 1080);
+  set eveningAt(int v) => _set('eveningAt', v);
+  bool get sleepNotify => _get('sleepNotify', true);
+  set sleepNotify(bool v) => _set('sleepNotify', v);
+  int get sleepAt => _get('sleepAt', 1380);
+  set sleepAt(int v) => _set('sleepAt', v);
+  bool get tasbihNotify => _get('tasbihNotify', true);
+  set tasbihNotify(bool v) => _set('tasbihNotify', v);
+  int get tasbihAt => _get('tasbihAt', 1020);
+  set tasbihAt(int v) => _set('tasbihAt', v);
 
   // ---- layout ----
   bool get sidebarCollapsed => _get('sidebarCollapsed', false);
