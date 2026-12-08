@@ -360,7 +360,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     if (MediaQuery.of(context).size.width < 520)
                       IconButton(
                         onPressed: () => _switchMode(!_mushaf),
-                        tooltip: _mushaf ? 'Verse by verse' : 'Mushaf pages',
+                        tooltip: _mushaf ? 'آيةً آية' : 'صفحات المصحف',
                         icon: Icon(_mushaf ? Icons.view_agenda_outlined : Icons.menu_book_rounded),
                       )
                     else
@@ -377,7 +377,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       },
                       icon: Icon(Icons.play_circle_fill_rounded, color: c.accent, size: 30),
                     ),
-                    if (_mushaf) IconButton(onPressed: () => store.readerFocus = true, tooltip: 'Focus: hide this bar (F)', icon: const Icon(Icons.fullscreen_rounded)),
+                    if (_mushaf) IconButton(onPressed: () => store.readerFocus = true, tooltip: 'وضع التركيز: إخفاء هذا الشريط (F)', icon: const Icon(Icons.fullscreen_rounded)),
                     IconButton(onPressed: () => _readerSettings(context), icon: const Icon(Icons.text_fields_rounded)),
                     const SizedBox(width: 4),
                   ]),
@@ -399,9 +399,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 child: Column(children: [
                   _chip(Icons.arrow_back_ios_new_rounded, 'Back', () => Navigator.of(context).maybePop()),
                   const SizedBox(height: 8),
-                  _chip(Icons.fullscreen_exit_rounded, 'Show the bar (F)', () => store.readerFocus = false),
+                  _chip(Icons.fullscreen_exit_rounded, 'إظهار الشريط (F)', () => store.readerFocus = false),
                   const SizedBox(height: 8),
-                  _chip(Icons.text_fields_rounded, 'Reading settings', () => _readerSettings(context)),
+                  _chip(Icons.text_fields_rounded, 'إعدادات القراءة', () => _readerSettings(context)),
                 ]),
               ),
             ),
@@ -433,7 +433,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Go to page'),
+        title: const Text('الانتقال إلى صفحة'),
         content: TextField(controller: ctl, autofocus: true, keyboardType: TextInputType.number, decoration: const InputDecoration(hintText: '1 – 604'), onSubmitted: (_) {
           final p = int.tryParse(ctl.text.trim());
           Navigator.pop(ctx);
@@ -633,42 +633,42 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     if (_mushaf)
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Compact reading'),
-                        subtitle: const Text('Hides the top bar so the whole page is as big as it can be (F)'),
+                        title: const Text('القراءة المدمجة'),
+                        subtitle: const Text('يُخفي الشريط العلوي لتظهر الصفحة بأكبر مساحة ممكنة (F)'),
                         value: store.readerFocus,
                         onChanged: (v) => store.readerFocus = v,
                       ),
                     if (_mushaf && MediaQuery.of(ctx).size.width > 700) ...[
-                      Text('Page size', style: TextStyle(color: c.textSecondary)),
+                      Text('حجم الصفحة', style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Segmented(
-                        items: const ['Fit', 'Large', 'Extra large'],
+                        items: const ['Fit', 'Large', 'كبير جدًا'],
                         index: store.mushafZoom >= 1.4 ? 2 : (store.mushafZoom > 1.05 ? 1 : 0),
                         onChanged: (i) => store.mushafZoom = const [1.0, 1.25, 1.5][i],
                       ),
                       const SizedBox(height: 14),
                     ],
-                    Text('Arabic size', style: TextStyle(color: c.textSecondary)),
+                    Text('حجم الخط العربي', style: TextStyle(color: c.textSecondary)),
                     Slider(min: 22, max: 48, value: store.arabicSize.clamp(22, 48), onChanged: (v) => store.arabicSize = v),
-                    Text('Translation size', style: TextStyle(color: c.textSecondary)),
+                    Text('حجم خط الترجمة', style: TextStyle(color: c.textSecondary)),
                     Slider(min: 13, max: 26, value: store.translationSize.clamp(13, 26), onChanged: (v) => store.translationSize = v),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Show translation'),
+                      title: const Text('إظهار الترجمة'),
                       value: store.showTranslation,
                       onChanged: (v) => store.showTranslation = v,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Word by word'),
-                      subtitle: const Text('Meaning and transliteration under every word'),
+                      title: const Text('كلمة بكلمة'),
+                      subtitle: const Text('المعنى واللفظ اللاتيني أسفل كل كلمة'),
                       value: store.wordByWord,
                       onChanged: (v) => store.wordByWord = v,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Transliteration'),
-                      subtitle: const Text('Read the verse in Latin letters'),
+                      subtitle: const Text('قراءة الآية بالحروف اللاتينية'),
                       value: store.transliteration,
                       onChanged: (v) => store.transliteration = v,
                     ),
@@ -779,11 +779,11 @@ class _SidePanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 8, 4, 0),
           child: Row(children: [
-            act(Icons.play_arrow_rounded, 'Play from here', () => audio.playVerse(ref.s, ref.a, scope: PlayScope.continuous)),
-            act(Icons.loop_rounded, 'Loop a range', () => showLoopDialog(context, ref.s, ref.a)),
+            act(Icons.play_arrow_rounded, 'التشغيل من هنا', () => audio.playVerse(ref.s, ref.a, scope: PlayScope.continuous)),
+            act(Icons.loop_rounded, 'تكرار مجموعة من الآيات', () => showLoopDialog(context, ref.s, ref.a)),
             act(store.isBookmarked(ref.s, ref.a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, 'Bookmark', () => store.toggleBookmark(ref.s, ref.a), on: store.isBookmarked(ref.s, ref.a)),
             act(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, 'Favourite', () => store.toggleFav(key), on: store.isFav(key)),
-            act(Icons.image_rounded, 'Share as image', () {
+            act(Icons.image_rounded, 'مشاركة كصورة', () {
               final a = Quran.I.ayah(ref.s, ref.a);
               showShareCard(context, arabic: a.ar, translation: context.read<TranslationModel>().text(a), reference: '${Quran.I.surah(ref.s).en} $key', surah: ref.s);
             }),
