@@ -46,6 +46,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         );
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
+    Widget reminder(String title, String subtitle, bool enabled, int minute, ValueChanged<bool> setEnabled, ValueChanged<int> setMinute) => Column(children: [
+      SwitchListTile(
+        title: Text(title),
+        subtitle: Text(subtitle),
+        value: enabled,
+        onChanged: (v) async {
+          if (v) {
+            final ok = await PrayerNotifier.requestPermission();
+            if (!ok && context.mounted) showToast(context, 'فعّلي إشعارات تطبيق اليقين من إعدادات الجهاز');
+          }
+          setEnabled(v);
+          await PrayerNotifier.reschedule(s);
+        },
+      ),
+      ListTile(
+        dense: true,
+        contentPadding: const EdgeInsetsDirectional.only(start: 28, end: 18),
+        title: const Text('وقت التذكير'),
+        trailing: Text(_timeLabel(minute), style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+        onTap: () => _pickReminderTime(context, minute, (v) async {
+          setMinute(v);
+          await PrayerNotifier.reschedule(s);
+        }),
+      ),
+      const Divider1(indent: 16),
+    ]);
+
 
     return LargePage(
       title: 'الإعدادات',
@@ -136,6 +163,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SwitchListTile(title: const Text('تشغيل السورة كتسجيل متصل'), subtitle: const Text('دون فواصل بين الآيات كما تلاها القارئ. يتطلب اتصالًا بالإنترنت؛ أما التكرار والقراء الذين لا تتوفر لهم تسجيلات كاملة فيستخدمون ملفات الآيات.'), value: s.wholeSurah, onChanged: (v) => s.wholeSurah = v),
             if (Platform.isAndroid) const _PhoneControlsTile(),
             ListTile(title: const Text('التنزيلات'), subtitle: const Text('التلاوات والتفسير للاستخدام دون اتصال'), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => push(const DownloadsScreen())),
+          ]),
+        ),
+
+        SliverToBoxAdapter(
+          child: group('التذكيرات اليومية', [
+            reminder('الورد اليومي من القرآن', 'تذكير يومي لقراءة وردك', s.wirdNotify, s.wirdAt, (v) => s.wirdNotify = v, (v) => s.wirdAt = v),
+            reminder('أذكار الصباح', 'لا تنسي أذكار بداية اليوم', s.morningNotify, s.morningAt, (v) => s.morningNotify = v, (v) => s.morningAt = v),
+            reminder('أذكار المساء', 'تذكير بأذكار المساء', s.eveningNotify, s.eveningAt, (v) => s.eveningNotify = v, (v) => s.eveningAt = v),
+            reminder('أذكار النوم', 'اختمي يومك بأذكار النوم', s.sleepNotify, s.sleepAt, (v) => s.sleepNotify = v, (v) => s.sleepAt = v),
+            reminder('التسابيح', 'تذكير يومي بالتسبيح والذكر', s.tasbihNotify, s.tasbihAt, (v) => s.tasbihNotify = v, (v) => s.tasbihAt = v),
           ]),
         ),
         SliverToBoxAdapter(
@@ -307,6 +344,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ],
     );
+  }
+
+
+  static String _timeLabel(int minute) {
+    final h = (minute ~/ 60).toString().padLeft(2, '0');
+    final m = (minute % 60).toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  Future<void> _pickReminderTime(BuildContext context, int current, ValueChanged<int> save) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
+      helpText: 'اختاري وقت التذكير',
+    );
+    if (picked != null) save(picked.hour * 60 + picked.minute);
   }
 
   void _pickVerseTime(BuildContext context) {
