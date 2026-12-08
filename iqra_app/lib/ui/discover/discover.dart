@@ -45,17 +45,17 @@ class DiscoverScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Daily remembrance')),
+        const SliverToBoxAdapter(child: SectionHeader('الأذكار اليومية')),
         SliverToBoxAdapter(
           child: Shelf(height: 112, gap: 12, children: [
-            _Tile('Morning adhkar', 'أذكار الصباح', Icons.wb_twilight_rounded, 1, () => _push(context, const AdhkarScreen(kind: 'morning'))),
-            _Tile('Evening adhkar', 'أذكار المساء', Icons.nights_stay_rounded, 3, () => _push(context, const AdhkarScreen(kind: 'evening'))),
-            _Tile('بعد الصلاة', 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'after completing the prayer', heading: 'After the prayer'))),
-            _Tile('قبل النوم', 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'before sleeping', heading: 'Before you sleep'))),
-            _Tile('All duas', 'حصن المسلم', Icons.favorite_rounded, 9, () => _push(context, const HisnScreen())),
+            _Tile('أذكار الصباح', 'أذكار الصباح', Icons.wb_twilight_rounded, 1, () => _push(context, const AdhkarScreen(kind: 'morning'))),
+            _Tile('أذكار المساء', 'أذكار المساء', Icons.nights_stay_rounded, 3, () => _push(context, const AdhkarScreen(kind: 'evening'))),
+            _Tile('بعد الصلاة', 'بعد الصلاة', Icons.mosque_rounded, 5, () => _push(context, const HisnChapterByTitle(title: 'بعد إتمام الصلاة', heading: 'أذكار بعد الصلاة'))),
+            _Tile('قبل النوم', 'أذكار النوم', Icons.bedtime_rounded, 7, () => _push(context, const HisnChapterByTitle(title: 'قبل النوم', heading: 'قبل النوم'))),
+            _Tile('جميع الأدعية', 'حصن المسلم', Icons.favorite_rounded, 9, () => _push(context, const HisnScreen())),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Stories and history')),
+        const SliverToBoxAdapter(child: SectionHeader('القصص والتاريخ')),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -98,7 +98,7 @@ class DiscoverScreen extends StatelessWidget {
             }),
           ),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('The life of the Prophet ﷺ')),
+        const SliverToBoxAdapter(child: SectionHeader('سيرة النبي ﷺ')),
         SliverToBoxAdapter(
           child: Shelf(height: 214, children: [
             for (final st in content.storiesOf('sira').take(12)) StoryTile(story: st, width: 168),
@@ -108,7 +108,7 @@ class DiscoverScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: Shelf(height: 46, gap: 8, children: [
             for (final t in kHadithThemes) Pill(t.$2, onTap: () => _push(context, HadithScreen(theme: t.$1))),
-            Pill('The Forty Hadith', onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
+            Pill('الأربعون حديثًا', onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
           ]),
         ),
         SliverToBoxAdapter(child: SectionHeader('Collections', onMore: () => _push(context, const CollectionsScreen()))),
@@ -142,12 +142,12 @@ class DiscoverScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(children: [
-              _Row(Icons.checklist_rounded, 'Step-by-step guides', 'Wudu, the prayer, Friday, fasting, Eid, Umrah, Hajj', () => _push(context, const GuidesScreen())),
-              _Row(Icons.auto_awesome_rounded, 'The 99 Names of Allah', 'With meanings', () => _push(context, const NamesScreen())),
-              _Row(Icons.menu_book_rounded, 'The Forty Hadith of an-Nawawi', 'Arabic with a short summary', () => _push(context, const NawawiScreen())),
-              _Row(Icons.format_list_numbered_rounded, 'About each surah', 'A short introduction to all 114', () => _push(context, const SurahGuideScreen())),
-              _Row(Icons.event_rounded, 'Fasting through the year', 'Recommended days and their basis', () => _push(context, const FastingScreen())),
-              _Row(Icons.sentiment_satisfied_alt_rounded, 'Duas for moments', 'Waking, travelling, hardship, joy', () => _push(context, const MomentsScreen())),
+              _Row(Icons.checklist_rounded, 'أدلة خطوة بخطوة', 'الوضوء والصلاة والجمعة والصيام والعيد والعمرة والحج', () => _push(context, const GuidesScreen())),
+              _Row(Icons.auto_awesome_rounded, 'أسماء الله الحسنى', 'مع المعاني', () => _push(context, const NamesScreen())),
+              _Row(Icons.menu_book_rounded, 'الأربعون النووية', 'باللغة العربية مع ملخص موجز', () => _push(context, const NawawiScreen())),
+              _Row(Icons.format_list_numbered_rounded, 'عن كل سورة', 'مقدمة موجزة عن السور الـ114', () => _push(context, const SurahGuideScreen())),
+              _Row(Icons.event_rounded, 'الصيام على مدار العام', 'الأيام المستحب صيامها وأدلتها', () => _push(context, const FastingScreen())),
+              _Row(Icons.sentiment_satisfied_alt_rounded, 'أدعية لمختلف الأحوال', 'الاستيقاظ والسفر والشدة والفرح', () => _push(context, const MomentsScreen())),
             ]),
           ),
         ),
