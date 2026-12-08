@@ -19,7 +19,7 @@ class PlanScreen extends StatelessWidget {
     final plan = KhatamPlan.from(store);
     return LargePage(
       title: 'خطة ختم القرآن',
-      subtitle: plan == null ? 'Finish the Qur’an in a time you choose' : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
+      subtitle: plan == null ? 'أكملي ختم القرآن خلال المدة التي تختارينها' : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
       maxWidth: 760,
       slivers: [
         if (plan == null) ...[
@@ -32,7 +32,7 @@ class PlanScreen extends StatelessWidget {
               ),
             ),
           ),
-          for (final o in const [(7, 'One week', '≈ 87 pages a day'), (15, 'Two weeks', '≈ 41 pages a day'), (30, 'One month (Ramadan pace)', '≈ 21 pages a day, a juz a day'), (60, 'Two months', '≈ 11 pages a day'), (90, 'Three months', '≈ 7 pages a day'), (180, 'Six months', '≈ 4 pages a day'), (365, 'One year', '≈ 2 pages a day')])
+          for (final o in const [(7, 'أسبوع واحد', 'نحو 87 صفحة يوميًا'), (15, 'أسبوعان', 'نحو 41 صفحة يوميًا'), (30, 'شهر واحد (وتيرة رمضان)', 'نحو 21 صفحة يوميًا، جزء كل يوم'), (60, 'شهران', 'نحو 11 صفحة يوميًا'), (90, 'ثلاثة أشهر', 'نحو 7 صفحات يوميًا'), (180, 'ستة أشهر', 'نحو 4 صفحات يوميًا'), (365, 'سنة واحدة', 'نحو صفحتين يوميًا')])
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
@@ -95,10 +95,10 @@ class _Active extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(complete ? 'KHATAM COMPLETE' : 'TODAY', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+              Text(complete ? 'اكتملت الختمة' : 'TODAY', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
               const SizedBox(height: 6),
               Text(complete ? 'MashaAllah' : (from == to ? 'Page $from' : 'Pages $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-              Text(complete ? 'You finished the Qur’an on this plan.' : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
+              Text(complete ? 'أتممتِ ختم القرآن وفق هذه الخطة.' : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
               const Spacer(),
               if (!complete)
                 FilledButton.icon(
@@ -130,7 +130,7 @@ class _Active extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              behind > 0 ? 'You are $behind page${behind == 1 ? '' : 's'} behind. Read a little extra each day to catch up.' : (ahead > 0 ? 'You are $ahead page${ahead == 1 ? '' : 's'} ahead of the plan.' : 'You are right on track.'),
+              behind > 0 ? 'You are $behind page${behind == 1 ? '' : 's'} behind. Read a little extra each day to catch up.' : (ahead > 0 ? 'You are $ahead page${ahead == 1 ? '' : 's'} ahead of the plan.' : 'أنتِ ملتزمة بالخطة تمامًا.'),
               style: TextStyle(color: behind > 0 ? Colors.orange : c.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 6),
