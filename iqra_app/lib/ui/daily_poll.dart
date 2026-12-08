@@ -45,6 +45,25 @@ class DailyWorshipPoll extends StatelessWidget {
                 value: answers[item.$1] ?? false,
                 onChanged: (value) => store.setDailyPollItem(item.$1, value ?? false),
               ),
+            if (store.dailyPollHistory.length > 1) ...[
+              Divider(color: c.separator),
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: const EdgeInsets.only(bottom: 8),
+                title: Text('سجل العبادات السابقة', style: TextStyle(color: c.text, fontWeight: FontWeight.w700, fontSize: 14)),
+                subtitle: Text('عرض ما سجّلتِه في الأيام الماضية', style: TextStyle(color: c.textSecondary, fontSize: 12)),
+                children: [
+                  for (final entry in store.dailyPollHistory.entries.skip(1).take(30))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(children: [
+                        Expanded(child: Text(entry.key, style: TextStyle(color: c.text, fontWeight: FontWeight.w600))),
+                        Text('${entry.value.values.where((v) => v).length} / ${_items.length}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                      ]),
+                    ),
+                ],
+              ),
+            ],
           ],
         ),
       ),

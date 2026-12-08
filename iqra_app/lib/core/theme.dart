@@ -81,9 +81,9 @@ class ThemeDef {
 const _emerald = Color(0xFF0E7A5E);
 
 const _light = IqraColors(
-  bg: Color(0xFFFFFFFF), surface: Color(0xFFF5F5F7), surfaceAlt: Color(0xFFEBEBF0), sidebar: Color(0xFFF2F2F5),
-  text: Color(0xFF1D1D1F), textSecondary: Color(0xFF6E6E73), separator: Color(0xFFE3E3E8),
-  accent: _emerald, onAccent: Colors.white, paper: Color(0xFFFFFEFA), ink: Color(0xFF1B1B19), dark: false,
+  bg: Color(0xFFFFFBFA), surface: Color(0xFFFFF3F3), surfaceAlt: Color(0xFFF8E5E7), sidebar: Color(0xFFFFF5F5),
+  text: Color(0xFF302326), textSecondary: Color(0xFF866D72), separator: Color(0xFFEEDADD),
+  accent: Color(0xFFB96F82), onAccent: Colors.white, paper: Color(0xFFFFFDFC), ink: Color(0xFF302326), dark: false,
 );
 
 const kThemes = <ThemeDef>[
