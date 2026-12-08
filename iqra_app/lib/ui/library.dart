@@ -20,7 +20,7 @@ class LibraryScreen extends StatefulWidget {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  late int _tab = context.read<AppStore>().uiInt('libraryTab', 0);
+  late int _tab = context.read<AppStore>().uiInt('libraryTab', 0).clamp(0, 2).toInt();
 
   @override
   Widget build(BuildContext context) {
