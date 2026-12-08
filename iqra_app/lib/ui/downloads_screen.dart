@@ -130,7 +130,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
               child: Row(children: [
                 SizedBox(width: 34, child: Text('${s.n}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
-                Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15))),
+                Expanded(child: Text(s.ar, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15))),
                 if (prog != null)
                   SizedBox(width: 90, child: LinearProgressIndicator(value: prog, color: c.accent, backgroundColor: c.surface, minHeight: 5, borderRadius: BorderRadius.circular(3)))
                 else if (full)
