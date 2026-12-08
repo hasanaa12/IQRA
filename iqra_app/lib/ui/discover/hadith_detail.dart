@@ -36,7 +36,7 @@ class HadithDetailScreen extends StatelessWidget {
         );
 
     return LargePage(
-      title: number != null ? 'Hadith $number' : title,
+      title: number != null ? 'الحديث $number' : title,
       subtitle: number != null ? title : source,
       maxWidth: 820,
       actions: [
@@ -56,7 +56,7 @@ class HadithDetailScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 Container(height: 0.8, color: c.separator),
                 const SizedBox(height: 16),
-                Text('TRANSLATION', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: c.accent)),
+                Text('الترجمة', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: c.accent)),
                 const SizedBox(height: 6),
                 selectableText(summary, style: const TextStyle(fontSize: 17, height: 1.6)),
                 if (source != null) ...[
@@ -72,7 +72,7 @@ class HadithDetailScreen extends StatelessWidget {
                       showToast(context, 'Copied');
                     },
                     icon: const Icon(Icons.copy_rounded, size: 18),
-                    label: const Text('Copy'),
+                    label: const Text('نسخ'),
                   ),
                 ),
               ]),
@@ -119,7 +119,7 @@ class HadithDetailScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 22, 24, 0),
-            child: Text('Written for IQRA from the classical commentaries. Please review it with a scholar before relying on it for rulings.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)),
+            child: Text('أُعدّ هذا الشرح اعتمادًا على شروح العلماء المتقدمين، ويُرجى الرجوع إلى أهل العلم قبل الاعتماد عليه في الأحكام.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)),
           ),
         ),
       ],
