@@ -151,7 +151,7 @@ class HadithCard extends StatelessWidget {
             Clipboard.setData(ClipboardData(text: text));
             showToast(context, 'تم النسخ');
           }),
-          _ActBtn(Icons.image_rounded, 'صورة', () => showShareCard(context, arabic: h['ar'] as String)),
+          _ActBtn(Icons.image_rounded, 'صورة', () => showShareCard(context, arabic: h['ar'] as String, translation: '', reference: '')),
           _ActBtn(Icons.ios_share_rounded, 'مشاركة', () => SharePlus.instance.share(ShareParams(text: text))),
         ]),
       ]),
