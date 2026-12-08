@@ -44,19 +44,19 @@ String greeting() {
 
 String hijriToday() {
   try {
-    HijriCalendar.setLocal('en');
+    HijriCalendar.setLocal('ar');
     final h = hijriOf(DateTime.now());
-    return '${h.hDay} ${h.longMonthName} ${h.hYear} AH';
+    return '${h.hDay} ${h.longMonthName} ${h.hYear} هـ';
   } catch (_) {
     return '';
   }
 }
 
 String gregorianToday() {
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const days = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
   final n = DateTime.now();
-  return '${days[n.weekday - 1]}, ${n.day} ${months[n.month - 1]}';
+  return '${days[n.weekday - 1]}، ${n.day} ${months[n.month - 1]}';
 }
 
 class TodayScreen extends StatelessWidget {
@@ -77,6 +77,16 @@ class TodayScreen extends StatelessWidget {
       title: greeting(),
       subtitle: '${gregorianToday()} · ${hijriToday()}',
       slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: Text(
+              'السلام عليكم ورحمة الله وبركاته',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: context.c.accent, fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
         const SliverToBoxAdapter(child: _UpdateBanner()),
         SliverToBoxAdapter(
           child: Padding(
@@ -274,7 +284,7 @@ class _PrayerCardState extends State<_PrayerCard> {
                   Text(clockText(n.at, place, h24: store.clock24), style: TextStyle(color: c.accent, fontSize: 19, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 22),
                   Text(
-                    '${h > 0 ? '${h}h ' : ''}${m.toString().padLeft(h > 0 ? 2 : 1, '0')}m ${s.toString().padLeft(2, '0')}s left',
+                    '${h > 0 ? '${h} س ' : ''}${m.toString().padLeft(h > 0 ? 2 : 1, '0')} د ${s.toString().padLeft(2, '0')} ث متبقية',
                     style: TextStyle(color: c.textSecondary, fontSize: 14.5, fontFeatures: const [FontFeature.tabularFigures()]),
                   ),
                 ]);
