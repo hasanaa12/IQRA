@@ -32,7 +32,6 @@ class ToolsScreen extends StatelessWidget {
       ('التقويم الهجري', 'المناسبات ومحوّل التاريخ', Icons.calendar_month_rounded, () => const CalendarScreen()),
       ('متابعة الصلوات', 'سجّل صلواتك وتابع مواظبتك', Icons.check_circle_rounded, () => const SalahScreen()),
       ('اختبر معلوماتك', 'أسماء الله والسور والقصص ومعلومات إسلامية', Icons.quiz_rounded, () => const QuizScreen()),
-      ('حاسبة الزكاة', 'احسب زكاة أموالك', Icons.volunteer_activism_rounded, () => const ZakatScreen()),
     ];
     return LargePage(
       title: 'الأدوات',
