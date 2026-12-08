@@ -279,23 +279,6 @@ class AppStore extends ChangeNotifier {
     tasbihCount = tasbihCount + 1;
   }
 
-  // ---- hifz ----
-  bool get hifzMode => _get('hifz', false);
-  set hifzMode(bool v) => _set('hifz', v);
-  Set<String> get memorised => Set<String>.from(_get<List>('memorised', const []));
-  void toggleMemorised(String key) {
-    final s = memorised;
-    final added = !s.contains(key);
-    added ? s.add(key) : s.remove(key);
-    if (added) {
-      final r = Map<String, dynamic>.from(_get<Map>('review', const {}));
-      final t = DateTime.now();
-      r[key] = {'last': DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/ 86400000, 'lvl': 0};
-      _j['review'] = r;
-    }
-    _set('memorised', s.toList());
-  }
-
   // ---- listening ----
   List<int> get recentSurahs => List<int>.from(_get<List>('recentSurahs', const []).cast<int>());
   void pushRecentSurah(int s) {
@@ -343,9 +326,9 @@ class AppStore extends ChangeNotifier {
 
   // ---- backup ----
   static const _backupKeys = [
-    'bookmarks', 'favs', 'notes', 'memorised', 'pagesRead', 'days', 'khatams', 'salah', 'storiesRead', 'plan', 'goal',
+    'bookmarks', 'favs', 'notes', 'pagesRead', 'days', 'khatams', 'salah', 'storiesRead', 'plan', 'goal',
     'tasbihTotal', 'tasbihTarget', 'quizBest', 'recentSurahs', 'theme', 'lastLight', 'lastDark', 'accent', 'tr1', 'tafsir', 'reciter', 'place', 'pmethod',
-    'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'review', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole',
+    'hanafi', 'adhanSound', 'adhanFile', 'clock24', 'arSize', 'trSize', 'showTr', 'motion', 'dailyVerseAt', 'translit', 'planRead', 'adhan', 'padj', 'alertp', 'hadj', 'whole',
   ];
 
   String exportBackup() => jsonEncode({'app': 'IQRA', 'version': 1, 'data': {for (final k in _backupKeys) if (_j.containsKey(k)) k: _j[k]}});
@@ -364,39 +347,6 @@ class AppStore extends ChangeNotifier {
     }
     _set('restoredAt', DateTime.now().millisecondsSinceEpoch);
     return n;
-  }
-
-  // ---- spaced review of memorised verses ----
-  static const _reviewGaps = [1, 3, 7, 14, 30, 60, 120];
-
-  Map<String, dynamic> get _review => Map<String, dynamic>.from(_get<Map>('review', const {}));
-
-  int _epochDay([DateTime? d]) {
-    final t = d ?? DateTime.now();
-    return DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/ 86400000;
-  }
-
-  /// Memorised verses whose next review day has come, most overdue first.
-  List<String> dueReviews() {
-    final r = _review;
-    final today = _epochDay();
-    final due = <(String, int)>[];
-    for (final k in memorised) {
-      final e = r[k] as Map?;
-      final last = (e?['last'] as num?)?.toInt() ?? today - 1;
-      final lvl = ((e?['lvl'] as num?)?.toInt() ?? 0).clamp(0, _reviewGaps.length - 1);
-      final over = today - (last + _reviewGaps[lvl]);
-      if (over >= 0) due.add((k, over));
-    }
-    due.sort((a, b) => b.$2.compareTo(a.$2));
-    return [for (final d in due) d.$1];
-  }
-
-  void markReviewed(String key, bool remembered) {
-    final r = _review;
-    final lvl = ((r[key] as Map?)?['lvl'] as num?)?.toInt() ?? 0;
-    r[key] = {'last': _epochDay(), 'lvl': remembered ? (lvl + 1).clamp(0, _reviewGaps.length - 1) : 0};
-    _set('review', r);
   }
 
   // ---- adhan ----
