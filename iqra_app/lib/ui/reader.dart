@@ -351,7 +351,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         behavior: HitTestBehavior.opaque,
                         onTap: _mushaf ? _askPage : null,
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(sr.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
+                        Text(sr.ar, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
                         Text(_mushaf ? 'Page $_page · Juz ${Quran.I.ayah(midNow.surah, midNow.ayah).juz}' : '${sr.meaning} · ${sr.ayahs.length} verses',
                             style: TextStyle(fontSize: 12, color: c.textSecondary)),
                         ]),
@@ -440,14 +440,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
           if (p != null && p >= 1 && p <= 604) _goToPage(p, animate: false);
         }),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
           FilledButton(
             onPressed: () {
               final p = int.tryParse(ctl.text.trim());
               Navigator.pop(ctx);
               if (p != null && p >= 1 && p <= 604) _goToPage(p, animate: false);
             },
-            child: const Text('Go'),
+            child: const Text('انتقال'),
           ),
         ],
       ),
@@ -563,9 +563,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 child: Column(children: [
                   Reveal(child: SurahArt(surah: _surah, size: 168)),
                   const SizedBox(height: 16),
-                  Text(sr.en, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+                  Text(sr.ar, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
                   const SizedBox(height: 2),
-                  Text('${sr.meaning} · ${sr.meccan ? 'Meccan' : 'Medinan'} · ${sr.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+                  Text('${sr.meaning} · ${sr.meccan ? 'مكية' : 'مدنية'} · ${sr.ayahs.length} verses', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   if (intro.isNotEmpty) ...[
                     const SizedBox(height: 14),
                     Text(intro, textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5, height: 1.5)),
@@ -575,7 +575,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     FilledButton.icon(
                       onPressed: () => audio.playVerse(_surah, 1, scope: PlayScope.surah),
                       icon: const Icon(Icons.play_arrow_rounded),
-                      label: const Text('Play'),
+                      label: const Text('تشغيل'),
                       style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14)),
                     ),
                   ]),
@@ -628,7 +628,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
                   child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Reading', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                    const Text('القراءة', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 12),
                     if (_mushaf)
                       SwitchListTile(
@@ -642,7 +642,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                       Text('حجم الصفحة', style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
                       Segmented(
-                        items: const ['Fit', 'Large', 'كبير جدًا'],
+                        items: const ['ملاءمة', 'كبير', 'كبير جدًا'],
                         index: store.mushafZoom >= 1.4 ? 2 : (store.mushafZoom > 1.05 ? 1 : 0),
                         onChanged: (i) => store.mushafZoom = const [1.0, 1.25, 1.5][i],
                       ),
@@ -667,7 +667,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Transliteration'),
+                      title: const Text('النطق اللاتيني'),
                       subtitle: const Text('قراءة الآية بالحروف اللاتينية'),
                       value: store.transliteration,
                       onChanged: (v) => store.transliteration = v,
