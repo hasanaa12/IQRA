@@ -96,7 +96,7 @@ class AppStore extends ChangeNotifier {
   set arabicSize(double v) => _set('arSize', v);
   double get translationSize => _get<num>('trSize', 16).toDouble();
   set translationSize(double v) => _set('trSize', v);
-  bool get showTranslation => _get('showTr', true);
+  bool get showTranslation => _get('showTr', false);
   set showTranslation(bool v) => _set('showTr', v);
   bool get wordByWord => _get('wbw', false);
   set wordByWord(bool v) => _set('wbw', v);
@@ -112,7 +112,7 @@ class AppStore extends ChangeNotifier {
   // ---- reading ----
   String get translationId => _get('tr1', 'en.sahih');
   set translationId(String v) => _set('tr1', v);
-  String get tafsirId => _get('tafsir', 'en-al-jalalayn');
+  String get tafsirId => _get('tafsir', 'ar-tafsir-muyassar');
   set tafsirId(String v) => _set('tafsir', v);
   int get lastSurah => _get('surah', 1);
   int get lastAyah => _get('ayah', 1);
