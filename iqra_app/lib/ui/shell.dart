@@ -494,7 +494,7 @@ class _Sidebar extends StatelessWidget {
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
       radius: 8,
-      child: Center(child: Text('ق', style: TextStyle(fontFamily: kArabicFont, fontSize: 20, color: c.onAccent, height: 1.1))),
+      child: Center(child: Text('اليقين', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: collapsed ? 9 : 10, fontWeight: FontWeight.w800, color: c.onAccent, height: 1.1))),
     );
 
     return AnimatedContainer(
