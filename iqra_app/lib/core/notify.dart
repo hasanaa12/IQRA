@@ -158,6 +158,25 @@ class PrayerNotifier {
         await schedule(100 + d, at.toUtc(), 'Verse of the day · ${Quran.I.surah(surah).en} $surah:$ayah', text, 'daily_verse');
       }
     }
+
+    // Daily Qur'an, adhkar and tasbih reminders. Times are minutes after local midnight.
+    final localNow = DateTime.now();
+    Future<void> dailyReminder(int baseId, bool enabled, int minute, String title, String body, String channel) async {
+      if (!enabled) return;
+      for (var d = 0; d < days + 1; d++) {
+        final day = DateTime(localNow.year, localNow.month, localNow.day).add(Duration(days: d));
+        final at = DateTime(day.year, day.month, day.day, minute ~/ 60, minute % 60);
+        if (at.isAfter(DateTime.now())) {
+          await schedule(baseId + d, at.toUtc(), title, body, channel);
+        }
+      }
+    }
+
+    await dailyReminder(300, s.wirdNotify, s.wirdAt, 'حان وقت الورد اليومي', 'افتحي تطبيق اليقين واقرئي وردك من القرآن الكريم.', 'daily_wird');
+    await dailyReminder(310, s.morningNotify, s.morningAt, 'أذكار الصباح', 'ابدئي يومك بذكر الله وطمأنينة القلب.', 'daily_adhkar');
+    await dailyReminder(320, s.eveningNotify, s.eveningAt, 'أذكار المساء', 'لا تنسي أذكار المساء.', 'daily_adhkar');
+    await dailyReminder(330, s.sleepNotify, s.sleepAt, 'أذكار النوم', 'اختمي يومك بأذكار النوم.', 'daily_adhkar');
+    await dailyReminder(340, s.tasbihNotify, s.tasbihAt, 'وقت التسابيح', 'اجعلي لسانك رطبًا بذكر الله.', 'daily_tasbih');
   }
 
   /// Tells the Android alarm service which recording to play.
