@@ -16,7 +16,6 @@ import '../core/store.dart';
 import '../core/theme.dart';
 import '../core/translation.dart';
 import 'discover/discover_widgets.dart';
-import 'discover/story_screen.dart';
 import 'page_scaffold.dart';
 import 'plan_screen.dart';
 import 'reader.dart';
@@ -68,8 +67,6 @@ class TodayScreen extends StatelessWidget {
     final content = Content.I;
     final wide = MediaQuery.of(context).size.width > 760;
     final dv = content.dailyVerses[dayIndex() % content.dailyVerses.length];
-    final stories = content.stories;
-    final storyPick = [for (var i = 0; i < 8; i++) stories[(dayIndex() * 3 + i * 13) % stories.length]];
     final hadith = content.hadith[dayIndex() % content.hadith.length] as Map<String, dynamic>;
     final name = content.names[dayIndex() % content.names.length];
 
@@ -123,12 +120,6 @@ class TodayScreen extends StatelessWidget {
         ],
         SliverToBoxAdapter(child: const SectionHeader('آية اليوم')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DailyVerse(ref: dv)))),
-        const SliverToBoxAdapter(child: SectionHeader('قصص اليوم')),
-        SliverToBoxAdapter(
-          child: Shelf(height: 214, children: [
-            for (final st in storyPick) StoryTile(story: st, width: 168),
-          ]),
-        ),
         const SliverToBoxAdapter(child: SectionHeader('أدوات سريعة')),
         SliverToBoxAdapter(child: Reveal(child: _QuickTools())),
         const SliverToBoxAdapter(child: SectionHeader('دعاء اليوم')),
@@ -457,7 +448,6 @@ class _ComingUp extends StatelessWidget {
     String title, sub;
     IconData icon;
     int seed;
-    String? story;
     if (rd != null) {
       icon = Icons.nights_stay_rounded;
       seed = 3;
@@ -483,16 +473,13 @@ class _ComingUp extends StatelessWidget {
         seed = 9;
         title = e.daysAway == 0 ? '${e.name} is today' : '${e.name} in ${e.daysAway} day${e.daysAway == 1 ? '' : 's'}';
         sub = e.note;
-        story = e.story;
       } else {
         return const SizedBox.shrink();
       }
     }
-    final storyId = story;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
       child: Pressable(
-        onTap: storyId == null ? null : () => openStory(context, storyId),
         radius: 20,
         scale: 0.985,
         hover: false,
@@ -514,7 +501,6 @@ class _ComingUp extends StatelessWidget {
                 Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(sub, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13.5, height: 1.35)),
-                if (storyId != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('اقرأ القصة  ›', style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 13, fontWeight: FontWeight.w700))),
               ]),
             ),
           ]),
