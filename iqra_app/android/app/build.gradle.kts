@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.samaommy.yaqeen"
+    namespace = "com.samaommy.iqra"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
