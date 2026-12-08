@@ -269,8 +269,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         SliverToBoxAdapter(
-          child: group('About', [
-            ListTile(title: const Text('اليقين'), subtitle: Text('Version ${up.current.isEmpty ? '…' : up.current} · free and open source (MIT)')),
+          child: group('عن التطبيق', [
+            ListTile(title: const Text('اليقين'), subtitle: Text('الإصدار ${up.current.isEmpty ? '…' : up.current} · مجاني ومفتوح المصدر')),
+            const ListTile(
+              leading: Icon(Icons.volunteer_activism_rounded),
+              title: Text('صدقة جارية لي ولابنتي يقين'),
+              subtitle: Text('اذكرونا بدعوة صادقة'),
+            ),
+            const ListTile(
+              leading: Icon(Icons.person_outline_rounded),
+              title: Text('إشراف وإعداد'),
+              subtitle: Text('حسناء حج حمادة'),
+            ),
             ListTile(
               title: Text(up.available ? 'Update to ${up.latest}' : 'Check for updates'),
               subtitle: Text(up.downloading ? (up.installMessage ?? 'Downloading…') : (up.checking ? 'Checking…' : (up.installMessage ?? up.message ?? 'See if a newer version is available'))),
