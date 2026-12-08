@@ -149,8 +149,8 @@ class _Progress extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('الختمة الحالية', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
                 const SizedBox(height: 4),
-                Text('$read of 604 pages read', style: TextStyle(color: c.textSecondary)),
-                Text('${store.khatams} completed', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                Text('قرأتِ $read من 604 صفحة', style: TextStyle(color: c.textSecondary)),
+                Text('الختمات المكتملة: ${store.khatams}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
               ]),
             ),
           ]),
@@ -246,7 +246,7 @@ class _Progress extends StatelessWidget {
                     child: LinearProgressIndicator(value: b.progress, minHeight: 5, backgroundColor: c.bg, color: c.accent),
                   ),
                   const SizedBox(height: 4),
-                  Text(b.unlocked ? 'Done' : '${b.value} / ${b.target}', style: TextStyle(color: b.unlocked ? c.accent : c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w700)),
+                  Text(b.unlocked ? 'مكتمل' : '${b.value} / ${b.target}', style: TextStyle(color: b.unlocked ? c.accent : c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w700)),
                 ]),
               ),
           ]);
