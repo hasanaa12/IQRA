@@ -69,7 +69,7 @@ class MiniPlayer extends StatelessWidget {
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(Quran.I.surah(v.s).en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                            Text(audio.error ?? 'Verse ${v.a} · ${reciterName(context.read<AppStore>().reciter)}',
+                            Text(audio.error ?? 'الآية ${v.a} · ${reciterName(context.read<AppStore>().reciter)}',
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: audio.error != null ? Colors.redAccent : c.textSecondary, fontSize: 12.5)),
                           ]),
                         ),
@@ -159,7 +159,7 @@ class DesktopNowPlaying extends StatelessWidget {
                       ]),
                     ),
                     Padding(padding: const EdgeInsets.only(right: 12), child: ValueListenableBuilder<int>(valueListenable: audio.tick, builder: (_, __, ___) => Text(_fmt(audio.position), style: TextStyle(color: c.textSecondary, fontSize: 12, fontFeatures: const [FontFeature.tabularFigures()])))),
-                    IconButton(onPressed: audio.stop, tooltip: 'Close the player', visualDensity: VisualDensity.compact, icon: Icon(Icons.close_rounded, size: 17, color: c.textSecondary)),
+                    IconButton(onPressed: audio.stop, tooltip: 'إغلاق المشغّل', visualDensity: VisualDensity.compact, icon: Icon(Icons.close_rounded, size: 17, color: c.textSecondary)),
                   ]),
                   Positioned(left: 0, right: 0, bottom: 0, child: ValueListenableBuilder<int>(valueListenable: audio.tick, builder: (_, __, ___) => LinearProgressIndicator(value: audio.progress, minHeight: 2.5, backgroundColor: Colors.transparent, color: c.accent))),
                 ]),
@@ -355,7 +355,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                   IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 34, color: Colors.white)),
                   Expanded(
                     child: Column(children: [
-                      Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle!.toUpperCase()}' : (audio.scope == PlayScope.range ? 'LOOPING ${audio.rangeFrom}–${audio.rangeTo}' : 'NOW PLAYING'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
+                      Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle!.toUpperCase()}' : (audio.scope == PlayScope.range ? 'LOOPING ${audio.rangeFrom}–${audio.rangeTo}' : 'قيد التشغيل الآن'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.6)),
                       Text(reciterName(store.reciter), style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
                     ]),
                   ),
@@ -370,7 +370,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                       }
                     }),
                     icon: Icon(showLyrics ? Icons.lyrics_rounded : Icons.lyrics_outlined, color: Colors.white),
-                    tooltip: showLyrics ? 'Hide the verses' : 'Follow the verses',
+                    tooltip: showLyrics ? 'إخفاء الآيات' : 'متابعة الآيات',
                   ),
                   IconButton(
                     onPressed: () => setState(() {
@@ -386,10 +386,10 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                       }
                     }),
                     icon: Icon(_selecting ? Icons.close_rounded : Icons.ios_share_rounded, color: Colors.white),
-                    tooltip: _selecting ? 'Cancel' : 'Share verses as a picture',
+                    tooltip: _selecting ? 'إلغاء' : 'مشاركة الآيات كصورة',
                   ),
                   if (!Platform.isAndroid)
-                    IconButton(onPressed: _toggleFull, icon: Icon(_full ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded, color: Colors.white), tooltip: _full ? 'Leave full screen (F)' : 'Full screen (F)'),
+                    IconButton(onPressed: _toggleFull, icon: Icon(_full ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded, color: Colors.white), tooltip: _full ? 'مغادرة ملء الشاشة (F)' : 'ملء الشاشة (F)'),
                   if (Platform.isWindows && !_full) const WindowButtons(color: Colors.white),
                 ]),
               ),
@@ -414,7 +414,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                               child: Row(mainAxisSize: MainAxisSize.min, children: [
                                 Icon(Icons.ios_share_rounded, size: 20, color: _picked.isEmpty ? Colors.black38 : Colors.black87),
                                 const SizedBox(width: 10),
-                                Text(_picked.isEmpty ? 'Tap the verses to share' : 'Share ${_picked.length} verse${_picked.length == 1 ? '' : 's'}', style: TextStyle(color: _picked.isEmpty ? Colors.black45 : Colors.black87, fontWeight: FontWeight.w800, fontSize: 15)),
+                                Text(_picked.isEmpty ? 'اضغطي على الآيات لمشاركتها' : 'Share ${_picked.length} verse${_picked.length == 1 ? '' : 's'}', style: TextStyle(color: _picked.isEmpty ? Colors.black45 : Colors.black87, fontWeight: FontWeight.w800, fontSize: 15)),
                               ]),
                             ),
                           ),
@@ -660,7 +660,7 @@ class _ControlsState extends State<_Controls> {
         ),
       ),
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-        IconButton(onPressed: audio.previousSurah, tooltip: 'Previous surah', icon: const Icon(Icons.fast_rewind_rounded, size: 30, color: white)),
+        IconButton(onPressed: audio.previousSurah, tooltip: 'السورة السابقة', icon: const Icon(Icons.fast_rewind_rounded, size: 30, color: white)),
         IconButton(onPressed: audio.previous, icon: const Icon(Icons.skip_previous_rounded, size: 42, color: white)),
         Container(
           width: 74,
@@ -671,15 +671,15 @@ class _ControlsState extends State<_Controls> {
               : IconButton(onPressed: audio.toggle, icon: Icon(audio.playing ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 42, color: Colors.black87)),
         ),
         IconButton(onPressed: audio.next, icon: const Icon(Icons.skip_next_rounded, size: 42, color: white)),
-        IconButton(onPressed: audio.nextSurah, tooltip: 'Next surah', icon: const Icon(Icons.fast_forward_rounded, size: 30, color: white)),
+        IconButton(onPressed: audio.nextSurah, tooltip: 'السورة التالية', icon: const Icon(Icons.fast_forward_rounded, size: 30, color: white)),
       ]),
       const SizedBox(height: 4),
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
         _chip(context, Icons.speed_rounded, '${store.speed}×', () => _speedSheet(context)),
-        _chip(context, Icons.repeat_rounded, audio.repeatEach > 1 ? '${audio.repeatEach}×' : 'Repeat', () => _repeatSheet(context)),
-        _chip(context, Icons.record_voice_over_rounded, 'Reciter', () => _reciterSheet(context)),
-        _chip(context, Icons.bedtime_rounded, audio.sleepAt == null ? 'Sleep' : 'On', () => _sleepSheet(context)),
-        _chip(context, Icons.menu_book_rounded, 'Open', () {
+        _chip(context, Icons.repeat_rounded, audio.repeatEach > 1 ? '${audio.repeatEach}×' : 'تكرار', () => _repeatSheet(context)),
+        _chip(context, Icons.record_voice_over_rounded, 'القارئ', () => _reciterSheet(context)),
+        _chip(context, Icons.bedtime_rounded, audio.sleepAt == null ? 'النوم' : 'On', () => _sleepSheet(context)),
+        _chip(context, Icons.menu_book_rounded, 'فتح', () {
           final v = audio.current!;
           Navigator.of(context).pop();
           openReader(context, surah: v.s, ayah: v.a);
@@ -746,12 +746,12 @@ class _ControlsState extends State<_Controls> {
     );
   }
 
-  void _speedSheet(BuildContext context) => _pick<double>(context, 'Speed', [for (final s in [0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.5, 2.0]) ('$s×', s)], store.speed, audio.setSpeed);
-  void _repeatSheet(BuildContext context) => _pick<int>(context, 'Repeat each verse', [for (final n in [1, 2, 3, 5, 7, 10]) (n == 1 ? 'Off' : '$n times', n)], audio.repeatEach, audio.setRepeat);
-  void _reciterSheet(BuildContext context) => _pick<String>(context, 'Reciter', [for (final r in kReciters) (r.$2, r.$1)], store.reciter, (id) {
+  void _speedSheet(BuildContext context) => _pick<double>(context, 'السرعة', [for (final s in [0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.5, 2.0]) ('$s×', s)], store.speed, audio.setSpeed);
+  void _repeatSheet(BuildContext context) => _pick<int>(context, 'تكرار كل آية', [for (final n in [1, 2, 3, 5, 7, 10]) (n == 1 ? 'إيقاف' : '$n times', n)], audio.repeatEach, audio.setRepeat);
+  void _reciterSheet(BuildContext context) => _pick<String>(context, 'القارئ', [for (final r in kReciters) (r.$2, r.$1)], store.reciter, (id) {
         store.reciter = id;
         final v = audio.current;
         if (v != null) audio.playVerse(v.s, v.a);
       });
-  void _sleepSheet(BuildContext context) => _pick<int>(context, 'Sleep timer', [('Off', 0), ('10 minutes', 10), ('20 minutes', 20), ('30 minutes', 30), ('45 minutes', 45), ('1 hour', 60)], null, audio.sleepIn);
+  void _sleepSheet(BuildContext context) => _pick<int>(context, 'مؤقت النوم', [('إيقاف', 0), ('10 دقائق', 10), ('20 دقيقة', 20), ('30 دقيقة', 30), ('45 دقيقة', 45), ('ساعة واحدة', 60)], null, audio.sleepIn);
 }
