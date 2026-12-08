@@ -116,7 +116,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
     final laps = target == 0 ? 0 : s.tasbihCount ~/ target;
     return LargePage(
       title: 'المسبحة',
-      subtitle: '${s.tasbihTotal} total',
+      subtitle: 'مجموع التسبيحات: ${s.tasbihTotal}',
       maxWidth: 640,
       slivers: [
         SliverToBoxAdapter(
@@ -153,7 +153,7 @@ class _TasbihScreenState extends State<TasbihScreen> with SingleTickerProviderSt
                           alignment: Alignment.center,
                           child: Column(mainAxisSize: MainAxisSize.min, children: [
                             Text('${target == 0 ? s.tasbihCount : s.tasbihCount % (target == 0 ? 1 : target)}', style: const TextStyle(fontSize: 76, fontWeight: FontWeight.w800, letterSpacing: -2)),
-                            Text(target == 0 ? 'اضغطي للتسبيح' : 'of $target${laps > 0 ? ' · round ${laps + 1}' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 15)),
+                            Text(target == 0 ? 'اضغطي للتسبيح' : 'من $target${laps > 0 ? ' · الجولة ${laps + 1}' : ''}', style: TextStyle(color: c.textSecondary, fontSize: 15)),
                           ]),
                         ),
                       ]),
@@ -196,7 +196,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    HijriCalendar.setLocal('en');
+    HijriCalendar.setLocal('ar');
     final first = DateTime(_month.year, _month.month);
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final lead = first.weekday - 1;
@@ -341,7 +341,7 @@ class SalahScreen extends StatelessWidget {
     }
     return LargePage(
       title: 'متابعة الصلوات',
-      subtitle: '${doneToday.length} of 5 today · $streak day streak',
+      subtitle: '${doneToday.length} من 5 اليوم · مواظبة $streak يومًا',
       maxWidth: 640,
       slivers: [
         SliverToBoxAdapter(
@@ -382,7 +382,7 @@ class SalahScreen extends StatelessWidget {
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     for (final day in week)
                       Column(children: [
-                        Text(['M', 'T', 'W', 'T', 'F', 'S', 'S'][day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
+                        Text(['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'][day.weekday - 1], style: TextStyle(color: c.textSecondary, fontSize: 12, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 8),
                         for (var k = 0; k < 5; k++)
                           Container(
@@ -452,8 +452,8 @@ class _QuizScreenState extends State<QuizScreen> {
     final s = ss[_rng.nextInt(114)];
     switch (_rng.nextInt(4)) {
       case 0:
-        final o = _options(s.en, ss.map((x) => x.en));
-        return _Q('ما السورة التي تحمل الرقم ${s.n} في القرآن؟', o.opts, o.a, 'Surah ${s.n} is ${s.en} (${s.meaning}).');
+        final o = _options(s.ar, ss.map((x) => x.ar));
+        return _Q('ما السورة التي تحمل الرقم ${s.n} في القرآن؟', o.opts, o.a, 'السورة رقم ${s.n} هي ${s.ar}، ومعنى اسمها: ${s.meaning}.');
       case 1:
         final n = s.ayahs.length;
         final set = <String>{'$n'};
@@ -461,13 +461,13 @@ class _QuizScreenState extends State<QuizScreen> {
           set.add('${math.max(3, n + _rng.nextInt(21) - 10)}');
         }
         final o = _options('$n', set);
-        return _Q('كم عدد آيات سورة ${s.en}؟', o.opts, o.a, '${s.en} has $n verses.');
+        return _Q('كم عدد آيات سورة ${s.en}؟', o.opts, o.a, 'تتكون سورة ${s.ar} من $n آية.');
       case 2:
         final o = _options(s.meccan ? 'مكة المكرمة' : 'المدينة المنورة', const ['مكة المكرمة', 'المدينة المنورة']);
-        return _Q('أمكية سورة ${s.en} أم مدنية؟', o.opts, o.a, '${s.en} is classed as ${s.meccan ? 'Makkan' : 'Madinan'}.');
+        return _Q('أمكية سورة ${s.en} أم مدنية؟', o.opts, o.a, 'سورة ${s.ar} ${s.meccan ? 'مكية' : 'مدنية'}.');
       default:
         final o = _options(s.meaning, ss.map((x) => x.meaning));
-        return _Q('ما معنى اسم سورة ${s.en}؟', o.opts, o.a, '${s.en}: “${s.meaning}”.', ar: s.ar);
+        return _Q('ما معنى اسم سورة ${s.en}؟', o.opts, o.a, '${s.ar}: «${s.meaning}».', ar: s.ar);
     }
   }
 
@@ -548,7 +548,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ? _card(c, key: 'intro', children: [
                       const Text('هل أنت مستعدة؟', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 8),
-                      Text('Pick a topic above to begin. The questions come from the Names of Allah, the surahs, the stories and the basics of the faith.', style: TextStyle(color: c.textSecondary, height: 1.45)),
+                      Text('اختاري موضوعًا من الأعلى للبدء. الأسئلة من أسماء الله الحسنى والسور والقصص وأساسيات الدين.', style: TextStyle(color: c.textSecondary, height: 1.45)),
                       if (store.quizBest > 0) Padding(padding: const EdgeInsets.only(top: 10), child: Text('أفضل نتيجة: ${store.quizBest}/10', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700))),
                     ])
                   : done
@@ -677,7 +677,7 @@ class _ZakatScreenState extends State<ZakatScreen> {
 
     return LargePage(
       title: 'الزكاة',
-      subtitle: '2.5% of wealth held for a year, above the nisab',
+      subtitle: '2.5٪ من المال الذي حال عليه الحول وبلغ النصاب',
       maxWidth: 640,
       slivers: [
         SliverToBoxAdapter(
@@ -698,8 +698,8 @@ class _ZakatScreenState extends State<ZakatScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(22)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Net wealth: ${total.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
-                  Text('Nisab (85 g gold): ${nisab.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+                  Text('صافي المال: ${total.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+                  Text('النصاب (قيمة 85 غرامًا من الذهب): ${nisab.toStringAsFixed(2)}', style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
                   const SizedBox(height: 10),
                   Text('الزكاة المستحقة', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800)),
                   Text(due.toStringAsFixed(2), style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w800)),
