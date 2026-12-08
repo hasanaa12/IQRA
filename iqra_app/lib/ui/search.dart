@@ -200,7 +200,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 10, 24, 12),
-                child: Text('Search', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -0.9, color: c.text)),
+                child: Text('بحث', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -0.9, color: c.text)),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -210,7 +210,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   onChanged: _onChanged,
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
-                    hintText: 'Verses, surahs, stories, hadith, duas…',
+                    hintText: 'آيات وسور وقصص وأحاديث وأدعية…',
                     prefixIcon: const Icon(Icons.search_rounded),
                     suffixIcon: _ctl.text.isEmpty ? null : IconButton(onPressed: () => setState(() { _ctl.clear(); _q = ''; }), icon: const Icon(Icons.close_rounded)),
                     filled: true,
