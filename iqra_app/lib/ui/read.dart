@@ -35,20 +35,20 @@ class _ReadScreenState extends State<ReadScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: Wrap(spacing: 12, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Segmented(items: const ['Surahs', 'Juz', 'Go to'], index: _tab, onChanged: (i) {
+              Segmented(items: const ['السور', 'الأجزاء', 'انتقال'], index: _tab, onChanged: (i) {
                 setState(() => _tab = i);
                 store.setUiInt('readTab', i);
               }),
               if (_tab == 0) ...[
-                Pill('All', selected: _filter == 0, onTap: () {
+                Pill('الكل', selected: _filter == 0, onTap: () {
                   setState(() => _filter = 0);
                   store.setUiInt('readFilter', 0);
                 }),
-                Pill('Meccan', selected: _filter == 1, onTap: () {
+                Pill('مكية', selected: _filter == 1, onTap: () {
                   setState(() => _filter = 1);
                   store.setUiInt('readFilter', 1);
                 }),
-                Pill('Medinan', selected: _filter == 2, onTap: () {
+                Pill('مدنية', selected: _filter == 2, onTap: () {
                   setState(() => _filter = 2);
                   store.setUiInt('readFilter', 2);
                 }),
@@ -94,7 +94,7 @@ class _ReadScreenState extends State<ReadScreen> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('الجزء $juz', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                         const Spacer(),
-                        Text('${Quran.I.surah(start.surah).en} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
+                        Text('${Quran.I.surah(start.surah).ar} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
                       ]),
                     ),
                   ),
@@ -178,9 +178,9 @@ class _GoToState extends State<_GoTo> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(children: [
-        field('Go to a page', 'Page 1–604', _page, _openPage, TextInputType.number),
+        field('الانتقال إلى صفحة', 'صفحة من 1 إلى 604', _page, _openPage, TextInputType.number),
         const SizedBox(height: 14),
-        field('Go to a verse', 'Surah:verse, for example 2:255', _verse, _openVerse, TextInputType.text),
+        field('الانتقال إلى آية', 'رقم السورة:الآية، مثل 2:255', _verse, _openVerse, TextInputType.text),
       ]),
     );
   }
