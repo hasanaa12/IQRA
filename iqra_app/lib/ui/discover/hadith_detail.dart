@@ -80,15 +80,15 @@ class HadithDetailScreen extends StatelessWidget {
           ),
         ),
         if (setting.isNotEmpty) ...[
-          SliverToBoxAdapter(child: heading('The setting', Icons.history_edu_rounded)),
+          SliverToBoxAdapter(child: heading('سبب ورود الحديث', Icons.history_edu_rounded)),
           SliverToBoxAdapter(child: _Paras(setting)),
         ],
         if (meaning.isNotEmpty) ...[
-          SliverToBoxAdapter(child: heading('Understanding it', Icons.lightbulb_rounded)),
+          SliverToBoxAdapter(child: heading('فهم الحديث', Icons.lightbulb_rounded)),
           SliverToBoxAdapter(child: _Paras(meaning)),
         ],
         if (lessons.isNotEmpty) ...[
-          SliverToBoxAdapter(child: heading('Living by it', Icons.favorite_rounded)),
+          SliverToBoxAdapter(child: heading('العمل بالحديث', Icons.favorite_rounded)),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -113,7 +113,7 @@ class HadithDetailScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-              child: Text('A fuller explanation of this hadith is being written.', style: TextStyle(color: c.textSecondary)),
+              child: Text('يجري إعداد شرح أوسع لهذا الحديث.', style: TextStyle(color: c.textSecondary)),
             ),
           ),
         SliverToBoxAdapter(
