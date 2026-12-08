@@ -85,7 +85,6 @@ flutter:
     - assets/qcf/
     - assets/fonts/mushaf/
     - assets/audio/
-    - assets/logo.svg
 
   fonts:
     - family: Inter
