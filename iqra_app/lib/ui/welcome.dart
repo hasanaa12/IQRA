@@ -123,7 +123,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                           ),
                           TextField(
                             onChanged: (v) => setState(() => _q = v),
-                            decoration: InputDecoration(hintText: 'Search a city', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
+                            decoration: InputDecoration(hintText: 'ابحث عن مدينة', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
                           ),
                           const SizedBox(height: 8),
                           Expanded(
@@ -168,7 +168,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                               ),
                           ]),
                           const SizedBox(height: 22),
-                          Text('Translation', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
+                          Text('الترجمة', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
                           DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
                               isExpanded: true,
@@ -184,7 +184,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                 ),
                 const SizedBox(height: 12),
                 Row(children: [
-                  if (_step == 1) TextButton(onPressed: _next, child: const Text('Skip')),
+                  if (_step == 1) TextButton(onPressed: _next, child: const Text('تخطي')),
                   const Spacer(),
                   FilledButton(
                     onPressed: _next,
