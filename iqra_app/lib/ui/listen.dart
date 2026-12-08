@@ -19,13 +19,13 @@ class _Playlist {
 }
 
 final _playlists = <_Playlist>[
-  _Playlist('Juz’ ‘Amma', 'جزء عم', 'The last part of the Qur’an, surah by surah', [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], 3),
-  _Playlist('Before sleep', 'قبل النوم', 'Al-Mulk, As-Sajdah and the three Quls', [67, 32, 112, 113, 114], 7),
-  _Playlist('Friday', 'الجمعة', 'Surah al-Kahf, recommended every Friday', [18], 1),
-  _Playlist('Heart softeners', 'تلين القلوب', 'Reminders of mercy and the Hereafter', [55, 56, 67, 75, 78, 81, 82, 99, 101], 5),
-  _Playlist('Stories of the prophets', 'قصص الأنبياء', 'Yusuf, Maryam, Ibrahim, Nuh, Al-Anbiya', [12, 19, 14, 71, 21], 9),
-  _Playlist('Short surahs for prayer', 'قصار السور', 'Easy to memorise and recite in prayer', [112, 113, 114, 108, 110, 103, 105, 106, 107, 109, 111], 11),
-  _Playlist('The Qur’an from the start', 'المصحف كاملا', 'All 114 surahs, in order', [for (var i = 1; i <= 114; i++) i], 2),
+  _Playlist('جزء عمّ', 'جزء عم', 'الجزء الأخير من القرآن، سورةً سورة', [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114], 3),
+  _Playlist('قبل النوم', 'قبل النوم', 'سور الملك والسجدة والإخلاص والفلق والناس', [67, 32, 112, 113, 114], 7),
+  _Playlist('Friday', 'الجمعة', 'سورة الكهف، ويُستحب قراءتها يوم الجمعة', [18], 1),
+  _Playlist('ما يرقّق القلوب', 'تلين القلوب', 'تذكير بالرحمة والآخرة', [55, 56, 67, 75, 78, 81, 82, 99, 101], 5),
+  _Playlist('قصص الأنبياء', 'قصص الأنبياء', 'يوسف ومريم وإبراهيم ونوح والأنبياء', [12, 19, 14, 71, 21], 9),
+  _Playlist('سور قصيرة للصلاة', 'قصار السور', 'سهلة الحفظ والقراءة في الصلاة', [112, 113, 114, 108, 110, 103, 105, 106, 107, 109, 111], 11),
+  _Playlist('القرآن من أوله', 'المصحف كاملا', 'السور الـ114 بالترتيب', [for (var i = 1; i <= 114; i++) i], 2),
 ];
 
 class ListenScreen extends StatefulWidget {
@@ -107,7 +107,7 @@ class _ListenScreenState extends State<ListenScreen> {
           ]),
         ),
         if (recent.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SectionHeader('Recently played')),
+          const SliverToBoxAdapter(child: SectionHeader('شُغّل مؤخرًا')),
           SliverToBoxAdapter(
             child: Shelf(height: 196, gap: 14, children: [
               for (final n in recent)
@@ -139,7 +139,7 @@ class _ListenScreenState extends State<ListenScreen> {
               ),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('All surahs')),
+        const SliverToBoxAdapter(child: SectionHeader('جميع السور')),
         SliverList.builder(
           itemCount: 114,
           itemBuilder: (context, i) {
@@ -194,7 +194,7 @@ class _NowCard extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'NOW PLAYING', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+            Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'قيد التشغيل الآن', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
             Text(s.en, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
             Text('الآية ${v.a} من ${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
