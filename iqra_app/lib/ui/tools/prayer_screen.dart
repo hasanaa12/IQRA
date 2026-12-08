@@ -39,7 +39,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final store = context.watch<AppStore>();
     final place = store.place;
     if (place == null) {
-      return LargePage(title: 'Prayer times', slivers: [
+      return LargePage(title: 'مواقيت الصلاة', slivers: [
         SliverFillRemaining(
           hasScrollBody: false,
           child: Center(
@@ -48,11 +48,11 @@ class _PrayerScreenState extends State<PrayerScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.location_city_rounded, size: 56, color: c.accent),
                 const SizedBox(height: 14),
-                const Text('Choose your city', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                const Text('اختاري مدينتك', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                Text('Prayer times and the qibla are worked out on your device from your city. Nothing is sent anywhere.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
+                Text('تُحسب مواقيت الصلاة واتجاه القبلة على جهازك بحسب مدينتك، ولا تُرسل بياناتك إلى أي مكان.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
                 const SizedBox(height: 18),
-                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('Choose city')),
+                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('اختيار المدينة')),
               ]),
             ),
           ),
@@ -66,10 +66,10 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final dist = distanceToKaabaKm(place.lat, place.lon);
     final method = kPrayerMethods.firstWhere((m) => m.id == store.prayerMethod, orElse: () => kPrayerMethods.first);
     return LargePage(
-      title: 'Prayer times',
+      title: 'مواقيت الصلاة',
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 760,
-      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'Change city')],
+      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'تغيير المدينة')],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -81,7 +81,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(22),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('NEXT · ${kPrayerNames[next.key]!.toUpperCase()}', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
+                  Text('الصلاة القادمة · ${kPrayerNames[next.key]!}', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w800, letterSpacing: 1.3, fontSize: 12)),
                   const Spacer(),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -91,7 +91,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                       style: const TextStyle(color: Colors.white, fontSize: 44, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()]),
                     ),
                   ),
-                  Text('at ${clockText(next.at, place, h24: store.clock24)}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15)),
+                  Text('الوقت: ${clockText(next.at, place, h24: store.clock24)}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 15)),
                 ]),
               ),
             ),
@@ -139,12 +139,12 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   const SizedBox(width: 18),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('Qibla', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                      const Text('القبلة', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
                       Text('${bearing.toStringAsFixed(1)}° ${compassName(bearing)}', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 15.5)),
-                      Text('${dist.round()} km to the Ka‘bah', style: TextStyle(color: c.textSecondary)),
+                      Text('${dist.round()} كم إلى الكعبة', style: TextStyle(color: c.textSecondary)),
                       const SizedBox(height: 6),
-                      Text('Open the compass', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
+                      Text('افتحي البوصلة', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700, fontSize: 13.5)),
                     ]),
                   ),
                   Icon(Icons.chevron_right_rounded, color: c.textSecondary),
@@ -163,7 +163,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                 type: MaterialType.transparency,
                 child: Column(children: [
                 Row(children: [
-                  const Text('Method', style: TextStyle(fontWeight: FontWeight.w600)),
+                  const Text('طريقة الحساب', style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: DropdownButtonHideUnderline(
@@ -178,15 +178,15 @@ class _PrayerScreenState extends State<PrayerScreen> {
                     ),
                   ),
                 ]),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Hanafi Asr (later)'), value: store.hanafi, onChanged: (v) => store.hanafi = v),
-                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('24-hour clock'), value: store.clock24, onChanged: (v) => store.clock24 = v),
+                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('العصر على المذهب الحنفي'), value: store.hanafi, onChanged: (v) => store.hanafi = v),
+                SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('نظام 24 ساعة'), value: store.clock24, onChanged: (v) => store.clock24 = v),
                 const Divider1(),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   shape: const Border(),
                   collapsedShape: const Border(),
-                  title: const Text('Adjust minutes', style: TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: Text('Match your local mosque timetable. Hold a button for 5 minutes, tap the number to type it.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+                  title: const Text('تعديل الدقائق', style: TextStyle(fontWeight: FontWeight.w600)),
+                  subtitle: Text('طابقي المواقيت مع جدول مسجدك المحلي. اضغطي مطولًا للتعديل خمس دقائق، أو اضغطي الرقم لإدخال قيمة.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
                   children: [
                     for (final k in kPrayerKeys) _AdjustRow(k: k, store: store),
                     const SizedBox(height: 6),
@@ -201,7 +201,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(26, 14, 26, 0),
             child: Text(
-              'Calculated on your device for ${place.name} using ${method.name}${method.ishaMinutes > 0 ? ' (Isha ${method.ishaMinutes} minutes after Maghrib)' : ' (Fajr ${method.fajr}°, Isha ${method.isha}°)'}. They are estimates: if your mosque publishes a timetable, use “Adjust minutes” to match it.',
+              'حُسبت المواقيت على جهازك لمدينة ${place.name} وفق طريقة ${method.name}. وهي تقديرية؛ إن كان لمسجدك جدول معتمد، فعدّلي الدقائق لمطابقته.',
               style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45),
             ),
           ),
@@ -244,18 +244,18 @@ class _AdjustRow extends StatelessWidget {
       builder: (ctx) {
         void done() => Navigator.pop(ctx, int.tryParse(ctl.text.trim().replaceFirst('+', '')));
         return AlertDialog(
-          title: Text('Move ${kPrayerNames[k]!}'),
+          title: Text('تعديل وقت ${kPrayerNames[k]!}'),
           content: TextField(
             controller: ctl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(signed: true),
-            decoration: InputDecoration(labelText: 'Minutes (−$kMaxPrayerAdjust to +$kMaxPrayerAdjust)', helperText: 'Negative is earlier, positive is later'),
+            decoration: InputDecoration(labelText: 'الدقائق (من −$kMaxPrayerAdjust إلى +$kMaxPrayerAdjust)', helperText: 'القيمة السالبة تقدّم الوقت، والموجبة تؤخّره'),
             onSubmitted: (_) => done(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: const Text('Reset')),
-            FilledButton(onPressed: done, child: const Text('Set')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+            TextButton(onPressed: () => Navigator.pop(ctx, 0), child: const Text('إعادة ضبط')),
+            FilledButton(onPressed: done, child: const Text('تأكيد')),
           ],
         );
       },
