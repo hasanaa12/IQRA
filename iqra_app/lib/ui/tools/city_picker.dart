@@ -57,7 +57,7 @@ Future<Place> locateMe() async {
   }
   final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 25)));
   final near = nearestCity(pos.latitude, pos.longitude);
-  return Place('Near ${near.name}', near.country, double.parse(pos.latitude.toStringAsFixed(4)), double.parse(pos.longitude.toStringAsFixed(4)), near.tz);
+  return Place('بالقرب من ${near.name}', near.country, double.parse(pos.latitude.toStringAsFixed(4)), double.parse(pos.longitude.toStringAsFixed(4)), near.tz);
 }
 
 class CityPicker extends StatefulWidget {
@@ -151,12 +151,12 @@ class _CityPickerState extends State<CityPicker> {
             const SizedBox(height: 6),
             Expanded(
               child: list.isEmpty
-                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('No city matches “$_q”. Use “إدخال الإحداثيات” to add your place.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
+                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('لم نعثر على مدينة تطابق «$_q». يمكنك إدخال الإحداثيات لتحديد موقعك.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
                   : ListView.builder(
                       itemCount: list.length,
                       itemBuilder: (_, i) => ListTile(
                         title: Text(list[i].name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text(list[i].country),
+                        subtitle: Text(_arabicCountry(list[i].country)),
                         onTap: () => widget.onPick(list[i]),
                       ),
                     ),
@@ -167,6 +167,15 @@ class _CityPickerState extends State<CityPicker> {
     );
   }
 }
+
+String _arabicCountry(String country) => const {
+  'Saudi Arabia': 'المملكة العربية السعودية', 'Türkiye': 'تركيا', 'Turkey': 'تركيا', 'Syria': 'سوريا',
+  'United Arab Emirates': 'الإمارات العربية المتحدة', 'Egypt': 'مصر', 'Jordan': 'الأردن', 'Kuwait': 'الكويت',
+  'Qatar': 'قطر', 'Bahrain': 'البحرين', 'Oman': 'عُمان', 'Iraq': 'العراق', 'Lebanon': 'لبنان',
+  'Palestine': 'فلسطين', 'Morocco': 'المغرب', 'Algeria': 'الجزائر', 'Tunisia': 'تونس', 'Libya': 'ليبيا',
+  'Yemen': 'اليمن', 'United States': 'الولايات المتحدة', 'United Kingdom': 'المملكة المتحدة', 'Germany': 'ألمانيا',
+  'France': 'فرنسا', 'Canada': 'كندا', 'Australia': 'أستراليا',
+}[country] ?? country;
 
 class _ManualPlace extends StatefulWidget {
   const _ManualPlace();
