@@ -21,6 +21,7 @@ import 'core/theme.dart';
 import 'ui/theme_wave.dart';
 import 'core/translation.dart';
 import 'core/media_session.dart';
+import 'core/notify.dart';
 import 'core/updates.dart';
 import 'dev/dev_hook.dart';
 import 'ui/gradients.dart';
@@ -107,6 +108,7 @@ class _BootstrapState extends State<Bootstrap> {
   late final Future<void> _ready = () async {
     await Quran.I.load();
     await Content.I.load();
+    await PrayerNotifier.reschedule(widget.store);
   }();
 
   @override
