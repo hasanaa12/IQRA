@@ -78,6 +78,21 @@ class ThemeDef {
   final IqraColors colors;
 }
 
+const _light = IqraColors(
+  bg: Color(0xFFFFFAFB),
+  surface: Color(0xFFF8F0F2),
+  surfaceAlt: Color(0xFFF1E4E8),
+  sidebar: Color(0xFFF8F0F2),
+  text: Color(0xFF302329),
+  textSecondary: Color(0xFF806D74),
+  separator: Color(0xFFEADCE1),
+  accent: Color(0xFFC58F9F),
+  onAccent: Color(0xFF302329),
+  paper: Color(0xFFFFFDFD),
+  ink: Color(0xFF302329),
+  dark: false,
+);
+
 const kThemes = <ThemeDef>[ThemeDef('rose', 'زهري مطفأ', _light)];
 
 ThemeDef resolveTheme(String id, Brightness system) => kThemes.first;
