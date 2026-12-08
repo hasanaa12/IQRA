@@ -37,8 +37,6 @@ List<Milestone> milestonesFor(AppStore s) {
     Milestone('s30', 'One month', 'Read 30 days in a row', Icons.whatshot_rounded, s.streak, 30),
     Milestone('story10', 'Story lover', 'Read 10 stories', Icons.import_contacts_rounded, s.storiesRead.length, 10),
     Milestone('story50', 'Student of the seerah', 'Read 50 stories', Icons.school_rounded, s.storiesRead.length, 50),
-    Milestone('mem10', 'Memoriser', 'Mark 10 verses as memorised', Icons.psychology_rounded, s.memorised.length, 10),
-    Milestone('mem100', 'Hundred verses', 'Mark 100 verses as memorised', Icons.workspace_premium_rounded, s.memorised.length, 100),
     Milestone('dhikr', 'Remembering', 'Reach 1,000 on the tasbih', Icons.touch_app_rounded, s.tasbihTotal, 1000),
     Milestone('salah1', 'All five', 'Log all five prayers in a day', Icons.check_circle_rounded, fullDays, 1),
     Milestone('salah7', 'Steady prayer', 'Log all five prayers 7 days running', Icons.mosque_rounded, best, 7),
