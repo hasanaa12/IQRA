@@ -24,7 +24,7 @@ class StoryScreen extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final story = Content.I.story(id);
-    if (story == null) return const LargePage(title: 'Story', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'غير موجودة', 'تعذّر العثور على هذه القصة.'))]);
+    if (story == null) return const LargePage(title: 'قصة', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'غير موجودة', 'تعذّر العثور على هذه القصة.'))]);
     final deep = Content.I.deep(id);
     final paras = (story['p'] as List).cast<String>();
     final lessons = ((story['l'] as List?) ?? const []).cast<String>();
@@ -51,7 +51,7 @@ class StoryScreen extends StatelessWidget {
     return LargePage(
       key: ValueKey('story-$id'),
       title: story['title'] as String,
-      subtitle: '${shelf['title'] ?? ''} · $mins min read',
+      subtitle: '${shelf['ar'] ?? shelf['title'] ?? ''} · $mins دقيقة قراءة',
       maxWidth: 820,
       actions: [
         IconButton(onPressed: () => store.toggleFav(key), icon: Icon(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: c.accent)),
@@ -181,7 +181,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (story['src'] != null)
-          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('Source: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('المصدر: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
