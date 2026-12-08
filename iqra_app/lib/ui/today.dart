@@ -20,7 +20,7 @@ import 'discover/story_screen.dart';
 import 'page_scaffold.dart';
 import 'plan_screen.dart';
 import 'reader.dart';
-import 'review_screen.dart';
+import 'daily_poll.dart';
 import 'downloads_screen.dart';
 import 'tools/prayer_screen.dart';
 import 'tools/qibla_screen.dart';
@@ -92,7 +92,7 @@ class TodayScreen extends StatelessWidget {
         ),
         const SliverToBoxAdapter(child: Reveal(child: _FridayCard())),
         const SliverToBoxAdapter(child: Reveal(child: _ComingUp())),
-        SliverToBoxAdapter(child: Reveal(child: _ReviewDue(store: store))),
+        SliverToBoxAdapter(child: Reveal(child: DailyWorshipPoll())),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _PlanCard(store: store)))),
         SliverToBoxAdapter(child: Reveal(index: 1, child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _ProgressRow(store: store)))),
         if (store.recentSurahs.isNotEmpty) ...[
@@ -612,39 +612,6 @@ class _FridayCard extends StatelessWidget {
                 ]),
               ]),
             ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-class _ReviewDue extends StatelessWidget {
-  const _ReviewDue({required this.store});
-  final AppStore store;
-
-  @override
-  Widget build(BuildContext context) {
-    final due = store.dueReviews().length;
-    if (due == 0) return const SizedBox.shrink();
-    final c = context.c;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-      child: Pressable(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReviewScreen())),
-        radius: 20,
-        hover: false,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: c.accent.withValues(alpha: c.dark ? 0.2 : 0.12), borderRadius: BorderRadius.circular(20)),
-          child: Row(children: [
-            Icon(Icons.psychology_rounded, color: c.accent, size: 30),
-            const SizedBox(width: 14),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('$due verse${due == 1 ? '' : 's'} to review', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
-              Text('A few minutes keeps what you have memorised', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
-            ])),
-            Icon(Icons.chevron_right_rounded, color: c.textSecondary),
           ]),
         ),
       ),
