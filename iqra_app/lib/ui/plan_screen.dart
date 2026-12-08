@@ -19,7 +19,7 @@ class PlanScreen extends StatelessWidget {
     final plan = KhatamPlan.from(store);
     return LargePage(
       title: 'خطة ختم القرآن',
-      subtitle: plan == null ? 'أكملي ختم القرآن خلال المدة التي تختارينها' : 'Day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}',
+      subtitle: plan == null ? 'أكملي ختم القرآن خلال المدة التي تختارينها' : 'اليوم ${plan.dayIndex().clamp(0, plan.days - 1) + 1} من ${plan.days}',
       maxWidth: 760,
       slivers: [
         if (plan == null) ...[
@@ -27,7 +27,7 @@ class PlanScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Text(
-                'Pick how long you want to take. IQRA splits the 604 pages evenly, shows what to read each day and keeps you on track as you read.',
+                'اختاري المدة التي تناسبك. يقسم التطبيق صفحات المصحف الـ604 بالتساوي، ويعرض ورد كل يوم ويتابع تقدمك في القراءة.',
                 style: TextStyle(color: c.textSecondary, height: 1.5, fontSize: 15),
               ),
             ),
@@ -39,7 +39,7 @@ class PlanScreen extends StatelessWidget {
                 child: Pressable(
                   onTap: () {
                     store.setPlan(DateTime.now(), o.$1);
-                    showToast(context, 'Plan started: ${o.$2}');
+                    showToast(context, 'بدأت الخطة: ${o.$2}');
                   },
                   radius: 18,
                   child: Container(
@@ -95,10 +95,10 @@ class _Active extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(complete ? 'اكتملت الختمة' : 'TODAY', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+              Text(complete ? 'اكتملت الختمة' : 'ورد اليوم', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
               const SizedBox(height: 6),
-              Text(complete ? 'MashaAllah' : (from == to ? 'Page $from' : 'Pages $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-              Text(complete ? 'أتممتِ ختم القرآن وفق هذه الخطة.' : '${Quran.I.surah(first.surah).en} · $todayDone of $todayTotal pages read today', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
+              Text(complete ? 'ما شاء الله' : (from == to ? 'الصفحة $from' : 'الصفحات $from – $to'), style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+              Text(complete ? 'أتممتِ ختم القرآن وفق هذه الخطة.' : 'سورة ${Quran.I.surah(first.surah).ar} · قرأتِ $todayDone من $todayTotal صفحة اليوم', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14.5)),
               const Spacer(),
               if (!complete)
                 FilledButton.icon(
@@ -116,7 +116,7 @@ class _Active extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text('${read.length} of 604 pages', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+              Expanded(child: Text('${read.length} من 604 صفحة', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
               Text('${(read.length / 604 * 100).round()}%', style: TextStyle(color: c.accent, fontWeight: FontWeight.w800, fontSize: 17)),
             ]),
             const SizedBox(height: 12),
@@ -130,11 +130,11 @@ class _Active extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              behind > 0 ? 'You are $behind page${behind == 1 ? '' : 's'} behind. Read a little extra each day to catch up.' : (ahead > 0 ? 'You are $ahead page${ahead == 1 ? '' : 's'} ahead of the plan.' : 'أنتِ ملتزمة بالخطة تمامًا.'),
+              behind > 0 ? 'تأخرتِ بمقدار $behind صفحة. زيدي وردك قليلًا كل يوم للحاق بالخطة.' : (ahead > 0 ? 'تقدمتِ على الخطة بمقدار $ahead صفحة.' : 'أنتِ ملتزمة بالخطة تمامًا.'),
               style: TextStyle(color: behind > 0 ? Colors.orange : c.textSecondary, height: 1.4),
             ),
             const SizedBox(height: 6),
-            Text('Ends ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · ${plan.endsInDays} day${plan.endsInDays == 1 ? '' : 's'} left · ${plan.perDay} pages a day',
+            Text('تنتهي في ${plan.endDate.day}/${plan.endDate.month}/${plan.endDate.year} · تبقى ${plan.endsInDays} يومًا · وردك ${plan.perDay} صفحة يوميًا',
                 style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),
