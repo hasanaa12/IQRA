@@ -13,18 +13,18 @@ import 'discover_widgets.dart';
 import 'hadith_detail.dart';
 
 const kHadithThemes = <(String, String)>[
-  ('manners', 'Character and manners'),
-  ('mercy', 'Mercy and family'),
-  ('faith', 'Faith and trust in Allah'),
-  ('worship', 'Worship and remembrance'),
-  ('knowledge', 'Knowledge and ongoing good'),
-  ('charity', 'Charity and generosity'),
-  ('dua', 'Dua and dhikr'),
-  ('family', 'Parents and family'),
-  ('brotherhood', 'Brotherhood and community'),
-  ('trade', 'Work and honest dealing'),
-  ('hardship', 'Hardship and the Hereafter'),
-  ('quran', 'The Qur’an'),
+  ('manners', 'الأخلاق والآداب'),
+  ('mercy', 'الرحمة والأسرة'),
+  ('faith', 'الإيمان والتوكل على الله'),
+  ('worship', 'العبادة والذكر'),
+  ('knowledge', 'العلم والعمل الصالح المستمر'),
+  ('charity', 'الصدقة والجود'),
+  ('dua', 'الدعاء والذكر'),
+  ('family', 'الوالدان والأسرة'),
+  ('brotherhood', 'الأخوة والمجتمع'),
+  ('trade', 'العمل والتعامل بأمانة'),
+  ('hardship', 'الشدة والآخرة'),
+  ('quran', 'القرآن الكريم'),
 ];
 
 Widget _pad(Widget w) => Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6), child: w));
@@ -121,7 +121,7 @@ class NawawiScreen extends StatelessWidget {
     final ar = Content.I.nawawiArabic;
     final notes = Content.I.nawawiNotes;
     return LargePage(
-      title: 'The Forty Hadith',
+      title: 'الأربعون النووية',
       subtitle: 'Imam an-Nawawi · ${ar.length} hadith',
       maxWidth: 860,
       slivers: [
@@ -165,7 +165,7 @@ class NawawiScreen extends StatelessWidget {
                   Row(children: [
                     Icon(hasX ? Icons.auto_stories_rounded : Icons.chevron_right_rounded, size: 18, color: c.accent),
                     const SizedBox(width: 6),
-                    Text(hasX ? 'Read the explanation' : 'Open', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                    Text(hasX ? 'اقرئي الشرح' : 'Open', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
                   ]),
                 ]),
               ),
@@ -298,7 +298,7 @@ class GuidesScreen extends StatelessWidget {
     final guides = Content.I.guides;
     return LargePage(
       title: 'Guides',
-      subtitle: 'Step by step, with the words to say',
+      subtitle: 'خطوات مرتبة مع الأذكار التي تُقال',
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -400,7 +400,7 @@ class GuideScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: c.accent.withValues(alpha: c.dark ? 0.16 : 0.09), borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('Good to know', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                  const Text('معلومات نافعة', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                   const SizedBox(height: 8),
                   for (final n in notes) Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Text('•  $n', style: const TextStyle(height: 1.5, fontSize: 15))),
                 ]),
@@ -421,8 +421,8 @@ class NamesScreen extends StatelessWidget {
     final c = context.c;
     final names = Content.I.names;
     return LargePage(
-      title: '99 Names',
-      subtitle: 'Asma’ Allah al-Husna',
+      title: 'أسماء الله الحسنى',
+      subtitle: 'أسماء الله الحسنى',
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -476,8 +476,8 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
         if (q.isEmpty || '${s.en} ${s.meaning} ${s.n} ${Content.I.surahIntro(s.n)}'.toLowerCase().contains(q)) s,
     ];
     return LargePage(
-      title: 'About each surah',
-      subtitle: 'A short introduction to all 114',
+      title: 'عن كل سورة',
+      subtitle: 'مقدمة موجزة عن السور الـ114',
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(
@@ -486,7 +486,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _q = v),
               decoration: InputDecoration(
-                hintText: 'Filter by name, meaning or topic…',
+                hintText: 'ابحثي بالاسم أو المعنى أو الموضوع…',
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: c.surface,
@@ -540,7 +540,7 @@ class FastingScreen extends StatelessWidget {
     final list = Content.I.fasting;
     return LargePage(
       title: 'Fasting',
-      subtitle: 'Recommended days through the year',
+      subtitle: 'الأيام المستحب صيامها خلال العام',
       maxWidth: 820,
       slivers: [
         SliverList.builder(
@@ -570,8 +570,8 @@ class MomentsScreen extends StatelessWidget {
     final c = context.c;
     final list = Content.I.moments;
     return LargePage(
-      title: 'Duas for moments',
-      subtitle: 'From Hisn al-Muslim',
+      title: 'أدعية لمختلف الأحوال',
+      subtitle: 'من حصن المسلم',
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -630,7 +630,7 @@ class SavedScreen extends StatelessWidget {
       maxWidth: 860,
       slivers: [
         if (children.isEmpty)
-          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, 'Nothing saved yet', 'Tap the heart on a story, hadith or verse to keep it here.'))
+          SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.favorite_border_rounded, 'لم تحفظي شيئًا بعد', 'اضغطي على القلب في القصة أو الحديث أو الآية لحفظها هنا.'))
         else
           SliverList.builder(itemCount: children.length, itemBuilder: (_, i) => children[i]),
       ],
@@ -647,8 +647,8 @@ class AdhkarScreen extends StatelessWidget {
     final morning = kind == 'morning';
     final list = [for (final z in Content.I.azkar) z as Map<String, dynamic>].where((x) => x['type'] == 0 || x['type'] == (morning ? 1 : 2)).toList();
     return LargePage(
-      title: morning ? 'Morning adhkar' : 'Evening adhkar',
-      subtitle: 'Tap the counter each time you recite',
+      title: morning ? 'أذكار الصباح' : 'أذكار المساء',
+      subtitle: 'اضغطي العداد مع كل تسبيحة',
       maxWidth: 820,
       slivers: [
         SliverList.builder(
@@ -688,7 +688,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final q = _q.trim().toLowerCase();
     final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
     return LargePage(
-      title: 'Hisn al-Muslim',
+      title: 'حصن المسلم',
       subtitle: '${all.length} chapters of duas',
       maxWidth: 860,
       slivers: [
@@ -698,7 +698,7 @@ class _HisnScreenState extends State<HisnScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _q = v),
               decoration: InputDecoration(
-                hintText: 'Search chapters, e.g. travel, sleep, rain…',
+                hintText: 'ابحثي في الأبواب، مثل السفر والنوم والمطر…',
                 prefixIcon: const Icon(Icons.search_rounded),
                 filled: true,
                 fillColor: c.surface,
@@ -768,7 +768,7 @@ class HisnChapterByTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final i = Content.I.hisn.indexWhere((c) => (c as Map)['en'].toString().toLowerCase().contains(title));
-    if (i < 0) return const LargePage(title: 'Not found', slivers: []);
+    if (i < 0) return const LargePage(title: 'غير موجود', slivers: []);
     return HisnChapterScreen(index: i, heading: heading);
   }
 }
