@@ -30,15 +30,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final notes = s.notes.entries.toList();
 
     return LargePage(
-      title: 'Library',
-      subtitle: 'Your bookmarks, notes and progress',
+      title: 'المكتبة',
+      subtitle: 'العلامات المرجعية والملاحظات والتقدم',
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Segmented(items: const ['Bookmarks', 'Notes', 'Progress'], index: _tab, onChanged: (i) {
+              child: Segmented(items: const ['العلامات المرجعية', 'الملاحظات', 'التقدم'], index: _tab, onChanged: (i) {
                 setState(() => _tab = i);
                 s.setUiInt('libraryTab', i);
               }),
@@ -47,14 +47,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
         if (_tab == 0)
           bookmarks.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.bookmark_border_rounded, 'No bookmarks yet', 'Tap a verse and choose Bookmark to keep your place.'))
+              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.bookmark_border_rounded, 'لا توجد علامات مرجعية بعد', 'اضغط على آية واختر إضافة علامة مرجعية لحفظ موضعك.'))
               : SliverList.builder(
                   itemCount: bookmarks.length,
                   itemBuilder: (context, i) => _verseRow(context, bookmarks[i], trailing: Icons.bookmark_rounded, onTrailing: () => s.toggleBookmark(bookmarks[i].s, bookmarks[i].a)),
                 ),
         if (_tab == 1)
           notes.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.edit_note_rounded, 'No notes yet', 'Open a verse’s study panel and write what it means to you.'))
+              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.edit_note_rounded, 'لا توجد ملاحظات بعد', 'افتح لوحة تدبر الآية واكتب ما تعنيه لك.'))
               : SliverList.builder(
                   itemCount: notes.length,
                   itemBuilder: (context, i) {
@@ -147,7 +147,7 @@ class _Progress extends StatelessWidget {
             const SizedBox(width: 22),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Current khatam', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                const Text('الختمة الحالية', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
                 const SizedBox(height: 4),
                 Text('$read of 604 pages read', style: TextStyle(color: c.textSecondary)),
                 Text('${store.khatams} completed', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
@@ -161,7 +161,7 @@ class _Progress extends StatelessWidget {
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Expanded(child: Text('This week', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+              const Expanded(child: Text('هذا الأسبوع', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
               Icon(Icons.local_fire_department_rounded, color: c.accent),
               const SizedBox(width: 4),
               Text('${store.streak} day streak', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
@@ -195,7 +195,7 @@ class _Progress extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
           child: Row(children: [
-            const Expanded(child: Text('Daily goal (pages)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
+            const Expanded(child: Text('الهدف اليومي (صفحات)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
             IconButton(onPressed: store.dailyGoalPages > 1 ? () => store.dailyGoalPages = store.dailyGoalPages - 1 : null, icon: const Icon(Icons.remove_circle_outline_rounded)),
             Text('${store.dailyGoalPages}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             IconButton(onPressed: () => store.dailyGoalPages = store.dailyGoalPages + 1, icon: const Icon(Icons.add_circle_outline_rounded)),
@@ -214,7 +214,7 @@ class _Progress extends StatelessWidget {
               Icon(Icons.flag_rounded, color: c.accent),
               const SizedBox(width: 14),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Khatam plan', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                const Text('خطة ختم القرآن', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                 Text(store.plan == null ? 'Finish the Qur’an in a time you choose' : 'In progress · tap to see today’s pages', style: TextStyle(color: c.textSecondary, fontSize: 13)),
               ])),
               Icon(Icons.chevron_right_rounded, color: c.textSecondary),
@@ -222,7 +222,7 @@ class _Progress extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-        Align(alignment: Alignment.centerLeft, child: Text('Milestones', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20))),
+        Align(alignment: Alignment.centerLeft, child: Text('الإنجازات', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20))),
         const SizedBox(height: 10),
         LayoutBuilder(builder: (context, box) {
           final badges = milestonesFor(store);
@@ -270,9 +270,9 @@ class _JuzMap extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('The 30 juz', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+        const Text('الأجزاء الثلاثون', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
         const SizedBox(height: 4),
-        Text('Each bar fills as you read its pages.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+        Text('يمتلئ كل شريط كلما قرأت صفحات الجزء.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
         const SizedBox(height: 14),
         LayoutBuilder(builder: (context, box) {
           const cols = 10;
