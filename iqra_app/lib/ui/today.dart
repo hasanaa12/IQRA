@@ -195,11 +195,11 @@ class _ContinueCard extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () => audio.playVerse(s, a, scope: PlayScope.continuous),
                 icon: const Icon(Icons.play_arrow_rounded),
-                label: const Text('Listen'),
+                label: const Text('استمع'),
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12)),
               ),
               const SizedBox(width: 10),
-              Text('or tap to read', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5)),
+              Text('أو اضغط للقراءة', style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5)),
             ]),
           ]),
           ])),
@@ -247,11 +247,11 @@ class _PrayerCardState extends State<_PrayerCard> {
         decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(24)),
         child: place == null
             ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [Icon(Icons.access_time_filled_rounded, color: c.accent), const SizedBox(width: 8), const Text('Prayer times', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))]),
+                Row(children: [Icon(Icons.access_time_filled_rounded, color: c.accent), const SizedBox(width: 8), const Text('مواقيت الصلاة', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17))]),
                 const SizedBox(height: 22),
-                Text('Choose your city to see today’s prayer times and the time left to the next one.', style: TextStyle(color: c.textSecondary, height: 1.4)),
+                Text('اختر مدينتك لمعرفة مواقيت الصلاة والوقت المتبقي للصلاة القادمة.', style: TextStyle(color: c.textSecondary, height: 1.4)),
                 const SizedBox(height: 10),
-                Text('Set up  ›', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                Text('إعداد', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
               ])
             : Builder(builder: (_) {
                 final n = store.upcoming();
@@ -261,7 +261,7 @@ class _PrayerCardState extends State<_PrayerCard> {
                   Row(children: [
                     Icon(Icons.access_time_filled_rounded, color: c.accent, size: 20),
                     const SizedBox(width: 8),
-                    Text('NEXT PRAYER', maxLines: 1, style: TextStyle(color: c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+                    Text('الصلاة القادمة', maxLines: 1, style: TextStyle(color: c.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.3)),
                     const SizedBox(width: 8),
                     Expanded(child: Text(place.name, textAlign: TextAlign.right, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13))),
                   ]),
@@ -418,7 +418,7 @@ class _UpdateBanner extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('IQRA ${u.latest} is available', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                Text('يتوفر تحديث جديد للتطبيق ${u.latest}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                 Text(u.installMessage ?? (u.personal ? 'This copy includes the licensed fonts, so it is updated from your PC.' : 'You have ${u.current}. Update now to get the newest features.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
               ]),
             ),
@@ -504,7 +504,7 @@ class _ComingUp extends StatelessWidget {
                 Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(sub, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13.5, height: 1.35)),
-                if (storyId != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Read the story  ›', style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 13, fontWeight: FontWeight.w700))),
+                if (storyId != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('اقرأ القصة  ›', style: TextStyle(color: Colors.white.withValues(alpha: 0.95), fontSize: 13, fontWeight: FontWeight.w700))),
               ]),
             ),
           ]),
@@ -536,8 +536,8 @@ class _PlanCard extends StatelessWidget {
             Container(width: 46, height: 46, decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), shape: BoxShape.circle), child: Icon(Icons.flag_rounded, color: c.accent)),
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Finish the Qur’an', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
-              Text('Choose a pace and get a daily reading', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
+              const Text('اختم القرآن الكريم', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+              Text('اختر المدة المناسبة واحصل على ورد يومي', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
             ])),
             Icon(Icons.chevron_right_rounded, color: c.textSecondary),
           ]),
@@ -566,7 +566,7 @@ class _PlanCard extends StatelessWidget {
           ),
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Today: ${from == to ? 'page $from' : 'pages $from–$to'}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+            Text('ورد اليوم: ${from == to ? 'الصفحة $from' : 'الصفحات $from–$to'}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
             Text('$done of $total read · day ${plan.dayIndex().clamp(0, plan.days - 1) + 1} of ${plan.days}', style: TextStyle(color: c.textSecondary, fontSize: 13.5)),
           ])),
           Icon(Icons.chevron_right_rounded, color: c.textSecondary),
@@ -594,20 +594,20 @@ class _FridayCard extends StatelessWidget {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Jumu‘ah mubarak', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800)),
+                const Text('جمعة مباركة', style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 3),
-                Text('Read Surah al-Kahf today, and send many blessings upon the Prophet ﷺ.', style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 13.5, height: 1.35)),
+                Text('اقرأ سورة الكهف اليوم، وأكثر من الصلاة على النبي ﷺ.', style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 13.5, height: 1.35)),
                 const SizedBox(height: 12),
                 Wrap(spacing: 10, runSpacing: 8, children: [
                   FilledButton(
                     onPressed: () => openReader(context, surah: 18),
                     style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black87, shape: const StadiumBorder()),
-                    child: const Text('Read'),
+                    child: const Text('اقرأ'),
                   ),
                   OutlinedButton(
                     onPressed: () => audio.playVerse(18, 1, scope: PlayScope.surah),
                     style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white70), shape: const StadiumBorder()),
-                    child: const Text('Listen'),
+                    child: const Text('استمع'),
                   ),
                 ]),
               ]),
