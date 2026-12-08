@@ -14,7 +14,7 @@
     <application
         android:label="اليقين"
         android:name="${applicationName}"
-        android:icon="@drawable/yaqeen_icon_foreground">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
