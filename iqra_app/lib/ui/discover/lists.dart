@@ -321,9 +321,9 @@ class GuidesScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(g['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+                    Text((g['ar'] as String?) ?? 'دليل إيماني', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
                     const SizedBox(height: 2),
-                    Text(g['blurb'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.35)),
+                    const SizedBox.shrink(), 
                   ])),
                   Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                 ]),
@@ -345,7 +345,7 @@ class GuideScreen extends StatelessWidget {
     final c = context.c;
     final g = Content.I.guide(id)!;
     final steps = (g['steps'] as List).cast<Map<String, dynamic>>();
-    final notes = ((g['notes'] as List?) ?? const []).cast<String>();
+    final notes = ((g['notes'] as List?) ?? const []).cast<String>().where((n) => RegExp(r'[\u0600-\u06FF]').hasMatch(n)).toList();
     return LargePage(
       title: g['ar'] as String, 
       subtitle: null,
@@ -375,13 +375,13 @@ class GuideScreen extends StatelessWidget {
                       Expanded(child: Text(s['h'] as String, style: const TextStyle(fontSize: 17.5, fontWeight: FontWeight.w800, height: 1.25))),
                     ]),
                     const SizedBox(height: 10),
-                    for (final p in (s['t'] as List)) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p as String, style: const TextStyle(fontSize: 15.5, height: 1.55))),
+                    for (final p in (s['t'] as List).where((p) => RegExp(r'[\u0600-\u06FF]').hasMatch(p as String))) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p as String, style: const TextStyle(fontSize: 15.5, height: 1.55))),
                     if (s['ar'] != null) ...[
                       const SizedBox(height: 4),
                       Directionality(textDirection: TextDirection.rtl, child: Text(s['ar'] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 1.9, color: c.text))),
                     ],
-                    if (s['tl'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s['tl'] as String, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4))),
-                    if (s['en'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(s['en'] as String, style: TextStyle(color: c.textSecondary, height: 1.45))),
+                    
+                    
                     if (v != null) ...[
                       const SizedBox(height: 8),
                       VerseBlock(s: v[0], a: v[1], b: v.length > 2 ? v[2] : null),
@@ -407,7 +407,7 @@ class GuideScreen extends StatelessWidget {
               ),
             ),
           ),
-        if (g['src'] != null) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 0), child: Text(g['src'] as String, style: TextStyle(color: c.textSecondary, fontSize: 12.5)))),
+        
       ],
     );
   }
@@ -512,12 +512,12 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
-                          Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
+                          Expanded(child: Text(s.ar, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                           Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                         ]),
-                        Text('${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                        Text('${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
-                        Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
+                        
                       ]),
                     ),
                   ]),
@@ -591,7 +591,7 @@ class MomentsScreen extends StatelessWidget {
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final ch in chapters)
                     if (ch < Content.I.hisn.length)
-                      Pill((Content.I.hisn[ch] as Map)['en'] as String, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
+                      Pill((Content.I.hisn[ch] as Map)['ar'] as String, onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: ch)))),
                 ]),
               ]),
             ));
