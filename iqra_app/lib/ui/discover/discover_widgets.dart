@@ -104,11 +104,11 @@ class StoryRow extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${index != null ? '$index. ' : ''}${story['title']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25)),
+              Text('${index != null ? '$index. ' : ''}${story['ar'] ?? story['title']}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25)),
               const SizedBox(height: 2),
-              Text('${era != null ? '$era · ' : ''}$mins min read', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+              Text('${era != null ? '$era · ' : ''}$mins دقيقة قراءة', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
-              Text(first, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.35)),
+              
             ]),
           ),
         ]),
@@ -126,20 +126,15 @@ class HadithCard extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final key = 'hadith:${h['id']}';
-    final text = '${h['ar']}\n\n${h['en']}\n\n— ${h['src']}';
+    final text = '${h['ar']}';
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(h['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
+        const Text('حديث اليوم', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5)),
         const SizedBox(height: 12),
         Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, style: TextStyle(fontFamily: kArabicFont, fontSize: 26, height: 1.9, color: c.text))),
-        const SizedBox(height: 10),
-        Text('الترجمة', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
-        const SizedBox(height: 4),
-        Text(h['en'] as String, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
-        const SizedBox(height: 8),
-        Text(h['src'] as String, style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+
         const SizedBox(height: 6),
         if (h['x'] != null)
           Padding(
@@ -151,13 +146,13 @@ class HadithCard extends StatelessWidget {
             ),
           ),
         Wrap(children: [
-          _ActBtn(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'Saved' : 'Save', () => store.toggleFav(key), on: store.isFav(key)),
-          _ActBtn(Icons.copy_rounded, 'Copy', () {
+          _ActBtn(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'محفوظ' : 'حفظ', () => store.toggleFav(key), on: store.isFav(key)),
+          _ActBtn(Icons.copy_rounded, 'نسخ', () {
             Clipboard.setData(ClipboardData(text: text));
-            showToast(context, 'Copied');
+            showToast(context, 'تم النسخ');
           }),
-          _ActBtn(Icons.image_rounded, 'Image', () => showShareCard(context, arabic: h['ar'] as String, translation: h['en'] as String, reference: h['src'] as String)),
-          _ActBtn(Icons.ios_share_rounded, 'Share', () => SharePlus.instance.share(ShareParams(text: text))),
+          _ActBtn(Icons.image_rounded, 'صورة', () => showShareCard(context, arabic: h['ar'] as String)),
+          _ActBtn(Icons.ios_share_rounded, 'مشاركة', () => SharePlus.instance.share(ShareParams(text: text))),
         ]),
       ]),
     );
@@ -249,22 +244,7 @@ class _DuaBlockState extends State<DuaBlock> {
       decoration: BoxDecoration(color: fin ? c.accent.withValues(alpha: 0.12) : c.surface, borderRadius: BorderRadius.circular(18)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Directionality(textDirection: TextDirection.rtl, child: Text(widget.ar, style: TextStyle(fontFamily: kArabicFont, fontSize: 25, height: 1.9, color: c.text))),
-        if (widget.tl != null && widget.tl!.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(widget.tl!, style: TextStyle(color: c.accent, fontStyle: FontStyle.italic, height: 1.4, fontSize: 14.5)),
-        ],
-        if (widget.en != null && widget.en!.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(widget.en!, style: TextStyle(fontSize: 15.5, height: 1.5, color: c.text)),
-        ],
-        if (widget.note != null && widget.note!.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(widget.note!, style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.45)),
-        ],
-        if (widget.source != null && widget.source!.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(widget.source!, style: TextStyle(color: c.textSecondary, fontSize: 12, height: 1.4)),
-        ],
+
         const SizedBox(height: 12),
         Row(children: [
           if (widget.count > 1)
@@ -289,8 +269,8 @@ class _DuaBlockState extends State<DuaBlock> {
           const Spacer(),
           if (widget.favKey != null) _ActBtn(store.isFav(widget.favKey!) ? Icons.favorite_rounded : Icons.favorite_border_rounded, '', () => store.toggleFav(widget.favKey!), on: store.isFav(widget.favKey!)),
           _ActBtn(Icons.copy_rounded, '', () {
-            Clipboard.setData(ClipboardData(text: '${widget.ar}\n\n${widget.en ?? ''}'));
-            showToast(context, 'Copied');
+            Clipboard.setData(ClipboardData(text: widget.ar));
+            showToast(context, 'تم النسخ');
           }),
         ]),
       ]),
