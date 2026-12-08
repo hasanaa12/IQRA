@@ -85,8 +85,8 @@ class PrayerNotifier {
             notificationDetails: NotificationDetails(
               android: AndroidNotificationDetails(
                 adhan ? 'prayer_adhan' : channel,
-                adhan ? 'Adhan' : (channel == 'prayer_times' ? 'Prayer times' : 'Verse of the day'),
-                channelDescription: adhan ? 'The call to prayer when a prayer time begins' : (channel == 'prayer_times' ? 'A reminder when a prayer time begins' : 'One verse each day'),
+                adhan ? 'الأذان' : (channel == 'prayer_times' ? 'مواقيت الصلاة' : channel == 'daily_wird' ? 'الورد اليومي' : channel == 'daily_adhkar' ? 'الأذكار' : channel == 'daily_tasbih' ? 'التسابيح' : 'آية اليوم'),
+                channelDescription: adhan ? 'الأذان عند دخول وقت الصلاة' : (channel == 'prayer_times' ? 'تذكير عند دخول وقت الصلاة' : 'تذكيرات يومية للعبادات'),
                 importance: Importance.max,
                 priority: Priority.high,
                 playSound: true,
@@ -155,7 +155,7 @@ class PrayerNotifier {
         final a = Quran.I.ayah(surah, ayah);
         var text = a.t;
         if (text.length > 170) text = '${text.substring(0, 168)}…';
-        await schedule(100 + d, at.toUtc(), 'Verse of the day · ${Quran.I.surah(surah).en} $surah:$ayah', text, 'daily_verse');
+        await schedule(100 + d, at.toUtc(), 'آية اليوم · ${Quran.I.surah(surah).ar} $surah:$ayah', text, 'daily_verse');
       }
     }
 
