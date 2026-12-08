@@ -689,7 +689,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final idx = [for (var i = 0; i < all.length; i++)
       if (q.isEmpty ||
           (all[i] as Map)['ar'].toString().toLowerCase().contains(q) ||
-          (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
+          false) i];
     return LargePage(
       title: 'حصن المسلم',
       subtitle: '${all.length} بابًا من الأدعية',
@@ -774,7 +774,7 @@ class HisnChapterByTitle extends StatelessWidget {
     final i = Content.I.hisn.indexWhere((c) {
       final chapter = c as Map;
       return chapter['ar'].toString().toLowerCase().contains(needle) ||
-          chapter['en'].toString().toLowerCase().contains(needle);
+          false;
     });
     if (i < 0) return const LargePage(title: 'غير موجود', slivers: []);
     return HisnChapterScreen(index: i, heading: heading);
