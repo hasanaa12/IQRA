@@ -158,13 +158,13 @@ class _Splash extends StatelessWidget {
         child: Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             GradientBox(
-              width: 84,
-              height: 84,
+              width: 220,
+              height: 58,
               colors: [colors.accent, colors.accent.withValues(alpha: 0.7)],
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
-              radius: 24,
-              child: Center(child: Text('ق', style: TextStyle(fontFamily: 'OldMadina', fontSize: 56, color: colors.onAccent, height: 1.25, decoration: TextDecoration.none))),
+              radius: 16,
+              child: Center(child: Padding(padding: const EdgeInsets.all(8), child: Text('اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا', textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: TextStyle(fontFamily: 'Scheherazade', fontSize: 15, color: colors.onAccent, height: 1.35, decoration: TextDecoration.none)))),
             ),
             const SizedBox(height: 18),
             Text('اليقين', textDirection: TextDirection.rtl, style: TextStyle(fontFamily: 'OldMadina', fontSize: 28, fontWeight: FontWeight.w700, color: colors.text, decoration: TextDecoration.none)),
