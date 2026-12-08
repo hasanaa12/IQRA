@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/theme.dart';
 import '../core/updates.dart';
 
-/// The "new version" notice that sits above the content on every screen (not just Today), with the Update / Install button, the
+/// The "إصدار جديد" notice that sits above the content on every screen (not just Today), with the Update / Install button, the
 /// download progress, and a close button that hides it until the next time the app is opened.
 class UpdateBanner extends StatelessWidget {
   const UpdateBanner({super.key});
@@ -44,7 +44,7 @@ class UpdateBanner extends StatelessWidget {
                       child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? 'Install' : (u.canInstallHere ? 'Update' : 'Download'))),
                     ),
                     if (!busy)
-                      IconButton(visualDensity: VisualDensity.compact, tooltip: 'Not now', onPressed: u.dismiss, icon: Icon(Icons.close_rounded, size: 20, color: c.textSecondary))
+                      IconButton(visualDensity: VisualDensity.compact, tooltip: 'ليس الآن', onPressed: u.dismiss, icon: Icon(Icons.close_rounded, size: 20, color: c.textSecondary))
                     else
                       const SizedBox(width: 8),
                   ]),
