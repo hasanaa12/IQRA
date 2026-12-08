@@ -116,7 +116,7 @@ class _BootstrapState extends State<Bootstrap> {
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) return _Splash(store: widget.store);
         if (snap.hasError) {
-          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('IQRA could not load its data: ${snap.error}')))));
+          return MaterialApp(home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('تعذّر تحميل بيانات التطبيق: ${snap.error}')))));
         }
         return MultiProvider(
           providers: [
@@ -201,7 +201,7 @@ class IqraApp extends StatelessWidget {
             // very large system fonts are capped so that fixed-size cards and rows keep their shape
             textScaler: TextScaler.linear((scale != 1 ? scale : MediaQuery.textScalerOf(context).scale(1.0)).clamp(0.85, 1.25).toDouble()),
           ),
-          child: ThemeWaveHost(child: RepaintBoundary(key: shotKey, child: child)),
+          child: Directionality(\n            textDirection: TextDirection.rtl,\n            child: ThemeWaveHost(child: RepaintBoundary(key: shotKey, child: child)),\n          ),
         ),
       ),
       home: const AppShell(),
