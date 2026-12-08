@@ -16,8 +16,8 @@ class DiscoverScreen extends StatelessWidget {
           sliver: SliverList.list(children: [
             _DhikrTile(title: 'أذكار الصباح', subtitle: 'أذكار الصباح كاملة', icon: Icons.wb_twilight_rounded, onTap: () => _open(context, const AdhkarScreen(kind: 'morning'))),
             _DhikrTile(title: 'أذكار المساء', subtitle: 'أذكار المساء كاملة', icon: Icons.nights_stay_rounded, onTap: () => _open(context, const AdhkarScreen(kind: 'evening'))),
-            _DhikrTile(title: 'أذكار النوم', subtitle: 'ما يقال عند النوم', icon: Icons.bedtime_rounded, onTap: () => _open(context, const HisnChapterByTitle(title: 'قبل النوم', heading: 'أذكار النوم'))),
-            _DhikrTile(title: 'أذكار بعد الصلاة', subtitle: 'الأذكار بعد الصلوات المفروضة', icon: Icons.mosque_rounded, onTap: () => _open(context, const HisnChapterByTitle(title: 'بعد إتمام الصلاة', heading: 'أذكار بعد الصلاة'))),
+            _DhikrTile(title: 'أذكار النوم', subtitle: 'ما يقال عند النوم', icon: Icons.bedtime_rounded, onTap: () => _open(context, const HisnChapterByTitle(title: 'أذكار النوم', heading: 'أذكار النوم'))),
+            _DhikrTile(title: 'أذكار بعد الصلاة', subtitle: 'الأذكار بعد الصلوات المفروضة', icon: Icons.mosque_rounded, onTap: () => _open(context, const HisnChapterByTitle(title: 'بعد السلام من الصلاة', heading: 'أذكار بعد الصلاة'))),
             _DhikrTile(title: 'حصن المسلم', subtitle: 'تصفّح أبواب الأذكار والأدعية', icon: Icons.menu_book_rounded, onTap: () => _open(context, const HisnScreen())),
           ]),
         ),
