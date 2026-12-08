@@ -311,7 +311,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _pickVerseTime(BuildContext context) {
     final s = context.read<AppStore>();
-    const options = <(String, int)>[('إيقاف', -1), ('6:00 AM', 360), ('7:00 AM', 420), ('8:00 AM', 480), ('12:30 PM', 750), ('6:00 PM', 1080), ('9:00 PM', 1260)];
+    const options = <(String, int)>[('إيقاف', -1), ('06:00 صباحًا', 360), ('07:00 صباحًا', 420), ('08:00 صباحًا', 480), ('12:30 ظهرًا', 750), ('06:00 مساءً', 1080), ('09:00 مساءً', 1260)];
     showDialog<void>(
       context: context,
       builder: (ctx) => SimpleDialog(
