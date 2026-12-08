@@ -443,7 +443,7 @@ class _QuizScreenState extends State<QuizScreen> {
   _Q _names() {
     final n = Content.I.names[_rng.nextInt(Content.I.names.length)];
     final o = _options(n[2] as String, Content.I.names.map((x) => x[2] as String));
-    return _Q('ما معنى اسم الله هذا؟', o.opts, o.a, '${n[1]} means “${n[2]}”.', ar: n[0] as String);
+    return _Q('ما معنى اسم الله تعالى: ${n[0]}؟', o.opts, o.a, 'اسم الله: ${n[0]}، ومعناه: ${n[2]}.', ar: n[0] as String);
   }
 
   _Q _surahs() {
@@ -460,13 +460,13 @@ class _QuizScreenState extends State<QuizScreen> {
           set.add('${math.max(3, n + _rng.nextInt(21) - 10)}');
         }
         final o = _options('$n', set);
-        return _Q('كم عدد آيات سورة ${s.en}؟', o.opts, o.a, 'تتكون سورة ${s.ar} من $n آية.');
+        return _Q('كم عدد آيات سورة ${s.ar}؟', o.opts, o.a, 'تتكون سورة ${s.ar} من $n آية.');
       case 2:
         final o = _options(s.meccan ? 'مكة المكرمة' : 'المدينة المنورة', const ['مكة المكرمة', 'المدينة المنورة']);
-        return _Q('أمكية سورة ${s.en} أم مدنية؟', o.opts, o.a, 'سورة ${s.ar} ${s.meccan ? 'مكية' : 'مدنية'}.');
+        return _Q('أمكية سورة ${s.ar} أم مدنية؟', o.opts, o.a, 'سورة ${s.ar} ${s.meccan ? 'مكية' : 'مدنية'}.');
       default:
         final o = _options(s.meaning, ss.map((x) => x.meaning));
-        return _Q('ما معنى اسم سورة ${s.en}؟', o.opts, o.a, '${s.ar}: «${s.meaning}».', ar: s.ar);
+        return _Q('ما معنى اسم سورة ${s.ar}؟', o.opts, o.a, '${s.ar}: «${s.meaning}».', ar: s.ar);
     }
   }
 
@@ -494,7 +494,7 @@ class _QuizScreenState extends State<QuizScreen> {
     if (clue.length < 70 && sentences.length > 1) clue += ' ${sentences[1]}';
     final same = all.where((x) => x['shelf'] == st['shelf']).map((x) => x['title'] as String).toList();
     final o = _options(st['title'] as String, same.length >= 4 ? same : all.map((x) => x['title'] as String));
-    return _Q('بأي قصة تبدأ هذه العبارة؟', o.opts, o.a, 'This is “${st['title']}”, in the Stories section.', clue: _mask(clue, st['title'] as String));
+    return _Q('بأي قصة تبدأ هذه العبارة؟', o.opts, o.a, 'القصة المختارة: ${st['title']}.', clue: _mask(clue, st['title'] as String));
   }
 
   void _start(String mode) {
