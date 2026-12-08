@@ -35,14 +35,14 @@ final ValueNotifier<int> readerOpen = ValueNotifier(0);
 enum Section { today, read, listen, discover, tools, library, search, settings }
 
 const _meta = <Section, (String, IconData, IconData)>{
-  Section.today: ('Today', Icons.wb_sunny_outlined, Icons.wb_sunny_rounded),
-  Section.read: ('Read', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
-  Section.listen: ('Listen', Icons.headphones_outlined, Icons.headphones_rounded),
-  Section.discover: ('Discover', Icons.explore_outlined, Icons.explore_rounded),
-  Section.tools: ('Tools', Icons.apps_outlined, Icons.apps_rounded),
-  Section.library: ('Library', Icons.bookmarks_outlined, Icons.bookmarks_rounded),
-  Section.search: ('Search', Icons.search_rounded, Icons.search_rounded),
-  Section.settings: ('Settings', Icons.settings_outlined, Icons.settings_rounded),
+  Section.today: ('الرئيسية', Icons.wb_sunny_outlined, Icons.wb_sunny_rounded),
+  Section.read: ('القرآن', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
+  Section.listen: ('الاستماع', Icons.headphones_outlined, Icons.headphones_rounded),
+  Section.discover: ('اكتشف', Icons.explore_outlined, Icons.explore_rounded),
+  Section.tools: ('الأدوات', Icons.apps_outlined, Icons.apps_rounded),
+  Section.library: ('المكتبة', Icons.bookmarks_outlined, Icons.bookmarks_rounded),
+  Section.search: ('بحث', Icons.search_rounded, Icons.search_rounded),
+  Section.settings: ('الإعدادات', Icons.settings_outlined, Icons.settings_rounded),
 };
 
 class AppShell extends StatefulWidget {
@@ -492,20 +492,20 @@ class _Sidebar extends StatelessWidget {
                 ? Column(children: [
                     logo,
                     const SizedBox(height: 10),
-                    IconButton(tooltip: 'Show sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_right_rounded, color: c.textSecondary, size: 22)),
+                    IconButton(tooltip: 'إظهار القائمة', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_right_rounded, color: c.textSecondary, size: 22)),
                   ])
                 : Row(children: [
                     logo,
                     const SizedBox(width: 10),
-                    const Expanded(child: Text('IQRA', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2))),
-                    IconButton(tooltip: 'Hide sidebar', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_left_rounded, color: c.textSecondary, size: 22)),
+                    const Expanded(child: Text('اليقين', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1.2))),
+                    IconButton(tooltip: 'إخفاء القائمة', onPressed: onToggle, icon: Icon(Icons.keyboard_double_arrow_left_rounded, color: c.textSecondary, size: 22)),
                   ]),
           ),
           if (collapsed)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Tooltip(
-                message: 'Search',
+                message: 'بحث',
                 preferBelow: false,
                 child: IconButton(onPressed: () => onSelect(Section.search), icon: Icon(Icons.search_rounded, color: c.textSecondary)),
               ),
@@ -523,7 +523,7 @@ class _Sidebar extends StatelessWidget {
                   child: Row(children: [
                     Icon(Icons.search_rounded, size: 19, color: c.textSecondary),
                     const SizedBox(width: 8),
-                    Text('Search', style: TextStyle(color: c.textSecondary, fontSize: 14)),
+                    Text('بحث', style: TextStyle(color: c.textSecondary, fontSize: 14)),
                   ]),
                 ),
               ),
@@ -536,7 +536,7 @@ class _Sidebar extends StatelessWidget {
           if (collapsed)
             Padding(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10), child: Container(height: 0.8, color: c.separator))
           else
-            const Padding(padding: EdgeInsets.fromLTRB(24, 18, 12, 6), child: Align(alignment: Alignment.centerLeft, child: _GroupLabel('Library'))),
+            const Padding(padding: EdgeInsets.fromLTRB(24, 18, 12, 6), child: Align(alignment: Alignment.centerLeft, child: _GroupLabel('المكتبة'))),
           item(Section.library),
           const Spacer(),
           // light / dark at a press, the wave starts from here
