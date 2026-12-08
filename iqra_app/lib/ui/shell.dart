@@ -276,6 +276,7 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
         Container(width: 0.6, color: c.separator),
         Expanded(
           child: Column(children: [
+            const _GreetingBanner(),
             const _TopBar(),
             Container(height: 0.6, color: c.separator),
             if (_section != Section.today) const UpdateBanner(), // Today has its own, larger one
@@ -293,7 +294,8 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
     return Scaffold(
       backgroundColor: c.bg,
       body: Stack(children: [
-        Positioned.fill(child: _body()),
+        const Positioned(top: 0, left: 0, right: 0, child: _GreetingBanner()),
+        Positioned.fill(top: 44, child: _body()),
         Positioned(
           left: 0,
           right: 0,
@@ -338,6 +340,28 @@ class AppShellState extends State<AppShell> with WindowListener, SingleTickerPro
         ),
         Positioned.fill(child: QuickAccess(onSearch: () => go(Section.search), onHome: () => go(Section.today), onSettings: () => go(Section.settings))),
       ]),
+    );
+  }
+}
+
+class _GreetingBanner extends StatelessWidget {
+  const _GreetingBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Container(
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.accent.withValues(alpha: 0.13),
+        border: Border(bottom: BorderSide(color: c.separator.withValues(alpha: 0.5))),
+      ),
+      child: Text(
+        'السلام عليكم ورحمة الله وبركاته',
+        textAlign: TextAlign.center,
+        style: TextStyle(color: c.text, fontSize: 14, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }
