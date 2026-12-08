@@ -35,11 +35,11 @@ int dayIndex([DateTime? d]) {
 
 String greeting() {
   final h = DateTime.now().hour;
-  if (h < 5) return 'Peaceful night';
-  if (h < 12) return 'Good morning';
-  if (h < 17) return 'Good afternoon';
-  if (h < 20) return 'Good evening';
-  return 'Peaceful evening';
+  if (h < 5) return 'ليلة هادئة';
+  if (h < 12) return 'صباح الخير';
+  if (h < 17) return 'طاب نهارك';
+  if (h < 20) return 'مساء الخير';
+  return 'مساء هادئ';
 }
 
 String hijriToday() {
@@ -96,7 +96,7 @@ class TodayScreen extends StatelessWidget {
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _PlanCard(store: store)))),
         SliverToBoxAdapter(child: Reveal(index: 1, child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _ProgressRow(store: store)))),
         if (store.recentSurahs.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SectionHeader('Continue listening')),
+          const SliverToBoxAdapter(child: SectionHeader('متابعة الاستماع')),
           SliverToBoxAdapter(
             child: Shelf(height: 208, gap: 14, children: [
               for (final n in store.recentSurahs.take(8))
@@ -111,21 +111,21 @@ class TodayScreen extends StatelessWidget {
             ]),
           ),
         ],
-        SliverToBoxAdapter(child: const SectionHeader('Verse of the day')),
+        SliverToBoxAdapter(child: const SectionHeader('آية اليوم')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DailyVerse(ref: dv)))),
-        const SliverToBoxAdapter(child: SectionHeader('Stories for today')),
+        const SliverToBoxAdapter(child: SectionHeader('قصص اليوم')),
         SliverToBoxAdapter(
           child: Shelf(height: 214, children: [
             for (final st in storyPick) StoryTile(story: st, width: 168),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Quick tools')),
+        const SliverToBoxAdapter(child: SectionHeader('أدوات سريعة')),
         SliverToBoxAdapter(child: Reveal(child: _QuickTools())),
-        const SliverToBoxAdapter(child: SectionHeader('Dua of the day')),
+        const SliverToBoxAdapter(child: SectionHeader('دعاء اليوم')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DuaOfDay()))),
-        SliverToBoxAdapter(child: const SectionHeader('Hadith of the day')),
+        SliverToBoxAdapter(child: const SectionHeader('حديث اليوم')),
         SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: HadithCard(h: hadith)))),
-        SliverToBoxAdapter(child: const SectionHeader('Name of Allah')),
+        SliverToBoxAdapter(child: const SectionHeader('اسم من أسماء الله الحسنى')),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -186,7 +186,7 @@ class _ContinueCard extends StatelessWidget {
             child: Directionality(textDirection: TextDirection.rtl, child: Text(sr.ar, style: TextStyle(fontFamily: kArabicFont, color: Colors.white.withValues(alpha: 0.95), fontSize: 46))),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(started ? 'CONTINUE READING' : 'START READING', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
+            Text(started ? 'متابعة القراءة' : 'ابدئي القراءة', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
             Text(sr.en, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
             Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)),
@@ -311,9 +311,9 @@ class _ProgressRow extends StatelessWidget {
       child: Row(children: [
         stat(Icons.local_fire_department_rounded, '${store.streak}', 'day streak'),
         bar(),
-        stat(Icons.menu_book_rounded, '$today / $goal', 'pages today'),
+        stat(Icons.menu_book_rounded, '$today / $goal', 'صفحات اليوم'),
         bar(),
-        stat(Icons.flag_rounded, '${store.pagesRead.length}', 'of 604 pages'),
+        stat(Icons.flag_rounded, '${store.pagesRead.length}', 'من 604 صفحة'),
       ]),
     );
   }
@@ -364,10 +364,10 @@ class _QuickTools extends StatelessWidget {
   Widget build(BuildContext context) {
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
     final items = <(String, IconData, VoidCallback)>[
-      ('Prayer times', Icons.access_time_filled_rounded, () => push(const PrayerScreen())),
+      ('مواقيت الصلاة', Icons.access_time_filled_rounded, () => push(const PrayerScreen())),
       ('Qibla', Icons.explore_rounded, () => push(const QiblaScreen())),
       ('Tasbih', Icons.touch_app_rounded, () => push(const TasbihScreen())),
-      ('Khatam plan', Icons.flag_rounded, () => push(const PlanScreen())),
+      ('خطة الختمة', Icons.flag_rounded, () => push(const PlanScreen())),
       ('Calendar', Icons.calendar_month_rounded, () => push(const CalendarScreen())),
       ('Quiz', Icons.quiz_rounded, () => push(const QuizScreen())),
       ('Downloads', Icons.cloud_download_rounded, () => push(const DownloadsScreen())),
@@ -419,7 +419,7 @@ class _UpdateBanner extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('يتوفر تحديث جديد للتطبيق ${u.latest}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
-                Text(u.installMessage ?? (u.personal ? 'This copy includes the licensed fonts, so it is updated from your PC.' : 'You have ${u.current}. Update now to get the newest features.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
+                Text(u.installMessage ?? (u.personal ? 'تتضمن هذه النسخة الخطوط المرخّصة، لذا يتم تحديثها من جهاز الكمبيوتر.' : 'You have ${u.current}. Update now to get the newest features.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
               ]),
             ),
             const SizedBox(width: 8),
@@ -457,7 +457,7 @@ class _ComingUp extends StatelessWidget {
         final t = store.prayersOn();
         sub = 'Suhoor ends ${clockText(t['fajr']!, place, h24: store.clock24)} · Iftar ${clockText(t['maghrib']!, place, h24: store.clock24)}';
       } else {
-        sub = 'Juz $rd of the Qur’an is today’s portion for a khatam this month.';
+        sub = 'الجزء $rd هو ورد اليوم لإتمام ختمة هذا الشهر.';
       }
     } else {
       final toRamadan = daysUntilRamadan();
@@ -465,8 +465,8 @@ class _ComingUp extends StatelessWidget {
       if (toRamadan <= 45 && (events.isEmpty || toRamadan <= events.first.daysAway)) {
         icon = Icons.nights_stay_rounded;
         seed = 3;
-        title = toRamadan == 0 ? 'Ramadan begins today' : 'Ramadan in $toRamadan day${toRamadan == 1 ? '' : 's'}';
-        sub = 'Start a khatam plan to finish the Qur’an this Ramadan.';
+        title = toRamadan == 0 ? 'يبدأ رمضان اليوم' : 'Ramadan in $toRamadan day${toRamadan == 1 ? '' : 's'}';
+        sub = 'ابدئي خطة ختمة لإتمام القرآن في رمضان.';
       } else if (events.isNotEmpty) {
         final e = events.first;
         icon = Icons.event_rounded;
