@@ -14,28 +14,28 @@ class PrayerMethod {
 }
 
 const kPrayerMethods = <PrayerMethod>[
-  PrayerMethod('mwl', 'Muslim World League', 18, isha: 17),
-  PrayerMethod('isna', 'ISNA (North America)', 15, isha: 15),
-  PrayerMethod('egypt', 'Egyptian General Authority', 19.5, isha: 17.5),
-  PrayerMethod('makkah', 'Umm al-Qura (Makkah)', 18.5, ishaMinutes: 90),
-  PrayerMethod('karachi', 'University of Islamic Sciences, Karachi', 18, isha: 18),
-  PrayerMethod('gulf', 'Gulf region', 19.5, ishaMinutes: 90),
-  PrayerMethod('kuwait', 'Kuwait', 18, isha: 17.5),
-  PrayerMethod('qatar', 'Qatar', 18, ishaMinutes: 90),
-  PrayerMethod('dubai', 'Dubai (UAE)', 18.2, isha: 18.2),
-  PrayerMethod('singapore', 'Singapore (MUIS)', 20, isha: 18),
-  PrayerMethod('jakim', 'Malaysia (JAKIM) and Indonesia', 18, isha: 18),
-  PrayerMethod('turkey', 'Turkey (Diyanet)', 18, isha: 17),
-  PrayerMethod('morocco', 'Morocco', 19, isha: 17),
-  PrayerMethod('france', 'France (UOIF)', 12, isha: 12),
+  PrayerMethod('mwl', 'رابطة العالم الإسلامي', 18, isha: 17),
+  PrayerMethod('isna', 'الجمعية الإسلامية لأمريكا الشمالية', 15, isha: 15),
+  PrayerMethod('egypt', 'الهيئة المصرية العامة للمساحة', 19.5, isha: 17.5),
+  PrayerMethod('makkah', 'أم القرى (مكة المكرمة)', 18.5, ishaMinutes: 90),
+  PrayerMethod('karachi', 'جامعة العلوم الإسلامية (كراتشي)', 18, isha: 18),
+  PrayerMethod('gulf', 'دول الخليج', 19.5, ishaMinutes: 90),
+  PrayerMethod('kuwait', 'الكويت', 18, isha: 17.5),
+  PrayerMethod('qatar', 'قطر', 18, ishaMinutes: 90),
+  PrayerMethod('dubai', 'دبي (الإمارات)', 18.2, isha: 18.2),
+  PrayerMethod('singapore', 'سنغافورة', 20, isha: 18),
+  PrayerMethod('jakim', 'ماليزيا وإندونيسيا', 18, isha: 18),
+  PrayerMethod('turkey', 'تركيا (ديانت)', 18, isha: 17),
+  PrayerMethod('morocco', 'المغرب', 19, isha: 17),
+  PrayerMethod('france', 'فرنسا', 12, isha: 12),
 ];
 
 /// The method most people in a country follow, used as the starting choice when a city is picked.
 String methodForCountry(String country) => switch (country) {
       'Saudi Arabia' => 'makkah',
       'UAE' => 'dubai',
-      'Kuwait' => 'kuwait',
-      'Qatar' => 'qatar',
+      'الكويت' => 'kuwait',
+      'قطر' => 'qatar',
       'Bahrain' || 'Oman' || 'Yemen' => 'gulf',
       'Egypt' || 'Sudan' || 'Libya' || 'Syria' || 'Lebanon' || 'Iraq' || 'Tunisia' || 'Algeria' => 'egypt',
       'Pakistan' || 'India' || 'Bangladesh' || 'Afghanistan' => 'karachi',
@@ -43,19 +43,19 @@ String methodForCountry(String country) => switch (country) {
       'Singapore' => 'singapore',
       'Malaysia' || 'Indonesia' || 'Brunei' => 'jakim',
       'Turkey' => 'turkey',
-      'Morocco' => 'morocco',
+      'المغرب' => 'morocco',
       'France' => 'france',
       _ => 'mwl',
     };
 
 const kPrayerKeys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 const kPrayerNames = {
-  'fajr': 'Fajr',
-  'sunrise': 'Sunrise',
-  'dhuhr': 'Dhuhr',
-  'asr': 'Asr',
-  'maghrib': 'Maghrib',
-  'isha': 'Isha',
+  'fajr': 'الفجر',
+  'sunrise': 'الشروق',
+  'dhuhr': 'الظهر',
+  'asr': 'العصر',
+  'maghrib': 'المغرب',
+  'isha': 'العشاء',
 };
 const kPrayerArabic = {
   'fajr': 'الفجر',
