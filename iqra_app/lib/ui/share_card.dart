@@ -12,7 +12,7 @@ import '../core/share_targets.dart';
 import '../core/store.dart';
 import 'widgets.dart';
 
-/// Opens the share screen for a verse or hadith, in the style of Apple Music's "share lyrics": a picture card to swipe through the
+/// Opens the share screen for a verse or hadith, in the style of Apple Music's "مشاركة الآيات": a picture card to swipe through the
 /// looks of, and a row of apps below it to send it straight to (WhatsApp status, Instagram…), or to save.
 /// [surah] and [subtitle] (for example the reciter) fill the small cover line at the foot of the card.
 Future<void> showShareCard(BuildContext context, {required String arabic, required String translation, required String reference, int? surah, String? subtitle}) {
@@ -107,16 +107,16 @@ class _ShareSheetState extends State<_ShareSheet> {
   void _toApp(ShareApp app) => _run((f) async {
         final ok = await ShareTargets.send(f.path, pkg: app.pkg, text: _caption);
         if (!ok && mounted) showToast(context, 'Could not open ${app.label}');
-      }, 'Could not share the image');
+      }, 'تعذّرت مشاركة الصورة');
 
   void _system() => _run((f) async {
         if (Platform.isAndroid && await ShareTargets.send(f.path, text: _caption)) return;
         await SharePlus.instance.share(ShareParams(files: [XFile(f.path)], text: _caption));
-      }, 'Could not share the image');
+      }, 'تعذّرت مشاركة الصورة');
 
   void _save() => _run((f) async {
         if (await ShareTargets.saveToGallery(f.path, _fileName)) {
-          if (mounted) showToast(context, 'Saved to your gallery (Pictures/IQRA)');
+          if (mounted) showToast(context, 'حُفظت الصورة في معرض الصور');
           return;
         }
         Directory? target;
@@ -127,7 +127,7 @@ class _ShareSheetState extends State<_ShareSheet> {
         final out = File('${target.path}${Platform.pathSeparator}$_fileName');
         await f.copy(out.path);
         if (mounted) showToast(context, 'Saved to ${out.path}');
-      }, 'Could not save the image');
+      }, 'تعذّر حفظ الصورة');
 
   /// Windows: puts the picture on the clipboard, ready to paste into WhatsApp Web / Desktop, a document or a message.
   void _copy() => _run((f) async {
@@ -138,8 +138,8 @@ class _ShareSheetState extends State<_ShareSheet> {
           "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$i=[System.Drawing.Image]::FromFile('${f.path}'); [System.Windows.Forms.Clipboard]::SetImage(\$i); \$i.Dispose()",
         ]);
         if (r.exitCode != 0) throw StateError('clipboard');
-        if (mounted) showToast(context, 'Picture copied: paste it into WhatsApp or anywhere');
-      }, 'Could not copy the image');
+        if (mounted) showToast(context, 'نُسخت الصورة، يمكنك لصقها في واتساب أو أي مكان');
+      }, 'تعذّر نسخ الصورة');
 
   IconData _icon(String pkg) => switch (pkg) {
         'com.instagram.android' => Icons.camera_alt_rounded,
@@ -155,7 +155,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     final aspect = _format == 0 ? 4 / 5 : 9 / 16;
     final targets = <Widget>[
       for (final a in _apps) _Target(icon: _icon(a.pkg), label: a.label, color: Color(a.color), dark: a.pkg == 'com.snapchat.android', onTap: _busy ? null : () => _toApp(a)),
-      if (Platform.isWindows) _Target(icon: Icons.content_copy_rounded, label: 'Copy image', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _copy),
+      if (Platform.isWindows) _Target(icon: Icons.content_copy_rounded, label: 'نسخ الصورة', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _copy),
       _Target(icon: Icons.ios_share_rounded, label: 'More…', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _system),
       _Target(icon: Icons.download_rounded, label: 'Save', color: const Color(0xFF3A3A3C), onTap: _busy ? null : _save),
     ];
