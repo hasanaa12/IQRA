@@ -160,6 +160,23 @@ class AppStore extends ChangeNotifier {
     _set('notes', n);
   }
 
+  // ---- daily worship check-in ----
+  Map<String, bool> dailyPollFor([DateTime? date]) {
+    final all = Map<String, dynamic>.from(_get<Map>('dailyPoll', const {}));
+    final saved = all[todayKey(date)];
+    if (saved is! Map) return {};
+    return saved.map((k, v) => MapEntry(k.toString(), v == true));
+  }
+
+  void setDailyPollItem(String item, bool value, [DateTime? date]) {
+    final all = Map<String, dynamic>.from(_get<Map>('dailyPoll', const {}));
+    final day = todayKey(date);
+    final current = Map<String, dynamic>.from(all[day] is Map ? all[day] as Map : const {});
+    current[item] = value;
+    all[day] = current;
+    _set('dailyPoll', all);
+  }
+
   // ---- progress ----
   /// ayahs read at least once: "s:a" -> true, stored as a list of keys
   Set<String> get readSet => Set<String>.from(_get<List>('read', const []));
