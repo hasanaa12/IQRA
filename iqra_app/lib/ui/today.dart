@@ -18,14 +18,12 @@ import '../core/translation.dart';
 import 'discover/discover_widgets.dart';
 import 'discover/discover.dart';
 import 'page_scaffold.dart';
-import 'plan_screen.dart';
 import 'reader.dart';
 import 'daily_poll.dart';
 import 'downloads_screen.dart';
 import 'tools/prayer_screen.dart';
 import 'tools/qibla_screen.dart';
 import 'tools/tools.dart';
-import 'plan_screen.dart';
 import 'gradients.dart';
 import 'widgets.dart';
 
