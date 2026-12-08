@@ -28,20 +28,15 @@ List<Milestone> milestonesFor(AppStore s) {
     }
   }
   return [
-    Milestone('first', 'First page', 'Read your first page', Icons.auto_stories_rounded, totalPages, 1),
-    Milestone('p50', 'Fifty pages', 'Read 50 pages', Icons.menu_book_rounded, totalPages, 50),
-    Milestone('p300', 'Three hundred pages', 'Read 300 pages', Icons.collections_bookmark_rounded, totalPages, 300),
-    Milestone('khatam', 'Khatam', 'Complete the whole Qur’an', Icons.emoji_events_rounded, s.khatams, 1),
-    Milestone('s3', 'Three days', 'Read 3 days in a row', Icons.local_fire_department_rounded, s.streak, 3),
-    Milestone('s7', 'One week', 'Read 7 days in a row', Icons.local_fire_department_rounded, s.streak, 7),
-    Milestone('s30', 'One month', 'Read 30 days in a row', Icons.whatshot_rounded, s.streak, 30),
-    Milestone('story10', 'Story lover', 'Read 10 stories', Icons.import_contacts_rounded, s.storiesRead.length, 10),
-    Milestone('story50', 'Student of the seerah', 'Read 50 stories', Icons.school_rounded, s.storiesRead.length, 50),
-    Milestone('dhikr', 'Remembering', 'Reach 1,000 on the tasbih', Icons.touch_app_rounded, s.tasbihTotal, 1000),
-    Milestone('salah1', 'All five', 'Log all five prayers in a day', Icons.check_circle_rounded, fullDays, 1),
-    Milestone('salah7', 'Steady prayer', 'Log all five prayers 7 days running', Icons.mosque_rounded, best, 7),
-    Milestone('quiz', 'Sharp mind', 'Score 9 or more in the quiz', Icons.quiz_rounded, s.quizBest, 9),
-    Milestone('notes', 'Reflections', 'Write 5 verse notes', Icons.edit_note_rounded, s.notes.length, 5),
-    Milestone('plan', 'On a plan', 'Start a khatam plan', Icons.flag_rounded, s.plan == null ? 0 : 1, 1),
+    Milestone('first', 'أول صفحة', 'قرأتِ صفحتك الأولى', Icons.auto_stories_rounded, totalPages, 1),
+    Milestone('p50', 'خمسون صفحة', 'قراءة ٥٠ صفحة', Icons.menu_book_rounded, totalPages, 50),
+    Milestone('p300', 'ثلاثمئة صفحة', 'قراءة ٣٠٠ صفحة', Icons.collections_bookmark_rounded, totalPages, 300),
+    Milestone('khatam', 'إتمام ختمة', 'إتمام قراءة القرآن الكريم', Icons.emoji_events_rounded, s.khatams, 1),
+    Milestone('s3', 'ثلاثة أيام', 'قراءة القرآن ثلاثة أيام متتالية', Icons.local_fire_department_rounded, s.streak, 3),
+    Milestone('s7', 'أسبوع من القراءة', 'قراءة القرآن سبعة أيام متتالية', Icons.local_fire_department_rounded, s.streak, 7),
+    Milestone('s30', 'ثلاثون يوماً', 'قراءة القرآن ثلاثين يوماً متتالياً', Icons.whatshot_rounded, s.streak, 30),
+    Milestone('dhikr', 'ألف تسبيحة', 'إتمام ألف تسبيحة', Icons.touch_app_rounded, s.tasbihTotal, 1000),
+    Milestone('salah1', 'المحافظة على الصلوات', 'تسجيل الصلوات الخمس في يوم واحد', Icons.check_circle_rounded, fullDays, 1),
+    Milestone('salah7', 'ثبات في الصلاة', 'تسجيل الصلوات الخمس سبعة أيام متتالية', Icons.mosque_rounded, best, 7),
   ];
 }
