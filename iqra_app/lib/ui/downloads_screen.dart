@@ -59,13 +59,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final fullSurahs = [for (final s in Quran.I.surahs) if ((_cached[s.n] ?? 0) >= s.ayahs.length) s.n];
 
     return LargePage(
-      title: 'Downloads',
-      subtitle: '${_mb(_bytes)} on this device',
+      title: 'التنزيلات',
+      subtitle: '${_mb(_bytes)} على هذا الجهاز',
       maxWidth: 760,
       slivers: [
         SliverToBoxAdapter(
           child: card([
-            Text('Recitation · ${reciterName(reciter)}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text('التلاوة · ${reciterName(reciter)}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
             Text('${fullSurahs.length} of 114 surahs are fully available offline for this reciter. Change the reciter in Listen.', style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 14),
@@ -76,7 +76,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   _refresh();
                 },
                 icon: const Icon(Icons.download_rounded),
-                label: const Text('Juz’ ‘Amma'),
+                label: const Text('جزء عمّ'),
               ),
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () async {
@@ -84,17 +84,17 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   _refresh();
                 },
                 icon: const Icon(Icons.cloud_download_rounded),
-                label: const Text('Whole Qur’an (large)'),
+                label: const Text('القرآن كاملًا (حجم كبير)'),
               ),
-              if (dl.busy) OutlinedButton.icon(onPressed: dl.cancel, icon: const Icon(Icons.stop_rounded), label: const Text('Stop')),
+              if (dl.busy) OutlinedButton.icon(onPressed: dl.cancel, icon: const Icon(Icons.stop_rounded), label: const Text('إيقاف')),
               OutlinedButton.icon(
                 onPressed: dl.busy ? null : () async {
                   await AudioCache.clear();
                   _refresh();
-                  if (mounted) showToast(context, 'Downloaded recitations removed');
+                  if (mounted) showToast(context, 'تم حذف التلاوات المنزّلة');
                 },
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Remove all'),
+                label: const Text('حذف الكل'),
               ),
             ]),
             if (dl.error != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(dl.error!, style: const TextStyle(color: Colors.redAccent))),
@@ -102,9 +102,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
         ),
         SliverToBoxAdapter(
           child: card([
-            Text('Tafsir · ${tafsir.name}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text('التفسير · ${tafsir.name}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
-            Text('Tafsir downloads one surah at a time as you read. Download the whole book to use it offline.', style: TextStyle(color: c.textSecondary, height: 1.4)),
+            Text('يُنزل التفسير سورةً بعد سورة أثناء القراءة. يمكنك تنزيل الكتاب كاملًا لاستخدامه دون اتصال.', style: TextStyle(color: c.textSecondary, height: 1.4)),
             const SizedBox(height: 12),
             if (dl.tafsirProgress != null) ...[
               LinearProgressIndicator(value: dl.tafsirProgress, color: c.accent, backgroundColor: c.bg, minHeight: 6, borderRadius: BorderRadius.circular(4)),
@@ -114,11 +114,11 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               FilledButton.tonalIcon(
                 onPressed: dl.busy ? null : () => dl.downloadTafsir(tafsir.id, tafsir.name),
                 icon: const Icon(Icons.download_rounded),
-                label: const Text('Download this tafsir'),
+                label: const Text('تنزيل هذا التفسير'),
               ),
           ]),
         ),
-        const SliverToBoxAdapter(child: SectionHeader('Surahs')),
+        const SliverToBoxAdapter(child: SectionHeader('السور')),
         SliverList.builder(
           itemCount: 114,
           itemBuilder: (context, i) {
