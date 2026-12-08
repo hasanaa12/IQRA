@@ -11,6 +11,8 @@ import '../page_scaffold.dart';
 import '../widgets.dart';
 import 'discover_widgets.dart';
 
+bool _hasArabicText(String? value) => value != null && RegExp(r'[\u0600-\u06FF]').hasMatch(value);
+
 Future<void> openStory(BuildContext context, String id) {
   return Navigator.of(context).push(MaterialPageRoute(builder: (_) => StoryScreen(id: id)));
 }
@@ -26,11 +28,11 @@ class StoryScreen extends StatelessWidget {
     final story = Content.I.story(id);
     if (story == null) return const LargePage(title: 'قصة', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'غير موجودة', 'تعذّر العثور على هذه القصة.'))]);
     final deep = Content.I.deep(id);
-    final paras = (story['p'] as List).cast<String>();
-    final lessons = ((story['l'] as List?) ?? const []).cast<String>();
+    final paras = (story['p'] as List).cast<String>().where(_hasArabicText).toList();
+    final lessons = ((story['l'] as List?) ?? const []).cast<String>().where(_hasArabicText).toList();
     final verses = ((story['v'] as List?) ?? const []).map((e) => (e as List).cast<int>()).toList();
-    final facts = deep == null ? const [] : (deep['facts'] as List);
-    final sections = deep == null ? const [] : (deep['s'] as List);
+    final facts = deep == null ? const [] : (deep['facts'] as List).where((f) => _hasArabicText((f as List)[0].toString()) && _hasArabicText(f[1].toString())).toList();
+    final sections = deep == null ? const [] : (deep['s'] as List).where((s) => _hasArabicText((s as Map)['h']?.toString())).toList();
     final key = 'story:$id';
     final mins = Content.I.readingMinutes(story);
     final shelf = Content.I.shelves.firstWhere((s) => s['id'] == story['shelf'], orElse: () => <String, dynamic>{});
@@ -56,7 +58,7 @@ class StoryScreen extends StatelessWidget {
       actions: [
         IconButton(onPressed: () => store.toggleFav(key), icon: Icon(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: c.accent)),
         IconButton(
-          onPressed: () => SharePlus.instance.share(ShareParams(text: '${story['title']}\n\n${paras.join('\n\n')}\n\n${story['src'] ?? ''}')),
+          onPressed: () => SharePlus.instance.share(ShareParams(text: '${story['ar'] ?? 'قصة'}${paras.isEmpty ? '' : '\n\n${paras.join('\n\n')}'}')),
           icon: Icon(Icons.ios_share_rounded, color: c.accent),
         ),
       ],
@@ -75,7 +77,7 @@ class StoryScreen extends StatelessWidget {
                   Expanded(
                     flex: 3,
                     child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      if (story['era'] != null) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
+                      if (_hasArabicText(story['era'] as String?)) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
                       Text((story['ar'] as String?) ?? (story['title'] as String), maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
                     ]),
@@ -116,7 +118,7 @@ class StoryScreen extends StatelessWidget {
               ),
             ),
           ),
-        SliverToBoxAdapter(child: section('القصة')),
+        if (paras.isNotEmpty) SliverToBoxAdapter(child: section('القصة')),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -180,15 +182,15 @@ class StoryScreen extends StatelessWidget {
             },
           ),
         ],
-        if (story['src'] != null)
-          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('المصدر: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))),
+        if (_hasArabicText(story['src'] as String?))
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 22, 24, 0), child: Text('المصدر: ${story['src']}', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.45)))), 
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
             child: Row(children: [
-              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: prev['title'] as String, icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
+              Expanded(child: prev == null ? const SizedBox() : _NavBtn(label: (prev['ar'] as String?) ?? 'السابق', icon: Icons.chevron_left_rounded, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: prev['id'] as String))))),
               const SizedBox(width: 12),
-              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: next['title'] as String, icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
+              Expanded(child: next == null ? const SizedBox() : _NavBtn(label: (next['ar'] as String?) ?? 'التالي', icon: Icons.chevron_right_rounded, right: true, onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => StoryScreen(id: next['id'] as String))))),
             ]),
           ),
         ),
