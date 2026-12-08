@@ -18,6 +18,7 @@ import '../core/translation.dart';
 import 'discover/discover_widgets.dart';
 import 'discover/discover.dart';
 import 'page_scaffold.dart';
+import 'plan_screen.dart';
 import 'reader.dart';
 import 'daily_poll.dart';
 import 'downloads_screen.dart';
