@@ -59,11 +59,11 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
   Widget build(BuildContext context) {
     final c = context.c;
     final store = context.watch<AppStore>();
-    final titles = ['Welcome to IQRA', 'Where are you?', 'Make it yours'];
+    final titles = ['مرحبًا بكِ في اليقين', 'أين تقيمين؟', 'اختاري ما يناسبك'];
     final subs = [
       'A quiet place to read, listen to and learn from the Qur’an. Everything works offline, nothing is tracked, and it is free.',
-      'Choose a city for accurate prayer times and the qibla direction. You can skip this and set it later.',
-      'Pick a look and the translation you read in. Both can be changed any time in Settings.',
+      'اختاري مدينتك لحساب مواقيت الصلاة واتجاه القبلة بدقة. يمكنك تخطي ذلك وضبطه لاحقًا.',
+      'اختاري المظهر والترجمة التي تقرئين بها. يمكنك تغييرهما في أي وقت من الإعدادات.',
     ];
     final cities = [
       for (final p in kCities)
@@ -118,7 +118,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                             child: TextButton.icon(
                               onPressed: _locating ? null : _useLocation,
                               icon: _locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded, size: 18),
-                              label: Text(_locating ? 'Finding your location…' : (_locError ?? 'Use my location')),
+                              label: Text(_locating ? 'جارٍ تحديد موقعك…' : (_locError ?? 'استخدام موقعي')),
                             ),
                           ),
                           TextField(
@@ -189,7 +189,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                   FilledButton(
                     onPressed: _next,
                     style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 15)),
-                    child: Text(_step == 2 ? 'Start reading' : 'Continue', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                    child: Text(_step == 2 ? 'ابدئي القراءة' : 'متابعة', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                   ),
                 ]),
               ]),
