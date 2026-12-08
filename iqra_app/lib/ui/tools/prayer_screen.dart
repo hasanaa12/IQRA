@@ -231,7 +231,7 @@ class _AdjustRow extends StatelessWidget {
       InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: () => _type(context),
-        child: SizedBox(width: 72, height: 36, child: Center(child: Text(v == 0 ? '0 min' : '${v > 0 ? '+' : ''}$v min', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: v == 0 ? c.textSecondary : c.accent)))),
+        child: SizedBox(width: 72, height: 36, child: Center(child: Text(v == 0 ? '0 دقيقة' : '${v > 0 ? '+' : ''}$v min', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: v == 0 ? c.textSecondary : c.accent)))),
       ),
       step(Icons.add_circle_outline_rounded, 1),
     ]);
