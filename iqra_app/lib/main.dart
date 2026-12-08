@@ -108,6 +108,7 @@ class _BootstrapState extends State<Bootstrap> {
   late final Future<void> _ready = () async {
     await Quran.I.load();
     await Content.I.load();
+    await PrayerNotifier.requestPermission();
     await PrayerNotifier.reschedule(widget.store);
   }();
 
