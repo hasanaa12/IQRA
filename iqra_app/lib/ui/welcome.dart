@@ -40,7 +40,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
       if (mounted) {
         setState(() {
           _locating = false;
-          _locError = e is String ? 'Could not use location. Choose a city below.' : 'Could not find your location. Choose a city below.';
+          _locError = e is String ? 'تعذّر استخدام الموقع. اختاري مدينة من القائمة.' : 'تعذّر تحديد موقعك. اختاري مدينة من القائمة.';
         });
       }
     }
@@ -61,7 +61,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
     final store = context.watch<AppStore>();
     final titles = ['مرحبًا بكِ في اليقين', 'أين تقيمين؟', 'اختاري ما يناسبك'];
     final subs = [
-      'A quiet place to read, listen to and learn from the Qur’an. Everything works offline, nothing is tracked, and it is free.',
+      'مساحة هادئة لقراءة القرآن الكريم والاستماع إليه وتعلّمه. يمكنك الانتفاع بالتطبيق مجانًا.',
       'اختاري مدينتك لحساب مواقيت الصلاة واتجاه القبلة بدقة. يمكنك تخطي ذلك وضبطه لاحقًا.',
       'اختاري المظهر والترجمة التي تقرئين بها. يمكنك تغييرهما في أي وقت من الإعدادات.',
     ];
@@ -134,7 +134,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                                 final sel = store.place?.name == p.name;
                                 return ListTile(
                                   title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                  subtitle: Text(p.country),
+                                  subtitle: Text(_arabicCountry(p.country)),
                                   trailing: sel ? Icon(Icons.check_circle_rounded, color: c.accent) : null,
                                   onTap: () {
                                     store.place = p;
@@ -147,7 +147,7 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
                         ]),
                       _ => ListView(key: const ValueKey('c'), children: [
                           Wrap(spacing: 14, runSpacing: 14, children: [
-                            for (final t in [('auto', 'Auto'), for (final k in kThemes) (k.id, k.name)])
+                            for (final t in [('auto', 'تلقائي'), for (final k in kThemes) (k.id, k.name)])
                               GestureDetector(
                                 onTap: () => store.theme = t.$1,
                                 child: Column(children: [
@@ -200,3 +200,31 @@ class _WelcomeFlowState extends State<WelcomeFlow> {
     );
   }
 }
+
+String _arabicCountry(String country) => const {
+  'Saudi Arabia': 'المملكة العربية السعودية',
+  'Türkiye': 'تركيا',
+  'Turkey': 'تركيا',
+  'Syria': 'سوريا',
+  'United Arab Emirates': 'الإمارات العربية المتحدة',
+  'Egypt': 'مصر',
+  'Jordan': 'الأردن',
+  'Kuwait': 'الكويت',
+  'Qatar': 'قطر',
+  'Bahrain': 'البحرين',
+  'Oman': 'عُمان',
+  'Iraq': 'العراق',
+  'Lebanon': 'لبنان',
+  'Palestine': 'فلسطين',
+  'Morocco': 'المغرب',
+  'Algeria': 'الجزائر',
+  'Tunisia': 'تونس',
+  'Libya': 'ليبيا',
+  'Yemen': 'اليمن',
+  'United States': 'الولايات المتحدة',
+  'United Kingdom': 'المملكة المتحدة',
+  'Germany': 'ألمانيا',
+  'France': 'فرنسا',
+  'Canada': 'كندا',
+  'Australia': 'أستراليا',
+}[country] ?? country;
