@@ -299,7 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
               child: Text(
-                'Qur’an text and word data: quran.com (Quran Foundation). Recitations: everyayah.com. Translations and tafsir: the open-data sources credited in NOTICE.md. Stories, guides and hadith summaries are written for IQRA; please review them with a scholar.',
+                'نص القرآن وبيانات الكلمات من مؤسسة القرآن الكريم (quran.com). التلاوات من everyayah.com. الترجمات والتفاسير من مصادر البيانات المفتوحة المذكورة في ملف الإشعارات. القصص والأدلة وملخصات الأحاديث أُعدّت للتطبيق، ويُرجى مراجعتها مع أهل العلم.',
                 style: TextStyle(fontSize: 12.5, height: 1.5),
               ),
             ),
