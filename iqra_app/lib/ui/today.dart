@@ -429,14 +429,14 @@ class _UpdateBanner extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('يتوفر تحديث جديد للتطبيق ${u.latest}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
-                Text(u.installMessage ?? (u.personal ? 'تتضمن هذه النسخة الخطوط المرخّصة، لذا يتم تحديثها من جهاز الكمبيوتر.' : 'You have ${u.current}. Update now to get the newest features.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
+                Text(u.installMessage ?? (u.personal ? 'تتضمن هذه النسخة الخطوط المرخّصة، لذا يتم تحديثها من جهاز الكمبيوتر.' : 'الإصدار الحالي ${u.current}. حدّثي التطبيق للاستفادة من المزايا الجديدة.'), style: TextStyle(color: c.textSecondary, fontSize: 13, height: 1.35)),
               ]),
             ),
             const SizedBox(width: 8),
             if (!u.personal) FilledButton(
               onPressed: busy ? null : () => u.install(),
               style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder()),
-              child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? 'Install' : (u.canInstallHere ? 'Update' : 'Download'))),
+              child: Text(busy ? '${(u.progress * 100).round()}%' : (u.ready ? 'تثبيت' : (u.canInstallHere ? 'تحديث' : 'تنزيل'))),
             ),
           ]),
           if (busy) Padding(padding: const EdgeInsets.only(top: 10), child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: u.progress == 0 ? null : u.progress, minHeight: 5, color: c.accent, backgroundColor: c.accent.withValues(alpha: 0.2)))),
