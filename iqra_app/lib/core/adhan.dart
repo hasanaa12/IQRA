@@ -6,7 +6,7 @@ import 'package:media_kit/media_kit.dart';
 class AdhanPlayer {
   static Player? _player;
 
-  static const names = ['المدينة المنورة', 'الدار البيضاء', 'رمضان', 'هادئ', 'أصوات المؤذنين'];
+  static const names = ['أذان المسجد النبوي', 'أذان مسجد الحسن الثاني', 'أذان رمضان', 'أذان آدم سيناغدا', 'أذان عاصب عزيز'];
 
   /// [sound] 1..5 is one of the recordings; 0 plays the file at [file] (one the person picked).
   static Future<void> play({int sound = 1, String? file}) async {
