@@ -38,7 +38,7 @@ const _meta = <Section, (String, IconData, IconData)>{
   Section.today: ('الرئيسية', Icons.wb_sunny_outlined, Icons.wb_sunny_rounded),
   Section.read: ('القرآن', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
   Section.listen: ('الاستماع', Icons.headphones_outlined, Icons.headphones_rounded),
-  Section.discover: ('اكتشف', Icons.explore_outlined, Icons.explore_rounded),
+  Section.discover: ('الأذكار', Icons.auto_awesome_outlined, Icons.auto_awesome_rounded),
   Section.tools: ('الأدوات', Icons.apps_outlined, Icons.apps_rounded),
   Section.library: ('المكتبة', Icons.bookmarks_outlined, Icons.bookmarks_rounded),
   Section.search: ('بحث', Icons.search_rounded, Icons.search_rounded),
