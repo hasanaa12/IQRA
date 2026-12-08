@@ -49,11 +49,11 @@ Place nearestCity(double lat, double lon) {
 
 /// Reads the device position once (city-level accuracy is enough for prayer times and the qibla).
 Future<Place> locateMe() async {
-  if (!await Geolocator.isLocationServiceEnabled()) throw 'Location is switched off on this device.';
+  if (!await Geolocator.isLocationServiceEnabled()) throw 'خدمة الموقع متوقفة على هذا الجهاز.';
   var perm = await Geolocator.checkPermission();
   if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
   if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-    throw 'Location permission was not given. You can still choose your city from the list.';
+    throw 'لم تمنحي إذن الوصول إلى الموقع. يمكنك اختيار مدينتك من القائمة.';
   }
   final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 25)));
   final near = nearestCity(pos.latitude, pos.longitude);
@@ -85,7 +85,7 @@ class _CityPickerState extends State<CityPicker> {
       if (mounted) {
         setState(() {
           _locating = false;
-          _error = e is String ? e : 'Could not find your location. Please choose your city from the list.';
+          _error = e is String ? e : 'تعذّر تحديد موقعك. يُرجى اختيار مدينتك من القائمة.';
         });
       }
     }
@@ -122,7 +122,7 @@ class _CityPickerState extends State<CityPicker> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
               child: TextField(
                 onChanged: (v) => setState(() => _q = v),
-                decoration: InputDecoration(hintText: 'Search a city or country', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
+                decoration: InputDecoration(hintText: 'ابحثي عن مدينة أو دولة', prefixIcon: const Icon(Icons.search_rounded), filled: true, fillColor: c.surface, border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none)),
               ),
             ),
             Padding(
@@ -132,7 +132,7 @@ class _CityPickerState extends State<CityPicker> {
                   child: OutlinedButton.icon(
                     onPressed: _locating ? null : _useLocation,
                     icon: _locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded, size: 18),
-                    label: Text(_locating ? 'Finding…' : 'Use my location', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(_locating ? 'Finding…' : 'استخدام موقعي', maxLines: 1, overflow: TextOverflow.ellipsis),
                     style: OutlinedButton.styleFrom(foregroundColor: c.accent, side: BorderSide(color: c.accent.withValues(alpha: 0.5)), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(vertical: 12)),
                   ),
                 ),
@@ -141,7 +141,7 @@ class _CityPickerState extends State<CityPicker> {
                   child: OutlinedButton.icon(
                     onPressed: _manual,
                     icon: const Icon(Icons.pin_drop_outlined, size: 18),
-                    label: const Text('Enter coordinates', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: const Text('إدخال الإحداثيات', maxLines: 1, overflow: TextOverflow.ellipsis),
                     style: OutlinedButton.styleFrom(foregroundColor: c.text, side: BorderSide(color: c.separator), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(vertical: 12)),
                   ),
                 ),
@@ -151,7 +151,7 @@ class _CityPickerState extends State<CityPicker> {
             const SizedBox(height: 6),
             Expanded(
               child: list.isEmpty
-                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('No city matches “$_q”. Use “Enter coordinates” to add your place.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
+                  ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('No city matches “$_q”. Use “إدخال الإحداثيات” to add your place.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary))))
                   : ListView.builder(
                       itemCount: list.length,
                       itemBuilder: (_, i) => ListTile(
@@ -194,14 +194,14 @@ class _ManualPlaceState extends State<_ManualPlace> {
   void _save() {
     final lat = double.tryParse(_lat.text.trim()), lon = double.tryParse(_lon.text.trim()), off = double.tryParse(_off.text.trim());
     if (lat == null || lon == null || lat.abs() > 90 || lon.abs() > 180) {
-      setState(() => _error = 'Latitude must be between -90 and 90, longitude between -180 and 180.');
+      setState(() => _error = 'يجب أن يكون خط العرض بين -90 و90، وخط الطول بين -180 و180.');
       return;
     }
     if (off == null || off < -12 || off > 14) {
-      setState(() => _error = 'The time zone is hours from UTC, for example 3 or 5.5.');
+      setState(() => _error = 'المنطقة الزمنية تُكتب بالساعات نسبةً إلى UTC، مثل 3 أو 5.5.');
       return;
     }
-    final name = _name.text.trim().isEmpty ? 'My place' : _name.text.trim();
+    final name = _name.text.trim().isEmpty ? 'موقعي' : _name.text.trim();
     Navigator.of(context).pop(Place(name, '', lat, lon, 'UTC${off >= 0 ? '+' : ''}${off == off.roundToDouble() ? off.round() : off}'));
   }
 
@@ -212,13 +212,13 @@ class _ManualPlaceState extends State<_ManualPlace> {
           child: TextField(controller: c, keyboardType: number ? const TextInputType.numberWithOptions(decimal: true, signed: true) : TextInputType.text, decoration: InputDecoration(labelText: label, border: const OutlineInputBorder())),
         );
     return AlertDialog(
-      title: const Text('Enter a place'),
+      title: const Text('إدخال موقع'),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           field(_name, 'Name', number: false),
-          field(_lat, 'Latitude (for example -6.79)'),
-          field(_lon, 'Longitude (for example 39.21)'),
-          field(_off, 'Hours from UTC (for example 3)'),
+          field(_lat, 'خط العرض (مثل ‎-6.79)'),
+          field(_lon, 'خط الطول (مثل 39.21)'),
+          field(_off, 'فرق التوقيت عن UTC بالساعات (مثل 3)'),
           if (_error != null) Text(_error!, style: TextStyle(color: Colors.redAccent.shade200, fontSize: 13)),
         ]),
       ),
