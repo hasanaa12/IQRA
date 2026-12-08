@@ -59,7 +59,7 @@ class _ListenScreenState extends State<ListenScreen> {
     final recent = store.recentSurahs;
     final reciter = store.reciter;
     return LargePage(
-      title: 'Listen',
+      title: 'الاستماع إلى القرآن',
       subtitle: reciterName(reciter),
       slivers: [
         if (audio.active)
@@ -196,7 +196,7 @@ class _NowCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(audio.queueTitle != null ? 'PLAYLIST · ${audio.queueTitle}' : 'NOW PLAYING', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.accent, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
             Text(s.en, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-            Text('Verse ${v.a} of ${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+            Text('الآية ${v.a} من ${s.ayahs.length}', style: TextStyle(color: c.textSecondary, fontSize: 13)),
           ]),
         ),
         IconButton(onPressed: audio.previousSurah, icon: const Icon(Icons.skip_previous_rounded, size: 28)),
