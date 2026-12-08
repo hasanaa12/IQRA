@@ -322,8 +322,8 @@ class _ArtTileState extends State<ArtTile> {
               ]);
             }),
             const SizedBox(height: 9),
-            Text(s.en, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
-            Text('${s.meaning} · ${s.ayahs.length}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
+            Directionality(textDirection: TextDirection.rtl, child: Text(s.ar, textAlign: TextAlign.center, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 18, fontWeight: FontWeight.w700))),
+            Text('عدد الآيات: ${s.ayahs.length}', textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.textSecondary)),
           ]),
         ),
       ),
