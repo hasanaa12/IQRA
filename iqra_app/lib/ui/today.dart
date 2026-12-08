@@ -16,6 +16,7 @@ import '../core/store.dart';
 import '../core/theme.dart';
 import '../core/translation.dart';
 import 'discover/discover_widgets.dart';
+import 'discover/discover.dart';
 import 'page_scaffold.dart';
 import 'plan_screen.dart';
 import 'reader.dart';
@@ -61,95 +62,68 @@ String gregorianToday() {
 class TodayScreen extends StatelessWidget {
   const TodayScreen({super.key});
 
+  void _open(BuildContext context, Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+
   @override
   Widget build(BuildContext context) {
-    final store = context.watch<AppStore>();
-    final content = Content.I;
-    final wide = MediaQuery.of(context).size.width > 760;
-    final dv = content.dailyVerses[dayIndex() % content.dailyVerses.length];
-    final hadith = content.hadith[dayIndex() % content.hadith.length] as Map<String, dynamic>;
-    final name = content.names[dayIndex() % content.names.length];
-
+    final c = context.c;
+    final items = <(String, IconData, VoidCallback)>[
+      ('القرآن الكريم', Icons.menu_book_rounded, () => openReader(context)),
+      ('الأذكار وحصن المسلم', Icons.volunteer_activism_rounded, () => _open(context, const DiscoverScreen())),
+      ('المسبحة والتسابيح', Icons.touch_app_rounded, () => _open(context, const TasbihScreen())),
+      ('مواقيت الصلاة', Icons.access_time_rounded, () => _open(context, const PrayerScreen())),
+      ('اتجاه القبلة', Icons.explore_outlined, () => _open(context, const QiblaScreen())),
+      ('الأدوات الإسلامية', Icons.grid_view_rounded, () => _open(context, const ToolsScreen())),
+    ];
     return LargePage(
-      title: greeting(),
-      subtitle: '${gregorianToday()} · ${hijriToday()}',
+      title: 'اليقين',
+      subtitle: 'السلام عليكم ورحمة الله وبركاته',
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: Text(
-              'السلام عليكم ورحمة الله وبركاته',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: context.c.accent, fontSize: 17, fontWeight: FontWeight.w800),
-            ),
-          ),
-        ),
-        const SliverToBoxAdapter(child: _UpdateBanner()),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-            child: wide
-                ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(flex: 6, child: _ContinueCard(store: store)),
-                    const SizedBox(width: 16),
-                    const Expanded(flex: 5, child: _PrayerCard()),
-                  ])
-                : Column(children: [_ContinueCard(store: store), const SizedBox(height: 14), const _PrayerCard()]),
-          ),
-        ),
-        const SliverToBoxAdapter(child: Reveal(child: _FridayCard())),
-        const SliverToBoxAdapter(child: Reveal(child: _ComingUp())),
-        SliverToBoxAdapter(child: Reveal(child: DailyWorshipPoll())),
-        SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _PlanCard(store: store)))),
-        SliverToBoxAdapter(child: Reveal(index: 1, child: Padding(padding: const EdgeInsets.fromLTRB(20, 14, 20, 0), child: _ProgressRow(store: store)))),
-        if (store.recentSurahs.isNotEmpty) ...[
-          const SliverToBoxAdapter(child: SectionHeader('متابعة الاستماع')),
-          SliverToBoxAdapter(
-            child: Shelf(height: 208, gap: 14, children: [
-              for (final n in store.recentSurahs.take(8))
-                SizedBox(
-                  width: 140,
-                  child: ArtTile(
-                    surah: n,
-                    onOpen: () => openReader(context, surah: n),
-                    onPlay: () => context.read<AudioController>().playVerse(n, 1, scope: PlayScope.surah),
-                  ),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 4),
+            child: LayoutBuilder(builder: (context, constraints) {
+              final columns = constraints.maxWidth >= 620 ? 3 : 2;
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: items.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.18,
                 ),
-            ]),
-          ),
-        ],
-        SliverToBoxAdapter(child: const SectionHeader('آية اليوم')),
-        SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DailyVerse(ref: dv)))),
-        const SliverToBoxAdapter(child: SectionHeader('أدوات سريعة')),
-        SliverToBoxAdapter(child: Reveal(child: _QuickTools())),
-        const SliverToBoxAdapter(child: SectionHeader('دعاء اليوم')),
-        SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _DuaOfDay()))),
-        SliverToBoxAdapter(child: const SectionHeader('حديث اليوم')),
-        SliverToBoxAdapter(child: Reveal(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: HadithCard(h: hadith)))),
-        SliverToBoxAdapter(child: const SectionHeader('اسم من أسماء الله الحسنى')),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: ColorTile(
-              seed: dayIndex() + 4,
-              height: 150,
-              radius: 22,
-              child: Padding(
-                padding: const EdgeInsets.all(22),
-                child: Row(children: [
-                  Expanded(
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(name[1] as String, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 6),
-                      Text(name[2] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 14.5, height: 1.4)),
-                    ]),
-                  ),
-                  Directionality(textDirection: TextDirection.rtl, child: Text(name[0] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 44))),
-                ]),
-              ),
-            ),
+                itemBuilder: (context, i) {
+                  final item = items[i];
+                  return Material(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(18),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: item.$3,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(item.$2, color: c.accent, size: 34),
+                            const SizedBox(height: 12),
+                            Text(item.$1, textAlign: TextAlign.center,
+                              style: TextStyle(color: c.text, fontSize: 15, fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              );
+            }),
           ),
         ),
+        SliverToBoxAdapter(child: Reveal(child: DailyWorshipPoll())),
       ],
     );
   }
