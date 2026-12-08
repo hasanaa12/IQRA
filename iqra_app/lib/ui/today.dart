@@ -188,8 +188,8 @@ class _ContinueCard extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(started ? 'متابعة القراءة' : 'ابدئي القراءة', style: TextStyle(color: Colors.white.withValues(alpha: 0.78), fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
             const SizedBox(height: 6),
-            Text(sr.en, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
-            Text(started ? 'Verse $a of ${sr.ayahs.length} · page ${Quran.I.ayah(s, a).page}' : sr.meaning, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)),
+            Text(sr.ar, style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+            Text(started ? 'الآية $a من ${sr.ayahs.length} · الصفحة ${Quran.I.ayah(s, a).page}' : sr.meaning, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14)),
             const Spacer(),
             Row(children: [
               FilledButton.icon(
@@ -309,7 +309,7 @@ class _ProgressRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
       child: Row(children: [
-        stat(Icons.local_fire_department_rounded, '${store.streak}', 'day streak'),
+        stat(Icons.local_fire_department_rounded, '${store.streak}', 'يومًا متتاليًا'),
         bar(),
         stat(Icons.menu_book_rounded, '$today / $goal', 'صفحات اليوم'),
         bar(),
@@ -451,7 +451,7 @@ class _ComingUp extends StatelessWidget {
     if (rd != null) {
       icon = Icons.nights_stay_rounded;
       seed = 3;
-      title = 'Ramadan · day $rd';
+      title = 'رمضان · اليوم $rd';
       final place = store.place;
       if (place != null) {
         final t = store.prayersOn();
