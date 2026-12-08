@@ -28,8 +28,8 @@ class _ReadScreenState extends State<ReadScreen> {
         if (_filter == 0 || (_filter == 1 && s.meccan) || (_filter == 2 && !s.meccan)) s,
     ];
     return LargePage(
-      title: 'Read',
-      subtitle: '114 surahs · 30 juz · 604 pages',
+      title: 'القرآن الكريم',
+      subtitle: '١١٤ سورة · ٣٠ جزءًا · ٦٠٤ صفحات',
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -92,7 +92,7 @@ class _ReadScreenState extends State<ReadScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Juz $juz', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text('الجزء $juz', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                         const Spacer(),
                         Text('${Quran.I.surah(start.surah).en} ${start.surah}:${start.n}', style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5)),
                       ]),
@@ -131,7 +131,7 @@ class _GoToState extends State<_GoTo> {
   void _openPage() {
     final p = int.tryParse(_page.text.trim());
     if (p == null || p < 1 || p > 604) {
-      showToast(context, 'Enter a page from 1 to 604');
+      showToast(context, 'أدخل رقم صفحة من ١ إلى ٦٠٤');
       return;
     }
     final w = Quran.I.pageWords(p).first;
@@ -141,12 +141,12 @@ class _GoToState extends State<_GoTo> {
   void _openVerse() {
     final m = RegExp(r'^\s*(\d{1,3})\s*[:.\s]\s*(\d{1,3})\s*$').firstMatch(_verse.text);
     if (m == null) {
-      showToast(context, 'Type a verse like 2:255');
+      showToast(context, 'اكتب رقم السورة والآية مثل ٢:٢٥٥');
       return;
     }
     final s = int.parse(m[1]!), a = int.parse(m[2]!);
     if (s < 1 || s > 114 || a < 1 || a > Quran.I.surah(s).ayahs.length) {
-      showToast(context, 'That verse does not exist');
+      showToast(context, 'هذه الآية غير موجودة');
       return;
     }
     openReader(context, surah: s, ayah: a);
@@ -171,7 +171,7 @@ class _GoToState extends State<_GoTo> {
                 ),
               ),
               const SizedBox(width: 10),
-              FilledButton(onPressed: go, style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16)), child: const Text('Go')),
+              FilledButton(onPressed: go, style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16)), child: const Text('انتقل')),
             ]),
           ]),
         );
