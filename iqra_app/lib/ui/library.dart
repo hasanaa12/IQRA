@@ -9,7 +9,6 @@ import 'discover/lists.dart';
 import 'page_scaffold.dart';
 import 'plan_screen.dart';
 import 'reader.dart';
-import 'review_screen.dart';
 import 'study.dart';
 import 'widgets.dart';
 
@@ -29,7 +28,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final s = context.watch<AppStore>();
     final bookmarks = s.bookmarks;
     final notes = s.notes.entries.toList();
-    final memorised = s.memorised.toList()..sort((a, b) => VerseRef.parse(a).s != VerseRef.parse(b).s ? VerseRef.parse(a).s - VerseRef.parse(b).s : VerseRef.parse(a).a - VerseRef.parse(b).a);
 
     return LargePage(
       title: 'Library',
@@ -40,7 +38,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Segmented(items: const ['Bookmarks', 'Notes', 'Memorised', 'Progress'], index: _tab, onChanged: (i) {
+              child: Segmented(items: const ['Bookmarks', 'Notes', 'Progress'], index: _tab, onChanged: (i) {
                 setState(() => _tab = i);
                 s.setUiInt('libraryTab', i);
               }),
@@ -64,36 +62,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     return _verseRow(context, r, note: notes[i].value, onTap: () => showStudy(context, r.s, r.a, tab: 3));
                   },
                 ),
-        if (_tab == 2) ...[
-          if (memorised.isNotEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-                child: Pressable(
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReviewScreen())),
-                  radius: 18,
-                  hover: false,
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(color: c.accent.withValues(alpha: c.dark ? 0.2 : 0.12), borderRadius: BorderRadius.circular(18)),
-                    child: Row(children: [
-                      Icon(Icons.psychology_rounded, color: c.accent, size: 30),
-                      const SizedBox(width: 14),
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Text('Review what you know', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                        Text('${s.dueReviews().length} due today · spaced over days and weeks', style: TextStyle(color: c.textSecondary, fontSize: 13)),
-                      ])),
-                      Icon(Icons.chevron_right_rounded, color: c.textSecondary),
-                    ]),
-                  ),
-                ),
-              ),
-            ),
-          memorised.isEmpty
-              ? const SliverFillRemaining(hasScrollBody: false, child: Empty(Icons.check_circle_outline_rounded, 'Nothing marked yet', 'Mark verses you have memorised from the verse menu. They come back here for review at growing intervals.'))
-              : SliverList.builder(itemCount: memorised.length, itemBuilder: (context, i) => _verseRow(context, VerseRef.parse(memorised[i]))),
-        ],
-        if (_tab == 3) SliverToBoxAdapter(child: _Progress(store: s)),
+        if (_tab == 2) SliverToBoxAdapter(child: _Progress(store: s)),
         if (_tab == 0 && s.favs.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
