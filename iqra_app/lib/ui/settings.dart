@@ -255,10 +255,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: Text(
                         const [
                           'Madinah: the call to prayer from the Prophet\'s Mosque, by ejaz215 (CC BY 3.0)',
-                          'الدار البيضاء: الأذان من مسجد الحسن الثاني',
-                          'رمضان: أذان من أحد المساجد خلال شهر رمضان',
+                          'تسجيل أذان من مسجد الحسن الثاني في الدار البيضاء',
+                          'تسجيل أذان من أحد المساجد خلال شهر رمضان',
                           'Calm: "أذان جميل" by Adam-synagda (CC0)',
-                          'الأذان الكلاسيكي: تسجيل عاصب عزيز',
+                          'تسجيل أذان عاصب عزيز',
                         ][(s.adhanSound - 1).clamp(0, 4)],
                         style: TextStyle(color: context.c.textSecondary, fontSize: 12.5),
                       ),
