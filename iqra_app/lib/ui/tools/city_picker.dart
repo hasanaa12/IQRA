@@ -132,7 +132,7 @@ class _CityPickerState extends State<CityPicker> {
                   child: OutlinedButton.icon(
                     onPressed: _locating ? null : _useLocation,
                     icon: _locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded, size: 18),
-                    label: Text(_locating ? 'Finding…' : 'استخدام موقعي', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(_locating ? 'جارٍ البحث…' : 'استخدام موقعي', maxLines: 1, overflow: TextOverflow.ellipsis),
                     style: OutlinedButton.styleFrom(foregroundColor: c.accent, side: BorderSide(color: c.accent.withValues(alpha: 0.5)), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(vertical: 12)),
                   ),
                 ),
@@ -223,8 +223,8 @@ class _ManualPlaceState extends State<_ManualPlace> {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('إلغاء')),
+        FilledButton(onPressed: _save, child: const Text('حفظ')),
       ],
     );
   }
