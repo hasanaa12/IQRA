@@ -102,7 +102,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     final c = context.c;
     final place = context.watch<AppStore>().place;
     if (place == null) {
-      return LargePage(title: 'Qibla', slivers: [
+      return LargePage(title: 'القبلة', slivers: [
         SliverFillRemaining(
           hasScrollBody: false,
           child: Center(
@@ -111,11 +111,11 @@ class _QiblaScreenState extends State<QiblaScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.explore_rounded, size: 56, color: c.accent),
                 const SizedBox(height: 14),
-                const Text('Choose your city', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                const Text('اختاري مدينتك', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                Text('The qibla direction is worked out from where you are.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
+                Text('يُحسب اتجاه القبلة بحسب موقع مدينتك.', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, height: 1.45)),
                 const SizedBox(height: 18),
-                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('Choose city')),
+                FilledButton(onPressed: () => pickCity(context), style: FilledButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent, shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14)), child: const Text('اختيار المدينة')),
               ]),
             ),
           ),
@@ -135,20 +135,20 @@ class _QiblaScreenState extends State<QiblaScreen> {
 
     String status;
     if (!Platform.isAndroid || (!_sensor && !_waiting)) {
-      status = 'Face ${bearing.toStringAsFixed(0)}° ${compassName(bearing)} from true north.';
+      status = 'اتجهي نحو ${bearing.toStringAsFixed(0)}° ${compassName(bearing)} من الشمال الحقيقي.';
     } else if (heading == null) {
-      status = 'Looking for the compass…';
+      status = 'جارٍ البحث عن البوصلة…';
     } else if (aligned) {
-      status = 'You are facing the Qibla';
+      status = 'أنتِ باتجاه القبلة';
     } else {
-      status = off! > 0 ? 'Turn right ${off.abs().round()}°' : 'Turn left ${off.abs().round()}°';
+      status = off! > 0 ? 'استديري يمينًا ${off.abs().round()}°' : 'استديري يسارًا ${off.abs().round()}°';
     }
 
     return LargePage(
-      title: 'Qibla',
+      title: 'القبلة',
       subtitle: '${place.name}${place.country.isEmpty ? '' : ', ${place.country}'}',
       maxWidth: 640,
-      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'Change city')],
+      actions: [IconButton(onPressed: () => pickCity(context), icon: Icon(Icons.edit_location_alt_rounded, color: c.accent), tooltip: 'تغيير المدينة')],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -173,7 +173,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
                 child: Text(status, key: ValueKey(status), textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: aligned ? good : c.text)),
               ),
               const SizedBox(height: 6),
-              Text('Qibla ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} km to the Ka‘bah', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
+              Text('القبلة ${bearing.toStringAsFixed(1)}° ${compassName(bearing)} · ${dist.round()} كم إلى الكعبة', textAlign: TextAlign.center, style: TextStyle(color: c.textSecondary, fontSize: 14.5)),
             ]),
           ),
         ),
