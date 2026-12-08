@@ -97,7 +97,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
       Widget header(String t) => SectionHeader(t, padding: const EdgeInsets.fromLTRB(24, 22, 24, 6));
       if (surahs.isNotEmpty) {
-        results.add(header('Surahs'));
+        results.add(header('السور'));
         for (final s in surahs) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -118,7 +118,7 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (verses.isNotEmpty) {
-        results.add(header('Verses'));
+        results.add(header('الآيات'));
         for (final a in verses) {
           results.add(Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -144,13 +144,13 @@ class _SearchScreenState extends State<SearchScreen> {
         }
       }
       if (stories.isNotEmpty) {
-        results.add(header('Stories'));
+        results.add(header('القصص'));
         for (final s in stories) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: StoryRow(story: s)));
         }
       }
       if (hadith.isNotEmpty) {
-        results.add(header('Hadith'));
+        results.add(header('الأحاديث'));
         for (final h in hadith) {
           results.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5), child: HadithCard(h: h)));
         }
@@ -169,24 +169,24 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ));
-      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header('More'));
+      if (collections.isNotEmpty || guides.isNotEmpty || hisn.isNotEmpty) results.add(header('المزيد'));
       for (final x in collections) {
-        row(x['title'] as String, 'Collection', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
+        row(x['title'] as String, 'مجموعة', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CollectionScreen(id: x['id'] as String))));
       }
       for (final g in guides) {
-        row(g['title'] as String, 'Guide', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
+        row(g['title'] as String, 'دليل', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GuideScreen(id: g['id'] as String))));
       }
       for (final i in hisn) {
-        row((content.hisn[i] as Map)['en'] as String, 'Hisn al-Muslim', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
+        row((content.hisn[i] as Map)['en'] as String, 'حصن المسلم', () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HisnChapterScreen(index: i))));
       }
       if (names.isNotEmpty) {
-        results.add(header('Names of Allah'));
+        results.add(header('أسماء الله الحسنى'));
         for (final n in names) {
           row('${n[1]}  ·  ${n[0]}', n[2] as String, () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NamesScreen())));
         }
       }
       if (results.isEmpty) {
-        results = [const Padding(padding: EdgeInsets.only(top: 80), child: Empty(Icons.search_off_rounded, 'No results', 'Try another word, an Arabic word, or a verse like 2:255.'))];
+        results = [const Padding(padding: EdgeInsets.only(top: 80), child: Empty(Icons.search_off_rounded, 'لا توجد نتائج', 'جرّبي كلمة أخرى، أو كلمة عربية، أو رقم آية مثل 2:255.'))];
       }
     }
 
@@ -221,7 +221,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               if (q.length < 2) ...[
                 if (store.recentSearches.isNotEmpty) ...[
-                  const SectionHeader('Recent'),
+                  const SectionHeader('الأخيرة'),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Wrap(spacing: 8, runSpacing: 8, children: [
@@ -229,7 +229,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ]),
                   ),
                 ],
-                const SectionHeader('Try'),
+                const SectionHeader('جرّبي'),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Wrap(spacing: 8, runSpacing: 8, children: [
