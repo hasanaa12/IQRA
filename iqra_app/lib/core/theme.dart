@@ -87,10 +87,10 @@ const _light = IqraColors(
 );
 
 const kThemes = <ThemeDef>[
-  ThemeDef('light', 'Light', _light),
+  ThemeDef('light', 'فاتح', _light),
   ThemeDef(
     'sepia',
-    'Sepia',
+    'بني دافئ',
     IqraColors(
       bg: Color(0xFFF6EEDB), surface: Color(0xFFEFE4C8), surfaceAlt: Color(0xFFE6D8B5), sidebar: Color(0xFFEFE4C8),
       text: Color(0xFF3B2F1C), textSecondary: Color(0xFF7A6A4C), separator: Color(0xFFDCCDA6),
@@ -99,7 +99,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'rose',
-    'Rose',
+    'وردي',
     IqraColors(
       bg: Color(0xFFFFF7F8), surface: Color(0xFFFCEBEE), surfaceAlt: Color(0xFFF8DCE2), sidebar: Color(0xFFFBEAEE),
       text: Color(0xFF2B1A1F), textSecondary: Color(0xFF86606A), separator: Color(0xFFF1D5DB),
@@ -108,7 +108,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'ocean',
-    'Ocean',
+    'بحري',
     IqraColors(
       bg: Color(0xFFF5FAFC), surface: Color(0xFFE6F1F6), surfaceAlt: Color(0xFFD6E8F0), sidebar: Color(0xFFE5F0F5),
       text: Color(0xFF10252E), textSecondary: Color(0xFF55727F), separator: Color(0xFFD0E2EA),
@@ -117,7 +117,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'lavender',
-    'Lavender',
+    'لافندر',
     IqraColors(
       bg: Color(0xFFFAF8FF), surface: Color(0xFFEFEBFA), surfaceAlt: Color(0xFFE3DDF5), sidebar: Color(0xFFEEEAFA),
       text: Color(0xFF1F1A30), textSecondary: Color(0xFF6A6285), separator: Color(0xFFDDD6F0),
@@ -126,7 +126,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'dark',
-    'Dark',
+    'داكن',
     IqraColors(
       bg: Color(0xFF1C1C1E), surface: Color(0xFF2C2C2E), surfaceAlt: Color(0xFF3A3A3C), sidebar: Color(0xFF242426),
       text: Color(0xFFF5F5F7), textSecondary: Color(0xFF9A9AA0), separator: Color(0xFF38383A),
@@ -135,7 +135,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'midnight',
-    'Midnight',
+    'منتصف الليل',
     IqraColors(
       bg: Color(0xFF0B1220), surface: Color(0xFF131C2E), surfaceAlt: Color(0xFF1B2740), sidebar: Color(0xFF0F1727),
       text: Color(0xFFE8EEFB), textSecondary: Color(0xFF8798B8), separator: Color(0xFF1F2B45),
@@ -144,7 +144,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'forest',
-    'Forest',
+    'غابة',
     IqraColors(
       bg: Color(0xFF0E1814), surface: Color(0xFF16241E), surfaceAlt: Color(0xFF1E3029), sidebar: Color(0xFF121E19),
       text: Color(0xFFE6F0E8), textSecondary: Color(0xFF86A08F), separator: Color(0xFF223A30),
@@ -153,7 +153,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'dune',
-    'Dune',
+    'كثبان',
     IqraColors(
       bg: Color(0xFFFFF9F0), surface: Color(0xFFF6EBD9), surfaceAlt: Color(0xFFEEDCC0), sidebar: Color(0xFFF7ECDA),
       text: Color(0xFF2E2113), textSecondary: Color(0xFF8A7358), separator: Color(0xFFEBDBC2),
@@ -162,7 +162,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'sage',
-    'Sage',
+    'مريمي',
     IqraColors(
       bg: Color(0xFFF5F7F1), surface: Color(0xFFE8EDDF), surfaceAlt: Color(0xFFDAE2CC), sidebar: Color(0xFFE9EEE0),
       text: Color(0xFF1F2A17), textSecondary: Color(0xFF69795A), separator: Color(0xFFD7E0C9),
@@ -171,7 +171,7 @@ const kThemes = <ThemeDef>[
   ),
   ThemeDef(
     'amethyst',
-    'Amethyst',
+    'جمشت',
     IqraColors(
       bg: Color(0xFF14101F), surface: Color(0xFF1E1830), surfaceAlt: Color(0xFF2A2142), sidebar: Color(0xFF191426),
       text: Color(0xFFEFE9FF), textSecondary: Color(0xFF9C90BD), separator: Color(0xFF2B2344),
@@ -211,7 +211,7 @@ const kAccents = <(String, Color?)>[
   ('Blue', Color(0xFF2F6FD6)),
   ('Indigo', Color(0xFF5B5BD6)),
   ('Violet', Color(0xFF8A4FD0)),
-  ('Rose', Color(0xFFFA2D55)),
+  ('وردي', Color(0xFFFA2D55)),
   ('Terracotta', Color(0xFFD0572D)),
   ('Amber', Color(0xFFC98512)),
   ('Slate', Color(0xFF5D6B7A)),
