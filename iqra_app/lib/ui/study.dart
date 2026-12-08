@@ -122,7 +122,6 @@ class _VerseActions extends StatelessWidget {
         action(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'Remove from favourites' : 'Add to favourites', () => store.toggleFav(key), on: store.isFav(key)),
         action(Icons.menu_book_rounded, 'Translation, words and tafsir', () => showStudy(context, s, a)),
         action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? 'Add a note' : 'Edit note', () => showStudy(context, s, a, tab: 3)),
-        action(store.memorised.contains(key) ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, store.memorised.contains(key) ? 'Memorised' : 'Mark as memorised', () => store.toggleMemorised(key), on: store.memorised.contains(key)),
         action(Icons.copy_rounded, 'Copy verse', () {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
           showToast(context, 'Verse copied');
