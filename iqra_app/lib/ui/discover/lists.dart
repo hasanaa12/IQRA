@@ -185,7 +185,7 @@ class المجموعاتScreen extends StatelessWidget {
     final cols = Content.I.collections;
     return LargePage(
       title: 'المجموعات',
-      subtitle: '${cols.length} collections of verses and duas',
+      subtitle: '${cols.length} مجموعة من الآيات والأدعية',
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -207,7 +207,7 @@ class المجموعاتScreen extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Align(alignment: Alignment.centerRight, child: Directionality(textDirection: TextDirection.rtl, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 21)))),
                       const Spacer(),
-                      Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
+                      Text(col['ar'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
                       Text('${(col['items'] as List).length} عنصر', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
@@ -230,8 +230,8 @@ class CollectionScreen extends StatelessWidget {
     final col = Content.I.collection(id)!;
     final items = (col['items'] as List).cast<Map<String, dynamic>>();
     return LargePage(
-      title: col['title'] as String,
-      subtitle: col['blurb'] as String?,
+      title: col['ar'] as String, 
+      subtitle: null,
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -253,7 +253,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     Icon(Icons.favorite_rounded, color: context.c.accent),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(ch['en'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
+                    Expanded(child: Text(ch['ar'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
                     Directionality(textDirection: TextDirection.rtl, child: Text(ch['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: context.c.textSecondary, fontSize: 16))),
                   ]),
                 ),
@@ -347,8 +347,8 @@ class GuideScreen extends StatelessWidget {
     final steps = (g['steps'] as List).cast<Map<String, dynamic>>();
     final notes = ((g['notes'] as List?) ?? const []).cast<String>();
     return LargePage(
-      title: g['title'] as String,
-      subtitle: g['blurb'] as String?,
+      title: g['ar'] as String, 
+      subtitle: null,
       maxWidth: 820,
       slivers: [
         SliverList.builder(
