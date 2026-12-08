@@ -50,7 +50,7 @@ class StoryScreen extends StatelessWidget {
 
     return LargePage(
       key: ValueKey('story-$id'),
-      title: story['title'] as String,
+      title: (story['ar'] as String?) ?? (story['title'] as String),
       subtitle: '${shelf['ar'] ?? shelf['title'] ?? ''} · $mins دقيقة قراءة',
       maxWidth: 820,
       actions: [
@@ -77,7 +77,7 @@ class StoryScreen extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.start, children: [
                       if (story['era'] != null) Text(story['era'] as String, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13.5, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
-                      Text(story['title'] as String, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
+                      Text((story['ar'] as String?) ?? (story['title'] as String), maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: wide ? 24 : 22, fontWeight: FontWeight.w800, height: 1.15, letterSpacing: -0.5)),
                     ]),
                   ),
                   const SizedBox(width: 12),
