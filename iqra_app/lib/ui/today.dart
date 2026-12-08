@@ -25,6 +25,7 @@ import 'downloads_screen.dart';
 import 'tools/prayer_screen.dart';
 import 'tools/qibla_screen.dart';
 import 'tools/tools.dart';
+import 'plan_screen.dart';
 import 'gradients.dart';
 import 'widgets.dart';
 
@@ -73,7 +74,7 @@ class TodayScreen extends StatelessWidget {
       ('الأذكار وحصن المسلم', Icons.volunteer_activism_rounded, () => _open(context, const DiscoverScreen())),
       ('المسبحة والتسابيح', Icons.touch_app_rounded, () => _open(context, const TasbihScreen())),
       ('مواقيت الصلاة', Icons.access_time_rounded, () => _open(context, const PrayerScreen())),
-      ('اتجاه القبلة', Icons.explore_outlined, () => _open(context, const QiblaScreen())),
+      ('الختمة – المقرر اليومي', Icons.menu_book_rounded, () => _open(context, const PlanScreen())),
       ('الأدوات الإسلامية', Icons.grid_view_rounded, () => _open(context, const ToolsScreen())),
     ];
     return LargePage(
