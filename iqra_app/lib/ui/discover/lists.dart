@@ -686,7 +686,10 @@ class _HisnScreenState extends State<HisnScreen> {
     final c = context.c;
     final all = Content.I.hisn;
     final q = _q.trim().toLowerCase();
-    final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
+    final idx = [for (var i = 0; i < all.length; i++)
+      if (q.isEmpty ||
+          (all[i] as Map)['ar'].toString().toLowerCase().contains(q) ||
+          (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
     return LargePage(
       title: 'حصن المسلم',
       subtitle: '${all.length} بابًا من الأدعية',
@@ -721,7 +724,7 @@ class _HisnScreenState extends State<HisnScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                   child: Row(children: [
                     SizedBox(width: 34, child: Text('${i + 1}', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700))),
-                    Expanded(child: Text(ch['en'] as String, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600))),
+                    Expanded(child: Text(ch['ar'] as String, textDirection: TextDirection.rtl, style: const TextStyle(fontFamily: kArabicFont, fontSize: 16, fontWeight: FontWeight.w700))),
                     Directionality(textDirection: TextDirection.rtl, child: Text(ch['ar'] as String, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 16))),
                     Icon(Icons.chevron_right_rounded, color: c.textSecondary),
                   ]),
@@ -745,7 +748,7 @@ class HisnChapterScreen extends StatelessWidget {
     final ch = Content.I.hisn[index] as Map<String, dynamic>;
     final items = (ch['items'] as List).cast<Map<String, dynamic>>();
     return LargePage(
-      title: heading ?? ch['en'] as String,
+      title: heading ?? ch['ar'] as String,
       subtitle: ch['ar'] as String?,
       maxWidth: 820,
       slivers: [
@@ -753,7 +756,7 @@ class HisnChapterScreen extends StatelessWidget {
           itemCount: items.length,
           itemBuilder: (_, i) {
             final d = items[i];
-            return _pad(DuaBlock(ar: d['ar'] as String, en: d['en'] as String?, tl: d['tl'] as String?, count: (d['count'] as num?)?.toInt() ?? 1, favKey: 'hisn:$index:$i'));
+            return _pad(DuaBlock(ar: d['ar'] as String, count: (d['count'] as num?)?.toInt() ?? 1, favKey: 'hisn:$index:$i'));
           },
         ),
       ],
@@ -767,7 +770,12 @@ class HisnChapterByTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final i = Content.I.hisn.indexWhere((c) => (c as Map)['en'].toString().toLowerCase().contains(title));
+    final needle = title.toLowerCase();
+    final i = Content.I.hisn.indexWhere((c) {
+      final chapter = c as Map;
+      return chapter['ar'].toString().toLowerCase().contains(needle) ||
+          chapter['en'].toString().toLowerCase().contains(needle);
+    });
     if (i < 0) return const LargePage(title: 'غير موجود', slivers: []);
     return HisnChapterScreen(index: i, heading: heading);
   }
