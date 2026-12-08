@@ -115,19 +115,19 @@ class _VerseActions extends StatelessWidget {
           ]),
         ),
         const Divider1(),
-        action(Icons.play_arrow_rounded, 'Play from here', () => audio.playVerse(s, a, scope: PlayScope.continuous)),
-        action(Icons.repeat_one_rounded, 'Play this verse only', () => audio.playVerse(s, a, scope: PlayScope.verse)),
-        action(Icons.loop_rounded, 'Loop a range of verses…', () => showLoopDialog(context, s, a)),
-        action(store.isBookmarked(s, a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, store.isBookmarked(s, a) ? 'Remove bookmark' : 'Bookmark', () => store.toggleBookmark(s, a), on: store.isBookmarked(s, a)),
-        action(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'Remove from favourites' : 'Add to favourites', () => store.toggleFav(key), on: store.isFav(key)),
-        action(Icons.menu_book_rounded, 'Translation, words and tafsir', () => showStudy(context, s, a)),
-        action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? 'Add a note' : 'Edit note', () => showStudy(context, s, a, tab: 3)),
-        action(Icons.copy_rounded, 'Copy verse', () {
+        action(Icons.play_arrow_rounded, 'التشغيل من هنا', () => audio.playVerse(s, a, scope: PlayScope.continuous)),
+        action(Icons.repeat_one_rounded, 'تشغيل هذه الآية فقط', () => audio.playVerse(s, a, scope: PlayScope.verse)),
+        action(Icons.loop_rounded, 'تكرار مجموعة من الآيات…', () => showLoopDialog(context, s, a)),
+        action(store.isBookmarked(s, a) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, store.isBookmarked(s, a) ? 'إزالة العلامة المرجعية' : 'إضافة علامة مرجعية', () => store.toggleBookmark(s, a), on: store.isBookmarked(s, a)),
+        action(store.isFav(key) ? Icons.favorite_rounded : Icons.favorite_border_rounded, store.isFav(key) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة', () => store.toggleFav(key), on: store.isFav(key)),
+        action(Icons.menu_book_rounded, 'الترجمة ومعاني الكلمات والتفسير', () => showStudy(context, s, a)),
+        action(Icons.edit_note_rounded, store.noteFor(s, a).isEmpty ? 'إضافة ملاحظة' : 'تعديل الملاحظة', () => showStudy(context, s, a, tab: 3)),
+        action(Icons.copy_rounded, 'نسخ الآية', () {
           Clipboard.setData(ClipboardData(text: verseShareText(ay, tr.text(ay))));
-          showToast(context, 'Verse copied');
+          showToast(context, 'تم نسخ الآية');
         }),
-        action(Icons.image_rounded, 'Share as image', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
-        action(Icons.ios_share_rounded, 'Share text', () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
+        action(Icons.image_rounded, 'مشاركة كصورة', () => showShareCard(context, arabic: ay.ar, translation: tr.text(ay), reference: '${sr.en} $s:$a', surah: s)),
+        action(Icons.ios_share_rounded, 'مشاركة النص', () => SharePlus.instance.share(ShareParams(text: verseShareText(ay, tr.text(ay))))),
       ]),
     );
   }
@@ -170,7 +170,7 @@ class _StudyPanelState extends State<StudyPanel> {
           ),
         ]),
       ),
-      Segmented(items: const ['Translation', 'Words', 'Tafsir', 'Notes'], index: tab, onChanged: (i) {
+      Segmented(items: const ['الترجمة', 'الكلمات', 'التفسير', 'ملاحظاتي'], index: tab, onChanged: (i) {
         setState(() => tab = i);
         context.read<AppStore>().setUiInt('studyTab', i);
       }),
@@ -212,7 +212,7 @@ class _TranslationTab extends StatelessWidget {
       Text(tr.info.name, style: TextStyle(color: c.textSecondary, fontSize: 13)),
       if (tr.error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(tr.error!, style: const TextStyle(color: Colors.redAccent))),
       const SizedBox(height: 18),
-      Text('Translation', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
+      Text('الترجمة', style: TextStyle(color: c.textSecondary, fontWeight: FontWeight.w700, fontSize: 12.5, letterSpacing: 0.6)),
       const SizedBox(height: 8),
       DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -225,7 +225,7 @@ class _TranslationTab extends StatelessWidget {
           onChanged: (v) => v == null ? null : store.translationId = v,
         ),
       ),
-      Text('Translations other than the default download once and are then kept for offline use.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.4)),
+      Text('تُنزّل الترجمات الأخرى مرة واحدة، ثم تبقى متاحة دون اتصال.', style: TextStyle(color: c.textSecondary, fontSize: 12.5, height: 1.4)),
     ]);
   }
 }
@@ -293,12 +293,12 @@ class _TafsirTab extends StatelessWidget {
         key: ValueKey('${info.id}-${ayah.surah}'),
         future: Quran.I.tafsir(info.id, ayah.surah),
         builder: (context, snap) {
-          if (snap.hasError) return Text('Could not load the tafsir. Check your connection and try again.', style: TextStyle(color: c.textSecondary));
+          if (snap.hasError) return Text('تعذّر تحميل التفسير. تحققي من الاتصال وحاولي مرة أخرى.', style: TextStyle(color: c.textSecondary));
           if (!snap.hasData) return const Padding(padding: EdgeInsets.all(30), child: Center(child: CircularProgressIndicator(strokeWidth: 2)));
           final text = ayah.n - 1 < snap.data!.length ? snap.data![ayah.n - 1] : '';
           return Directionality(
             textDirection: info.rtl ? TextDirection.rtl : TextDirection.ltr,
-            child: selectableText(text.isEmpty ? 'No commentary for this verse in this tafsir.' : text, style: const TextStyle(fontSize: 16.5, height: 1.65)),
+            child: selectableText(text.isEmpty ? 'لا يوجد تفسير لهذه الآية في هذا المصدر.' : text, style: const TextStyle(fontSize: 16.5, height: 1.65)),
           );
         },
       ),
@@ -340,14 +340,14 @@ class _NoteTabState extends State<_NoteTab> {
         maxLines: 10,
         onChanged: (v) => store.setNote(widget.ayah.surah, widget.ayah.n, v),
         decoration: InputDecoration(
-          hintText: 'Write what this verse means to you…',
+          hintText: 'اكتبي تدبّرك في هذه الآية…',
           filled: true,
           fillColor: c.surface,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
         ),
       ),
       const SizedBox(height: 8),
-      Text('Saved on this device as you type.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
+      Text('تُحفظ ملاحظتك على هذا الجهاز أثناء الكتابة.', style: TextStyle(color: c.textSecondary, fontSize: 12.5)),
     ]);
   }
 }
@@ -368,7 +368,7 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
           backgroundColor: c.bg,
           title: Text('Loop ${Quran.I.surah(s).en} from verse $a'),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Up to verse', style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text('إلى الآية', style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: to,
@@ -376,22 +376,22 @@ Future<void> showLoopDialog(BuildContext context, int s, int a) {
               onChanged: (v) => setState(() => to = v ?? to),
             ),
             const SizedBox(height: 12),
-            const Text('Repeat', style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text('عدد التكرارات', style: TextStyle(fontWeight: FontWeight.w700)),
             DropdownButton<int>(
               isExpanded: true,
               value: times,
-              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? 'Until I stop it' : '$t times'))],
+              items: [for (final t in const [2, 3, 5, 7, 10, 20, 0]) DropdownMenuItem(value: t, child: Text(t == 0 ? 'حتى أوقفه' : '$t times'))],
               onChanged: (v) => setState(() => times = v ?? times),
             ),
           ]),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
             FilledButton(
               onPressed: () {
                 Navigator.pop(ctx);
                 audio.playRange(s, a, to, repeats: times);
               },
-              child: const Text('Start'),
+              child: const Text('بدء'),
             ),
           ],
         );
