@@ -177,6 +177,17 @@ class AppStore extends ChangeNotifier {
     _set('dailyPoll', all);
   }
 
+  /// Saved worship check-ins, newest day first. Each day is kept separately.
+  Map<String, Map<String, bool>> get dailyPollHistory {
+    final all = Map<String, dynamic>.from(_get<Map>('dailyPoll', const {}));
+    final keys = all.keys.map((e) => e.toString()).toList()..sort((a, b) => b.compareTo(a));
+    return {
+      for (final day in keys)
+        if (all[day] is Map)
+          day: (all[day] as Map).map((k, v) => MapEntry(k.toString(), v == true)),
+    };
+  }
+
   // ---- progress ----
   /// ayahs read at least once: "s:a" -> true, stored as a list of keys
   Set<String> get readSet => Set<String>.from(_get<List>('read', const []));
