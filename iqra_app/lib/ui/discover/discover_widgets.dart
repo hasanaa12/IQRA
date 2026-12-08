@@ -43,7 +43,7 @@ class StoryTile extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('$mins min', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 11.5, fontWeight: FontWeight.w700)),
+                Text('$mins دقيقة', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 11.5, fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Directionality(
                   textDirection: TextDirection.rtl,
@@ -60,7 +60,7 @@ class StoryTile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(story['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25)),
+          Text((story['ar'] as String?) ?? (story['title'] as String), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25)),
         ]),
       ),
     );
