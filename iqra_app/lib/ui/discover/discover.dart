@@ -24,7 +24,7 @@ class DiscoverScreen extends StatelessWidget {
     final saved = store.favs;
     return LargePage(
       title: 'اكتشف',
-      subtitle: '${content.قصة.length} قصة · ${content.حديث.length} حديث · أدلة وأدعية وغيرها',
+      subtitle: '${content.stories.length} قصة · ${content.hadith.length} حديث · أدلة وأدعية وغيرها',
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
@@ -82,7 +82,7 @@ class DiscoverScreen extends StatelessWidget {
                             child: Row(children: [
                               Expanded(
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
-                                  Text('${content.قصةOf(shelves[i]['id'] as String).length} قصة', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12, fontWeight: FontWeight.w700)),
+                                  Text('${content.storiesOf(shelves[i]['id'] as String).length} قصة', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12, fontWeight: FontWeight.w700)),
                                   const SizedBox(height: 3),
                                   Text(shelves[i]['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.15)),
                                 ]),
@@ -101,17 +101,17 @@ class DiscoverScreen extends StatelessWidget {
         const SliverToBoxAdapter(child: SectionHeader('سيرة النبي ﷺ')),
         SliverToBoxAdapter(
           child: Shelf(height: 214, children: [
-            for (final st in content.قصةOf('sira').take(12)) StoryTile(story: st, width: 168),
+            for (final st in content.storiesOf('sira').take(12)) StoryTile(story: st, width: 168),
           ]),
         ),
-        SliverToBoxAdapter(child: SectionHeader('الأحاديث', onMore: () => _push(context, const الأحاديثScreen()))),
+        SliverToBoxAdapter(child: SectionHeader('الأحاديث', onMore: () => _push(context, const HadithScreen()))),
         SliverToBoxAdapter(
           child: Shelf(height: 46, gap: 8, children: [
-            for (final t in kالأحاديثThemes) Pill(t.$2, onTap: () => _push(context, الأحاديثScreen(theme: t.$1))),
+            for (final t in kHadithThemes) Pill(t.$2, onTap: () => _push(context, HadithScreen(theme: t.$1))),
             Pill('الأربعون حديثًا', onTap: () => _push(context, const NawawiScreen()), icon: Icons.menu_book_rounded),
           ]),
         ),
-        SliverToBoxAdapter(child: SectionHeader('المجموعات', onMore: () => _push(context, const المجموعاتScreen()))),
+        SliverToBoxAdapter(child: SectionHeader('المجموعات', onMore: () => _push(context, const CollectionsScreen()))),
         SliverToBoxAdapter(
           child: Shelf(height: 138, gap: 12, children: [
             for (final col in content.collections.take(12))
@@ -152,7 +152,7 @@ class DiscoverScreen extends StatelessWidget {
           ),
         ),
         if (saved.isNotEmpty) ...[
-          SliverToBoxAdapter(child: SectionHeader('المحفوظات', onMore: () => _push(context, const المحفوظاتScreen()))),
+          SliverToBoxAdapter(child: SectionHeader('المحفوظات', onMore: () => _push(context, const SavedScreen()))),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
