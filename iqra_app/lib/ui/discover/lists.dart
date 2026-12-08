@@ -177,8 +177,8 @@ class NawawiScreen extends StatelessWidget {
   }
 }
 
-class المجموعاتScreen extends StatelessWidget {
-  const المجموعاتScreen({super.key});
+class CollectionsScreen extends StatelessWidget {
+  const CollectionsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -289,8 +289,8 @@ class CollectionScreen extends StatelessWidget {
   }
 }
 
-class الأدلةScreen extends StatelessWidget {
-  const الأدلةScreen({super.key});
+class GuidesScreen extends StatelessWidget {
+  const GuidesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -531,8 +531,8 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
   }
 }
 
-class الصيامScreen extends StatelessWidget {
-  const الصيامScreen({super.key});
+class FastingScreen extends StatelessWidget {
+  const FastingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -602,8 +602,8 @@ class MomentsScreen extends StatelessWidget {
   }
 }
 
-class المحفوظاتScreen extends StatelessWidget {
-  const المحفوظاتScreen({super.key});
+class SavedScreen extends StatelessWidget {
+  const SavedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
