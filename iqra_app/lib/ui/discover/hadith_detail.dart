@@ -69,7 +69,7 @@ class HadithDetailScreen extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: share));
-                      showToast(context, 'Copied');
+                      showToast(context, 'تم النسخ');
                     },
                     icon: const Icon(Icons.copy_rounded, size: 18),
                     label: const Text('نسخ'),
