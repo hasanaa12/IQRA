@@ -91,7 +91,7 @@ class _HadithScreenState extends State<HadithScreen> {
     final title = _theme == null ? 'Hadith' : kHadithThemes.firstWhere((t) => t.$1 == _theme).$2;
     return LargePage(
       title: title,
-      subtitle: '${list.length} hadith · Arabic, translation and explanation',
+      subtitle: '${list.length} حديث · النص العربي والشرح',
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(
@@ -122,7 +122,7 @@ class NawawiScreen extends StatelessWidget {
     final notes = Content.I.nawawiNotes;
     return LargePage(
       title: 'الأربعون النووية',
-      subtitle: 'Imam an-Nawawi · ${ar.length} hadith',
+      subtitle: 'الإمام النووي · ${ar.length} حديثًا',
       maxWidth: 860,
       slivers: [
         SliverList.builder(
@@ -134,7 +134,7 @@ class NawawiScreen extends StatelessWidget {
             final hasX = h['x'] != null;
             void open() => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => HadithDetailScreen(
-                    title: note != null ? note['t'] as String : 'Hadith ${h['n']}',
+                    title: note != null ? note['t'] as String : 'الحديث ${h['n']}',
                     arabic: h['ar'] as String,
                     summary: (h['en'] as String?) ?? (note != null ? note['s'] as String : ''),
                     source: 'The Forty Hadith of an-Nawawi, hadith ${h['n']}',
@@ -152,12 +152,12 @@ class NawawiScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(20)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('Hadith ${h['n']}${note != null ? ' · ${note['t']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  Text('الحديث ${h['n']}${note != null ? ' · ${note['t']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   const SizedBox(height: 10),
                   Directionality(textDirection: TextDirection.rtl, child: Text(h['ar'] as String, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: kArabicFont, fontSize: 24, height: 1.9, color: c.text))),
                   if (h['en'] != null || note != null) ...[
                     const SizedBox(height: 10),
-                    Text('TRANSLATION', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
+                    Text('الترجمة', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 1.1, color: c.accent)),
                     const SizedBox(height: 3),
                     Text((h['en'] as String?) ?? note!['s'] as String, maxLines: 5, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.text, fontSize: 15, height: 1.5)),
                   ],
@@ -165,7 +165,7 @@ class NawawiScreen extends StatelessWidget {
                   Row(children: [
                     Icon(hasX ? Icons.auto_stories_rounded : Icons.chevron_right_rounded, size: 18, color: c.accent),
                     const SizedBox(width: 6),
-                    Text(hasX ? 'اقرئي الشرح' : 'Open', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
+                    Text(hasX ? 'اقرئي الشرح' : 'فتح', style: TextStyle(color: c.accent, fontWeight: FontWeight.w700)),
                   ]),
                 ]),
               ),
@@ -177,14 +177,14 @@ class NawawiScreen extends StatelessWidget {
   }
 }
 
-class CollectionsScreen extends StatelessWidget {
-  const CollectionsScreen({super.key});
+class المجموعاتScreen extends StatelessWidget {
+  const المجموعاتScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final cols = Content.I.collections;
     return LargePage(
-      title: 'Collections',
+      title: 'المجموعات',
       subtitle: '${cols.length} collections of verses and duas',
       slivers: [
         SliverPadding(
@@ -208,7 +208,7 @@ class CollectionsScreen extends StatelessWidget {
                       Align(alignment: Alignment.centerRight, child: Directionality(textDirection: TextDirection.rtl, child: Text(col['ar'] as String, style: const TextStyle(fontFamily: kArabicFont, color: Colors.white, fontSize: 21)))),
                       const Spacer(),
                       Text(col['title'] as String, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.15)),
-                      Text('${(col['items'] as List).length} items', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
+                      Text('${(col['items'] as List).length} عنصر', style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5)),
                     ]),
                   ),
                 ),
@@ -271,7 +271,7 @@ class CollectionScreen extends StatelessWidget {
                   child: Row(children: [
                     SurahArt(surah: sn, size: 56, showName: false, radius: 12),
                     const SizedBox(width: 14),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Surah ${s.en}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text('${s.meaning} · ${s.ayahs.length} verses', style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('سورة ${s.ar}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), Text('${s.meaning} · ${s.ayahs.length} آية', style: TextStyle(color: context.c.textSecondary, fontSize: 13))])),
                     IconButton(onPressed: () => context.read<AudioController>().playVerse(sn, 1, scope: PlayScope.surah), icon: Icon(Icons.play_circle_fill_rounded, color: context.c.accent, size: 32)),
                   ]),
                 ),
@@ -289,15 +289,15 @@ class CollectionScreen extends StatelessWidget {
   }
 }
 
-class GuidesScreen extends StatelessWidget {
-  const GuidesScreen({super.key});
+class الأدلةScreen extends StatelessWidget {
+  const الأدلةScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final guides = Content.I.guides;
     return LargePage(
-      title: 'Guides',
+      title: 'الأدلة',
       subtitle: 'خطوات مرتبة مع الأذكار التي تُقال',
       maxWidth: 860,
       slivers: [
@@ -515,7 +515,7 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
                           Expanded(child: Text(s.en, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                           Text(s.ar, style: TextStyle(fontFamily: kArabicFont, color: c.textSecondary, fontSize: 17)),
                         ]),
-                        Text('${s.meaning} · ${s.ayahs.length} verses · ${s.meccan ? 'Makkan' : 'Madinan'}', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                        Text('${s.meaning} · ${s.ayahs.length} آية · ${s.meccan ? 'مكية' : 'مدنية'}', style: TextStyle(color: c.accent, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 4),
                         Text(Content.I.surahIntro(s.n), style: TextStyle(color: c.textSecondary, fontSize: 13.5, height: 1.4)),
                       ]),
@@ -531,15 +531,15 @@ class _SurahGuideScreenState extends State<SurahGuideScreen> {
   }
 }
 
-class FastingScreen extends StatelessWidget {
-  const FastingScreen({super.key});
+class الصيامScreen extends StatelessWidget {
+  const الصيامScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final list = Content.I.fasting;
     return LargePage(
-      title: 'Fasting',
+      title: 'الصيام',
       subtitle: 'الأيام المستحب صيامها خلال العام',
       maxWidth: 820,
       slivers: [
@@ -602,8 +602,8 @@ class MomentsScreen extends StatelessWidget {
   }
 }
 
-class SavedScreen extends StatelessWidget {
-  const SavedScreen({super.key});
+class المحفوظاتScreen extends StatelessWidget {
+  const المحفوظاتScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -625,8 +625,8 @@ class SavedScreen extends StatelessWidget {
       }
     }
     return LargePage(
-      title: 'Saved',
-      subtitle: '${favs.length} items',
+      title: 'المحفوظات',
+      subtitle: '${favs.length} عنصر',
       maxWidth: 860,
       slivers: [
         if (children.isEmpty)
@@ -689,7 +689,7 @@ class _HisnScreenState extends State<HisnScreen> {
     final idx = [for (var i = 0; i < all.length; i++) if (q.isEmpty || (all[i] as Map)['en'].toString().toLowerCase().contains(q)) i];
     return LargePage(
       title: 'حصن المسلم',
-      subtitle: '${all.length} chapters of duas',
+      subtitle: '${all.length} بابًا من الأدعية',
       maxWidth: 860,
       slivers: [
         SliverToBoxAdapter(
