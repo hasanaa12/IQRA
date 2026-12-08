@@ -215,7 +215,7 @@ class _Progress extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('خطة ختم القرآن', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                Text(store.plan == null ? 'Finish the Qur’an in a time you choose' : 'In progress · tap to see today’s pages', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+                Text(store.plan == null ? 'أكملي ختم القرآن خلال المدة التي تختارينها' : 'الخطة مستمرة · اضغطي لعرض صفحات اليوم', style: TextStyle(color: c.textSecondary, fontSize: 13)),
               ])),
               Icon(Icons.chevron_right_rounded, color: c.textSecondary),
             ]),
