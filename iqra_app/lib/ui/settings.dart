@@ -601,16 +601,16 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
         valueListenable: IqraMediaSession.status,
         builder: (_, st, __) {
           final off = _allowed == false;
-          final failed = st.startsWith('Could not');
+          final failed = st.startsWith('تعذّر بدء التشغيل:');
           return ListTile(
             leading: Icon(off || failed ? Icons.notifications_off_rounded : Icons.lock_clock_rounded, color: off || failed ? Colors.orange : c.accent),
             title: const Text('أدوات التحكم في شاشة القفل والإشعارات'),
             subtitle: Text(
               failed
-                  ? 'Not available: ${st.replaceFirst('Could not start: ', '')}'
+                  ? 'غير متاح: ${st.replaceFirst('تعذّر بدء التشغيل: ', '')}'
                   : off
                       ? 'إشعارات تطبيق اليقين متوقفة، لذلك لا تظهر أدوات التحكم. اضغطي لتفعيلها.'
-                      : 'On: while a recitation plays you can pause, skip and bookmark from the lock screen and the notification.',
+                      : 'عند تشغيل التلاوة، يمكنك إيقافها مؤقتًا أو الانتقال بين المقاطع أو وضع علامة مرجعية من شاشة القفل والإشعار.',
             ),
             trailing: off ? const Icon(Icons.chevron_right_rounded) : null,
             onTap: off ? _fix : null,
