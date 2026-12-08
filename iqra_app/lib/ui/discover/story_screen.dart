@@ -24,7 +24,7 @@ class StoryScreen extends StatelessWidget {
     final c = context.c;
     final store = context.watch<AppStore>();
     final story = Content.I.story(id);
-    if (story == null) return const LargePage(title: 'Story', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'Not found', 'This story could not be found.'))]);
+    if (story == null) return const LargePage(title: 'Story', slivers: [SliverToBoxAdapter(child: Empty(Icons.search_off_rounded, 'غير موجودة', 'تعذّر العثور على هذه القصة.'))]);
     final deep = Content.I.deep(id);
     final paras = (story['p'] as List).cast<String>();
     final lessons = ((story['l'] as List?) ?? const []).cast<String>();
@@ -116,7 +116,7 @@ class StoryScreen extends StatelessWidget {
               ),
             ),
           ),
-        SliverToBoxAdapter(child: section('The story')),
+        SliverToBoxAdapter(child: section('القصة')),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -148,7 +148,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (lessons.isNotEmpty) ...[
-          SliverToBoxAdapter(child: section('What it teaches')),
+          SliverToBoxAdapter(child: section('ما نتعلمه منها')),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -170,7 +170,7 @@ class StoryScreen extends StatelessWidget {
           ),
         ],
         if (verses.isNotEmpty) ...[
-          SliverToBoxAdapter(child: section('From the Qur’an')),
+          SliverToBoxAdapter(child: section('من القرآن الكريم')),
           SliverList.separated(
             itemCount: verses.length,
             separatorBuilder: (_, __) => const SizedBox(height: 12),
