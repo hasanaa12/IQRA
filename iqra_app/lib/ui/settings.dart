@@ -95,14 +95,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ]),
               ]),
             ),
-            SwitchListTile(title: const Text('زر الوصول السريع'), subtitle: const Text('A small floating button on every screen of the phone: light/dark, search, home and settings. Drag it where you like.'), value: s.uiInt('qa', 1) == 1, onChanged: (v) => s.setUiInt('qa', v ? 1 : 0)),
+            SwitchListTile(title: const Text('زر الوصول السريع'), subtitle: const Text('زر عائم صغير في جميع صفحات التطبيق للوضع الفاتح والداكن والبحث والرئيسية والإعدادات. يمكنك سحبه إلى المكان الذي يناسبك.'), value: s.uiInt('qa', 1) == 1, onChanged: (v) => s.setUiInt('qa', v ? 1 : 0)),
             SwitchListTile(title: const Text('حركات هادئة'), subtitle: const Text('انتقالات هادئة للبطاقات والصفحات'), value: s.motion, onChanged: (v) => s.motion = v),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('التأثيرات المرئية', style: TextStyle(fontSize: 16)),
                 const SizedBox(height: 2),
-                Text('Automatic keeps everything smooth by itself and drops the fancy reveals on a device that struggles. Light is the smoothest on older hardware. Full adds the frosted-glass blur on a computer with a good graphics chip.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
+                Text('يضبط الوضع التلقائي الحركة بحسب قدرة الجهاز. الوضع الخفيف أنسب للأجهزة الأقدم، أما الكامل فيضيف تأثير الزجاج الضبابي.', style: TextStyle(color: c.textSecondary, fontSize: 13)),
                 const SizedBox(height: 10),
                 Segmented(items: const ['تلقائي', 'كامل', 'خفيف'], index: s.effects.clamp(0, 2), onChanged: (i) => s.effects = i),
               ]),
@@ -218,10 +218,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: Text(
                         const [
                           'Madinah: the call to prayer from the Prophet\'s Mosque, by ejaz215 (CC BY 3.0)',
-                          'Casablanca: the Hassan II Mosque, by Fraguando (CC BY-SA 4.0)',
-                          'Ramadan: a mosque call during Ramadan, by daSupremo (CC BY-SA 4.0)',
+                          'الدار البيضاء: الأذان من مسجد الحسن الثاني',
+                          'رمضان: أذان من أحد المساجد خلال شهر رمضان',
                           'Calm: "أذان جميل" by Adam-synagda (CC0)',
-                          'Classic: recorded by Aaqib Azeez (CC BY-SA 4.0)',
+                          'الأذان الكلاسيكي: تسجيل عاصب عزيز',
                         ][(s.adhanSound - 1).clamp(0, 4)],
                         style: TextStyle(color: context.c.textSecondary, fontSize: 12.5),
                       ),
@@ -233,7 +233,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ListTile(
               title: const Text('تعديل التاريخ الهجري',
-              subtitle: Text(s.hijriAdjust == 0 ? 'بحسب الحساب. عدّلي يومًا إذا اختلفت رؤية الهلال في منطقتك.' : '${s.hijriAdjust > 0 ? '+' : ''}${s.hijriAdjust} day${s.hijriAdjust.abs() == 1 ? '' : 's'} from the calculated date'),
+              subtitle: Text(s.hijriAdjust == 0 ? 'بحسب الحساب. عدّلي يومًا إذا اختلفت رؤية الهلال في منطقتك.' : '${s.hijriAdjust > 0 ? '+' : ''}${s.hijriAdjust} ${s.hijriAdjust.abs() == 1 ? 'يوم عن' : 'أيام عن'} التاريخ المحسوب'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(onPressed: s.hijriAdjust <= -2 ? null : () => s.hijriAdjust = s.hijriAdjust - 1, icon: const Icon(Icons.remove_circle_outline_rounded)),
                 IconButton(onPressed: s.hijriAdjust >= 2 ? null : () => s.hijriAdjust = s.hijriAdjust + 1, icon: const Icon(Icons.add_circle_outline_rounded)),
@@ -241,7 +241,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             ListTile(
               title: const Text('تذكير بآية اليوم',
-              subtitle: Text(s.dailyVerseAt < 0 ? 'إيقاف' : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} every day'),
+              subtitle: Text(s.dailyVerseAt < 0 ? 'إيقاف' : '${(s.dailyVerseAt ~/ 60).toString().padLeft(2, '0')}:${(s.dailyVerseAt % 60).toString().padLeft(2, '0')} يوميًا'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => _pickVerseTime(context),
             ),
@@ -282,7 +282,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: Text('حسناء حج حمادة'),
             ),
             ListTile(
-              title: Text(up.available ? 'Update to ${up.latest}' : 'التحقق من وجود تحديثات'),
+              title: Text(up.available ? 'التحديث إلى ${up.latest}' : 'التحقق من وجود تحديثات'),
               subtitle: Text(up.downloading ? (up.installMessage ?? 'جارٍ التنزيل…') : (up.checking ? 'جارٍ التحقق…' : (up.installMessage ?? up.message ?? 'تحققي من توفر إصدار أحدث'))),
               trailing: up.downloading ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, value: up.progress == 0 ? null : up.progress)) : Icon(up.available ? Icons.system_update_alt_rounded : Icons.refresh_rounded),
               onTap: up.checking || up.downloading
@@ -343,7 +343,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: const Text('استعادة نسخة احتياطية',
         content: SizedBox(
           width: 420,
-          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: 'Paste the backup text here')),
+          child: TextField(controller: ctl, minLines: 4, maxLines: 8, decoration: const InputDecoration(hintText: 'الصقي نص النسخة الاحتياطية هنا')),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء'),
@@ -352,9 +352,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               try {
                 final n = store.importBackup(ctl.text.trim());
                 Navigator.pop(ctx);
-                showToast(context, 'Restored $n settings');
+                showToast(context, 'تمت استعادة إعداداتك ($n)');
               } catch (_) {
-                showToast(ctx, 'That is not an IQRA backup');
+                showToast(ctx, 'هذا النص ليس نسخة احتياطية صالحة لتطبيق اليقين');
               }
             },
             child: const Text('استعادة',
@@ -383,7 +383,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: c.bg,
             radius: const BorderRadius.vertical(top: Radius.circular(22)),
             child: Column(children: [
-              const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('Translation', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
+              const Padding(padding: EdgeInsets.fromLTRB(22, 20, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('الترجمات', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)))),
               Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 8), child: Align(alignment: Alignment.centerLeft, child: Text('تُنزّل اللغات الأخرى مرة واحدة، ثم تعمل دون اتصال.', style: TextStyle(color: c.textSecondary, fontSize: 13)))),
               Expanded(
                 child: ListView(children: [
@@ -556,7 +556,7 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
               failed
                   ? 'Not available: ${st.replaceFirst('Could not start: ', '')}'
                   : off
-                      ? 'Notifications are off for IQRA, so the controls cannot show. Tap to turn them on.'
+                      ? 'إشعارات تطبيق اليقين متوقفة، لذلك لا تظهر أدوات التحكم. اضغطي لتفعيلها.'
                       : 'On: while a recitation plays you can pause, skip and bookmark from the lock screen and the notification.',
             ),
             trailing: off ? const Icon(Icons.chevron_right_rounded) : null,
@@ -567,7 +567,7 @@ class _PhoneControlsTileState extends State<_PhoneControlsTile> with WidgetsBind
       ListTile(
         leading: Icon(Icons.battery_saver_rounded, color: c.accent),
         title: const Text('استمرار التشغيل في الخلفية'),
-        subtitle: const Text('If your phone stops the recitation, or misses the adhan, when the screen is off: open this page and set IQRA to Unrestricted (or Do not optimise).'),
+        subtitle: const Text('إذا توقف التلاوة أو فاتك الأذان عند إطفاء الشاشة، افتحي هذه الصفحة واضبطي تطبيق اليقين على «بلا قيود» أو «عدم تحسين استهلاك البطارية».'),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: PhoneSetup.openBatterySettings,
       ),
