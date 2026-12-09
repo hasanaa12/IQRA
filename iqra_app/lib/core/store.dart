@@ -65,7 +65,7 @@ class AppStore extends ChangeNotifier {
     }
     _set('theme', v);
   }
-  String get lastLight => _get('lastLight', 'light');
+  String get lastLight => _get('lastLight', 'rose');
   String get lastDark => _get('lastDark', 'dark');
 
   /// The quick light/dark switch: the theme on the other side of the line, whatever the current one is (Auto included).
