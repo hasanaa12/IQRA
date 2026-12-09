@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - 'beta/**'
     paths:
       - 'iqra_app/**'
       - '.github/workflows/build-apk.yml'
