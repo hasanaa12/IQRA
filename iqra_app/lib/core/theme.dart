@@ -93,9 +93,32 @@ const _light = IqraColors(
   dark: false,
 );
 
-const kThemes = <ThemeDef>[ThemeDef('rose', 'زهري مطفأ', _light)];
+const _dark = IqraColors(
+  bg: Color(0xFF171216),
+  surface: Color(0xFF241C22),
+  surfaceAlt: Color(0xFF30252D),
+  sidebar: Color(0xFF211920),
+  text: Color(0xFFF5EAF0),
+  textSecondary: Color(0xFFC2AEB8),
+  separator: Color(0xFF44343E),
+  accent: Color(0xFFD5A0B0),
+  onAccent: Color(0xFF281A20),
+  paper: Color(0xFF211A20),
+  ink: Color(0xFFF5EAF0),
+  dark: true,
+);
 
-ThemeDef resolveTheme(String id, Brightness system) => kThemes.first;
+const kThemes = <ThemeDef>[
+  ThemeDef('rose', 'زهري مطفأ', _light),
+  ThemeDef('dark', 'ليلي هادئ', _dark),
+];
+
+ThemeDef resolveTheme(String id, Brightness system) {
+  final wanted = id == 'auto'
+      ? (system == Brightness.dark ? 'dark' : 'rose')
+      : id;
+  return kThemes.firstWhere((t) => t.id == wanted, orElse: () => kThemes.first);
+}
 
 const kAccents = <(String, Color?)>[('زهري مطفأ', null)];
 
