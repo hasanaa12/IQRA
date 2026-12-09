@@ -332,7 +332,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       }
                     },
             ),
-            ListTile(title: const Text('المصدر والتراخيص'), subtitle: const Text('github.com/SamaOmmy/IQRA'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
+            ListTile(title: const Text('المصدر والتراخيص'), subtitle: const Text('github.com/hasanaa12/IQRA'), trailing: const Icon(Icons.open_in_new_rounded), onTap: () => launchUrl(Uri.parse('https://github.com/$kRepo'))),
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
               child: Text(
